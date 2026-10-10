@@ -1,0 +1,260 @@
+// 整合 NanguaEnglish 真题数据到我们的题库系统
+// 数据来源：Bilibili Toy "听力上分"（已解密，252 段真实听力）
+// 按需从 /nangua-data/{key}.json 加载，避免客户端打包 6MB 数据
+
+import type {
+  ExamPaper,
+  ExamCategory,
+  ListeningPassage,
+  Question,
+  VocabularyItem,
+  GoodSentence,
+} from './types'
+import { categoryMeta, buildExam } from './exam-data'
+
+// 真实音频 CDN 基地址（Bilibili Toy 托管）
+const AUDIO_BASE = 'https://www.bilibilitoy.com/toy/NanguaEnglish/40626540251136-v23287'
+
+interface NanguaQuestion {
+  num: number
+  stem: string
+  options: string[]
+  stemZh?: string
+  optionsZh?: string[]
+  answer: string
+  analysis: string
+  start?: number
+  answerSentenceIndices?: number[]
+}
+
+interface NanguaSentence {
+  en: string
+  cn?: string
+  start?: number
+  end?: number
+}
+
+interface NanguaPaper {
+  id: string
+  exam: 'cet4' | 'cet6'
+  scope: string
+  category: 'news' | 'conversation' | 'passage' | 'lecture'
+  categoryName: string
+  title: string
+  duration: number
+  questions: NanguaQuestion[]
+  sentences: NanguaSentence[] | string[]
+  questionCount: number
+  audioPath: string
+}
+
+const CATEGORY_ORDER: Array<'news' | 'conversation' | 'passage' | 'lecture'> = [
+  'news', 'conversation', 'passage', 'lecture',
+]
+
+const CATEGORY_TITLES: Record<string, string> = {
+  news: 'News Report',
+  conversation: 'Long Conversation',
+  passage: 'Passage',
+  lecture: 'Lecture',
+}
+
+// 把 NanguaPaper 转换为我们的 ListeningPassage
+function convertPaper(paper: NanguaPaper): ListeningPassage {
+  const questions: Question[] = paper.questions.map((q) => ({
+    id: `q-${q.num}`,
+    type: 'listening' as const,
+    number: q.num,
+    stem: q.stemZh ? `${q.stem}\n【中文】${q.stemZh}` : q.stem,
+    options: q.options.map((text, j) => ({
+      key: String.fromCharCode(65 + j),
+      text: q.optionsZh && q.optionsZh[j] ? `${text}\n${q.optionsZh[j]}` : text,
+    })),
+    answer: q.answer,
+    explanation: q.analysis || `【答案】${q.answer}。根据听力原文可以判断答案。`,
+    keywords: [],
+    points: 7.1,
+  }))
+
+  // 规范化 sentences 为字符串数组（处理对象和字符串两种格式）
+  const sentenceList: string[] = (paper.sentences || []).map((s) =>
+    typeof s === 'string' ? s : s.en
+  )
+  // 拼接成段落式原文（每 3-4 句一段）
+  const paragraphs: string[] = []
+  for (let i = 0; i < sentenceList.length; i += 4) {
+    paragraphs.push(sentenceList.slice(i, i + 4).join(' '))
+  }
+  const transcript = paragraphs.join('\n\n')
+
+  // 从原文中提取"好词"（取较长的实义词）
+  const vocab: VocabularyItem[] = []
+  const allText = sentenceList.join(' ')
+  const wordSet = new Set<string>()
+  const matches = allText.match(/\b[a-zA-Z]{7,}\b/g) || []
+  const stopWords = new Set(['because', 'should', 'would', 'could', 'about', 'before', 'after', 'through', 'between', 'against', 'without', 'something', 'nothing', 'anything', 'everything', 'however', 'although', 'another', 'themselves', 'researchers', 'research', 'Section'])
+  for (const w of matches) {
+    const lower = w.toLowerCase()
+    if (!stopWords.has(lower)) wordSet.add(lower)
+    if (wordSet.size >= 6) break
+  }
+  for (const w of wordSet) {
+    const example = sentenceList.find((s) => s.toLowerCase().includes(w)) || ''
+    vocab.push({
+      word: w,
+      phonetic: '',
+      pos: '',
+      meaning: '（请查阅词典）',
+      example,
+    })
+    if (vocab.length >= 5) break
+  }
+
+  // 好句：取原文中较长的句子（跳过 "Section B" 之类的标记句）
+  const goodSentences: GoodSentence[] = []
+  const meaningful = sentenceList.filter((s) => s.length > 30)
+  if (meaningful.length > 0) {
+    goodSentences.push({
+      en: meaningful[0],
+      cn: '（请对照听力原文理解）',
+      analysis: '注意句中的关键词汇和语法结构。',
+    })
+  }
+  if (meaningful.length > 2) {
+    goodSentences.push({
+      en: meaningful[meaningful.length - 1],
+      cn: '（请对照听力原文理解）',
+      analysis: '注意结尾句的语气和总结作用。',
+    })
+  }
+
+  return {
+    id: paper.id,
+    title: `${CATEGORY_TITLES[paper.category] || paper.categoryName}: ${paper.title}`,
+    audioUrl: `${AUDIO_BASE}/${paper.audioPath}`,
+    transcript,
+    durationSec: Math.round(paper.duration || 300),
+    questions,
+    vocabulary: vocab,
+    goodSentences,
+  }
+}
+
+// 缓存已加载的 sets
+const setCache = new Map<string, NanguaPaper[]>()
+
+// 异步加载某套真题的 papers
+async function loadSet(exam: string, year: number, season: string, set: number): Promise<NanguaPaper[] | null> {
+  const key = `${exam}-${year}-${season}-s${set}`
+  if (setCache.has(key)) return setCache.get(key)!
+
+  try {
+    const res = await fetch(`/nangua-data/${key}.json`)
+    if (!res.ok) return null
+    const data = await res.json()
+    const papers = data.papers as NanguaPaper[]
+    setCache.set(key, papers)
+    return papers
+  } catch {
+    return null
+  }
+}
+
+// 构建一套真题（异步加载真实听力数据）
+export async function buildExamWithRealListening(
+  category: ExamCategory,
+  year: number,
+  season: 'June' | 'December',
+  setNumber: 1 | 2 | 3
+): Promise<ExamPaper | null> {
+  // 考研英语没有真实听力数据
+  if (category === 'kaoyan1' || category === 'kaoyan2') return null
+
+  const examKey = category as 'cet4' | 'cet6'
+
+  // 尝试加载精确匹配的 set
+  let papers = await loadSet(examKey, year, season, setNumber)
+
+  // 找不到？尝试同年的任意 set
+  if (!papers) {
+    for (const s of [1, 2, 3] as const) {
+      papers = await loadSet(examKey, year, season, s)
+      if (papers) break
+    }
+  }
+  // 找不到？尝试同年另一 season
+  if (!papers) {
+    const altSeason = season === 'June' ? 'December' : 'June'
+    for (const s of [1, 2, 3] as const) {
+      papers = await loadSet(examKey, year, altSeason, s)
+      if (papers) break
+    }
+  }
+
+  if (!papers || papers.length === 0) return null
+
+  // 按 category 排序
+  const sortedPapers = [...papers].sort((a, b) => {
+    return CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category)
+  })
+
+  // 重新编号题目
+  let qNum = 1
+  const listeningPassages: ListeningPassage[] = []
+  for (const paper of sortedPapers) {
+    const adjustedPaper: NanguaPaper = {
+      ...paper,
+      questions: paper.questions.map((q) => ({ ...q, num: qNum++ })),
+    }
+    listeningPassages.push(convertPaper(adjustedPaper))
+  }
+
+  // 用模板填充阅读/选词/匹配/翻译/写作部分
+  const templateExam = buildExam(category, year, season, setNumber)
+
+  return {
+    ...templateExam,
+    id: `${category}-${year}-${season}-${setNumber}-real`,
+    title: `${categoryMeta[category].title} ${year}年${season === 'June' ? '6' : '12'}月真题（第${setNumber}套）· 真实听力`,
+    listening: listeningPassages,
+  }
+}
+
+// 同步检查是否有真实数据（基于 index.json 预加载）
+let indexCache: Array<{ exam: string; year: number; season: string; set: number }> | null = null
+
+export async function getRealDataStats(): Promise<{
+  totalSets: number
+  cet4Sets: number
+  cet6Sets: number
+  yearRange: string
+}> {
+  if (!indexCache) {
+    try {
+      const res = await fetch('/nangua-data/index.json')
+      if (res.ok) indexCache = await res.json()
+    } catch {
+      indexCache = []
+    }
+  }
+  const sets = indexCache || []
+  const years = sets.map((s) => s.year)
+  return {
+    totalSets: sets.length,
+    cet4Sets: sets.filter((s) => s.exam === 'cet4').length,
+    cet6Sets: sets.filter((s) => s.exam === 'cet6').length,
+    yearRange: years.length > 0 ? `${Math.min(...years)}-${Math.max(...years)}` : 'N/A',
+  }
+}
+
+// 同步检查（基于已加载的 index）
+export function hasRealListeningSync(
+  category: ExamCategory,
+  year: number,
+  season: 'June' | 'December'
+): boolean {
+  if (category === 'kaoyan1' || category === 'kaoyan2') return false
+  if (!indexCache) return true // 还没加载 index 时乐观返回 true
+  const examKey = category as 'cet4' | 'cet6'
+  return indexCache.some((s) => s.exam === examKey && s.year === year && s.season === season)
+}

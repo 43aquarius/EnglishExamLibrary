@@ -124,7 +124,15 @@ export function ExamView() {
     ]
   }, [currentExam])
 
-  if (!currentExam) return null
+  if (!currentExam) {
+    return (
+      <div className="h-screen flex flex-col items-center justify-center gap-4 bg-background">
+        <div className="w-12 h-12 rounded-full border-4 border-emerald-500/30 border-t-emerald-500 animate-spin" />
+        <p className="text-sm text-muted-foreground font-mono-tabular">加载真题中...</p>
+        <p className="text-xs text-muted-foreground/60">正在获取真实听力数据</p>
+      </div>
+    )
+  }
 
   const answeredCount = Object.keys(answers).length
   const totalObjective =

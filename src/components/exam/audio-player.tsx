@@ -226,7 +226,7 @@ export function AudioPlayer({
 
       {/* 播放器主体 */}
       <div className="p-4 sm:p-5">
-        <audio ref={audioRef} src={audioUrl} preload="metadata" crossOrigin="anonymous" />
+        <audio ref={audioRef} src={audioUrl} preload="metadata" />
 
         {/* 错误提示 */}
         {error && (

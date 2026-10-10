@@ -3,6 +3,7 @@
 import { create } from 'zustand'
 import type { ExamPaper, ExamCategory, UserAnswer, View, Question } from './types'
 import { buildExam } from './exam-data'
+import { buildExamWithRealListening } from './nangua-integration'
 
 interface ExamState {
   view: View
@@ -73,15 +74,15 @@ export const useExamStore = create<ExamState>((set, get) => ({
 
   selectCategory: (cat) => set({ view: 'yearList', selectedCategory: cat }),
 
-  selectExam: (cat, year, season, setNum) => {
-    const exam = buildExam(cat, year, season, setNum)
+  selectExam: async (cat, year, season, setNum) => {
+    // 先设置为加载中状态
     set({
       view: 'exam',
       selectedCategory: cat,
       selectedYear: year,
       selectedSeason: season,
       selectedSet: setNum,
-      currentExam: exam,
+      currentExam: null,
       answers: {},
       writingAnswer: '',
       translationAnswer: '',
@@ -91,6 +92,19 @@ export const useExamStore = create<ExamState>((set, get) => ({
       showTranscript: {},
       completedSections: new Set(),
     })
+
+    // 优先使用真实听力数据（NanguaEnglish）
+    let exam = null
+    try {
+      exam = await buildExamWithRealListening(cat, year, season, setNum)
+    } catch (e) {
+      console.error('Failed to load real listening data:', e)
+    }
+    if (!exam) {
+      exam = buildExam(cat, year, season, setNum)
+    }
+
+    set({ currentExam: exam })
   },
 
   startExam: (exam) =>

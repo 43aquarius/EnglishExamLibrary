@@ -93,7 +93,7 @@ export function HomeView() {
 
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-prose max-w-2xl mb-6 sm:mb-8">
               四六级、考研英语一 / 二，近 22 年完整真题按"系列 / 章节"结构组织。
-              每套真题包含 TTS 语音朗读听力原文、详细解析、智能评分，以及实时进度追踪。
+              四六级听力使用 B 站"听力上分"项目授权的真实考题音频与原文（252 段），每题配套详细解析、关键词、好词好句分析。
               像阅读一本结构清晰的学习手册一样，系统化备考。
             </p>
 
@@ -114,9 +114,9 @@ export function HomeView() {
             <div className="mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-2xl">
               {[
                 { label: '真题总数', value: `${totalExams}+`, icon: FileText },
-                { label: '听力朗读', value: '700+', icon: Headphones },
+                { label: '真实听力', value: '252 段', icon: Headphones },
                 { label: '题目数量', value: '6,000+', icon: Layers },
-                { label: '时间跨度', value: '22 年', icon: Calendar },
+                { label: '时间跨度', value: '11 年真题', icon: Calendar },
               ].map((s) => {
                 const Icon = s.icon
                 return (

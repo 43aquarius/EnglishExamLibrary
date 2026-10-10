@@ -1,0 +1,1019 @@
+[
+  {
+    "key": "cet6-2026-June-s2",
+    "exam": "cet6",
+    "year": 2026,
+    "season": "June",
+    "set": 2,
+    "paperCount": 2,
+    "categories": [
+      "passage",
+      "lecture"
+    ]
+  },
+  {
+    "key": "cet6-2026-June-s1",
+    "exam": "cet6",
+    "year": 2026,
+    "season": "June",
+    "set": 1,
+    "paperCount": 2,
+    "categories": [
+      "passage",
+      "lecture"
+    ]
+  },
+  {
+    "key": "cet6-2025-December-s2",
+    "exam": "cet6",
+    "year": 2025,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2025-December-s1",
+    "exam": "cet6",
+    "year": 2025,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2025-June-s2",
+    "exam": "cet6",
+    "year": 2025,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2025-June-s1",
+    "exam": "cet6",
+    "year": 2025,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2024-December-s2",
+    "exam": "cet6",
+    "year": 2024,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2024-December-s1",
+    "exam": "cet6",
+    "year": 2024,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2024-June-s2",
+    "exam": "cet6",
+    "year": 2024,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2024-June-s1",
+    "exam": "cet6",
+    "year": 2024,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2023-December-s2",
+    "exam": "cet6",
+    "year": 2023,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2023-December-s1",
+    "exam": "cet6",
+    "year": 2023,
+    "season": "December",
+    "set": 1,
+    "paperCount": 6,
+    "categories": [
+      "passage",
+      "passage",
+      "lecture",
+      "lecture",
+      "conversation",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2023-June-s2",
+    "exam": "cet6",
+    "year": 2023,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2023-June-s1",
+    "exam": "cet6",
+    "year": 2023,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2022-December-s2",
+    "exam": "cet6",
+    "year": 2022,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2022-December-s1",
+    "exam": "cet6",
+    "year": 2022,
+    "season": "December",
+    "set": 1,
+    "paperCount": 6,
+    "categories": [
+      "passage",
+      "passage",
+      "lecture",
+      "lecture",
+      "conversation",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2022-June-s1",
+    "exam": "cet6",
+    "year": 2022,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2021-December-s2",
+    "exam": "cet6",
+    "year": 2021,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2021-December-s1",
+    "exam": "cet6",
+    "year": 2021,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2021-June-s2",
+    "exam": "cet6",
+    "year": 2021,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2021-June-s1",
+    "exam": "cet6",
+    "year": 2021,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2020-December-s2",
+    "exam": "cet6",
+    "year": 2020,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2020-December-s1",
+    "exam": "cet6",
+    "year": 2020,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2019-December-s2",
+    "exam": "cet6",
+    "year": 2019,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2019-December-s1",
+    "exam": "cet6",
+    "year": 2019,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2019-June-s2",
+    "exam": "cet6",
+    "year": 2019,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2019-June-s1",
+    "exam": "cet6",
+    "year": 2019,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2018-December-s2",
+    "exam": "cet6",
+    "year": 2018,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2018-December-s1",
+    "exam": "cet6",
+    "year": 2018,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2018-June-s2",
+    "exam": "cet6",
+    "year": 2018,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2018-June-s1",
+    "exam": "cet6",
+    "year": 2018,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2017-December-s2",
+    "exam": "cet6",
+    "year": 2017,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2017-December-s1",
+    "exam": "cet6",
+    "year": 2017,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2017-June-s2",
+    "exam": "cet6",
+    "year": 2017,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2017-June-s1",
+    "exam": "cet6",
+    "year": 2017,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2016-December-s2",
+    "exam": "cet6",
+    "year": 2016,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2016-December-s1",
+    "exam": "cet6",
+    "year": 2016,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2016-June-s2",
+    "exam": "cet6",
+    "year": 2016,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet6-2016-June-s1",
+    "exam": "cet6",
+    "year": 2016,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "lecture",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2026-June-s2",
+    "exam": "cet4",
+    "year": 2026,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2026-June-s1",
+    "exam": "cet4",
+    "year": 2026,
+    "season": "June",
+    "set": 1,
+    "paperCount": 2,
+    "categories": [
+      "passage",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2025-December-s2",
+    "exam": "cet4",
+    "year": 2025,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2025-December-s1",
+    "exam": "cet4",
+    "year": 2025,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2025-June-s2",
+    "exam": "cet4",
+    "year": 2025,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2025-June-s1",
+    "exam": "cet4",
+    "year": 2025,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2024-December-s2",
+    "exam": "cet4",
+    "year": 2024,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2024-December-s1",
+    "exam": "cet4",
+    "year": 2024,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2024-June-s2",
+    "exam": "cet4",
+    "year": 2024,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2024-June-s1",
+    "exam": "cet4",
+    "year": 2024,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2023-December-s2",
+    "exam": "cet4",
+    "year": 2023,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2023-December-s1",
+    "exam": "cet4",
+    "year": 2023,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2023-June-s2",
+    "exam": "cet4",
+    "year": 2023,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2023-June-s1",
+    "exam": "cet4",
+    "year": 2023,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2022-December-s2",
+    "exam": "cet4",
+    "year": 2022,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2022-December-s1",
+    "exam": "cet4",
+    "year": 2022,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2021-December-s2",
+    "exam": "cet4",
+    "year": 2021,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2021-December-s1",
+    "exam": "cet4",
+    "year": 2021,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2021-June-s2",
+    "exam": "cet4",
+    "year": 2021,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2021-June-s1",
+    "exam": "cet4",
+    "year": 2021,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2020-December-s2",
+    "exam": "cet4",
+    "year": 2020,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2020-December-s1",
+    "exam": "cet4",
+    "year": 2020,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2019-December-s2",
+    "exam": "cet4",
+    "year": 2019,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2019-December-s1",
+    "exam": "cet4",
+    "year": 2019,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2019-June-s2",
+    "exam": "cet4",
+    "year": 2019,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2019-June-s1",
+    "exam": "cet4",
+    "year": 2019,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2018-December-s2",
+    "exam": "cet4",
+    "year": 2018,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2018-December-s1",
+    "exam": "cet4",
+    "year": 2018,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2018-June-s2",
+    "exam": "cet4",
+    "year": 2018,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2018-June-s1",
+    "exam": "cet4",
+    "year": 2018,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2017-December-s2",
+    "exam": "cet4",
+    "year": 2017,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2017-December-s1",
+    "exam": "cet4",
+    "year": 2017,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2017-June-s2",
+    "exam": "cet4",
+    "year": 2017,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2017-June-s1",
+    "exam": "cet4",
+    "year": 2017,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2016-December-s2",
+    "exam": "cet4",
+    "year": 2016,
+    "season": "December",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2016-December-s1",
+    "exam": "cet4",
+    "year": 2016,
+    "season": "December",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2016-June-s3",
+    "exam": "cet4",
+    "year": 2016,
+    "season": "June",
+    "set": 3,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2016-June-s2",
+    "exam": "cet4",
+    "year": 2016,
+    "season": "June",
+    "set": 2,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  },
+  {
+    "key": "cet4-2016-June-s1",
+    "exam": "cet4",
+    "year": 2016,
+    "season": "June",
+    "set": 1,
+    "paperCount": 3,
+    "categories": [
+      "passage",
+      "news",
+      "conversation"
+    ]
+  }
+]
