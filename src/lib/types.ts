@@ -16,6 +16,22 @@ export interface ChoiceOption {
   text: string
 }
 
+// 好词分析
+export interface VocabularyItem {
+  word: string
+  phonetic: string
+  pos: string        // 词性 n./v./adj./adv.
+  meaning: string    // 中文释义
+  example: string    // 例句
+}
+
+// 好句分析
+export interface GoodSentence {
+  en: string         // 英文原句
+  cn: string         // 中文翻译
+  analysis: string   // 句型/语法分析
+}
+
 // 单道题目
 export interface Question {
   id: string
@@ -24,7 +40,8 @@ export interface Question {
   stem: string
   options?: ChoiceOption[]
   answer: string
-  explanation?: string
+  explanation: string          // 详细解析：答案依据 + 排除其他选项 + 关键词
+  keywords?: string[]          // 关键词/考点
   points: number
 }
 
@@ -32,10 +49,12 @@ export interface Question {
 export interface ListeningPassage {
   id: string
   title: string
-  audioUrl: string
-  transcript: string
+  audioUrl: string             // 真实音频 URL
+  transcript: string           // 听力原文（含换行段落）
   durationSec: number
   questions: Question[]
+  vocabulary: VocabularyItem[]     // 好词
+  goodSentences: GoodSentence[]    // 好句
 }
 
 // 阅读段落
@@ -44,6 +63,8 @@ export interface ReadingPassage {
   title: string
   passage: string
   questions: Question[]
+  vocabulary: VocabularyItem[]
+  goodSentences: GoodSentence[]
 }
 
 // 选词填空
@@ -84,8 +105,8 @@ export interface ExamPaper {
   id: string
   category: ExamCategory
   year: number
-  season: 'June' | 'December' // 6月/12月 (考研只有 December)
-  setNumber: 1 | 2 | 3 // 第几套 (2018+ 四六级有3套；早期1套；考研只有1套)
+  season: 'June' | 'December'
+  setNumber: 1 | 2 | 3
   title: string
   totalScore: number
   durationMin: number
@@ -117,8 +138,8 @@ export interface CategoryMeta {
   description: string
   difficulty: '基础' | '进阶' | '高级' | '专业'
   tags: string[]
-  prerequisites: ExamCategory[]  // 前置建议
-  startYear: number  // 真题起始年份
-  accent: string  // 强调色 tailwind class
+  prerequisites: ExamCategory[]
+  startYear: number
+  accent: string
   bgGradient: string
 }

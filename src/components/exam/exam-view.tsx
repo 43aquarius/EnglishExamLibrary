@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo, useRef } from 'react'
 import { useExamStore } from '@/lib/store'
 import { AudioPlayer } from './audio-player'
 import { QuestionCard } from './question-card'
+import { AnalysisPanel } from './analysis-panel'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -400,11 +401,14 @@ function ListeningSection() {
           </div>
 
           <AudioPlayer
+            audioUrl={passage.audioUrl}
             title={passage.title}
             transcript={passage.transcript}
             durationSec={passage.durationSec}
             showTranscript={!!showTranscript[passage.id]}
             onToggleTranscript={() => toggleTranscript(passage.id)}
+            vocabulary={passage.vocabulary}
+            goodSentences={passage.goodSentences}
           />
 
           <div className="space-y-3">
@@ -449,6 +453,13 @@ function ReadingSection() {
               ))}
             </div>
           </Card>
+
+          {/* 好词好句分析 */}
+          <AnalysisPanel
+            vocabulary={passage.vocabulary}
+            goodSentences={passage.goodSentences}
+            label={`Passage ${idx + 1}`}
+          />
 
           <div className="space-y-3">
             {passage.questions.map((q) => (

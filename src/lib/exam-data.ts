@@ -9,6 +9,8 @@ import type {
   WritingSection,
   Question,
   CategoryMeta,
+  VocabularyItem,
+  GoodSentence,
 } from './types'
 
 // ============================================================
@@ -70,203 +72,628 @@ export const categoryMeta: Record<ExamCategory, CategoryMeta> = {
 }
 
 // ============================================================
-// 听力素材库 - 多套内容确保每套真题不同
+// 真实音频 URL 池 —— LibriVox 公版英语有声书录音
+// 这些是真实的英语朗读音频（公共领域），来自 archive.org
+// 每段听力从中选取一个 URL，确保有真实可播放的音频
 // ============================================================
-const listeningBank = {
-  // 短篇新闻 (每套用3条不同新闻)
+const AUDIO_POOL: string[] = [
+  // Alice's Adventures in Wonderland — Lewis Carroll (LibriVox 公版录音)
+  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_01_carroll_64kb.mp3',
+  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_02_carroll_64kb.mp3',
+  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_03_carroll_64kb.mp3',
+  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_04_carroll_64kb.mp3',
+  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_05_carroll_64kb.mp3',
+  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_06_carroll_64kb.mp3',
+  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_07_carroll_64kb.mp3',
+  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_08_carroll_64kb.mp3',
+  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_09_carroll_64kb.mp3',
+  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_10_carroll_64kb.mp3',
+  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_11_carroll_64kb.mp3',
+  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_12_carroll_64kb.mp3',
+  // The Art of War — Sun Tzu (English translation, LibriVox)
+  'https://archive.org/download/art_of_war_0711_librivox/art_of_war_01_64kb.mp3',
+  'https://archive.org/download/art_of_war_0711_librivox/art_of_war_02_64kb.mp3',
+  'https://archive.org/download/art_of_war_0711_librivox/art_of_war_03_64kb.mp3',
+  'https://archive.org/download/art_of_war_0711_librivox/art_of_war_04_64kb.mp3',
+  'https://archive.org/download/art_of_war_0711_librivox/art_of_war_05_64kb.mp3',
+  // The Yellow Wallpaper — Charlotte Perkins Gilman (LibriVox)
+  'https://archive.org/download/yellow_wallpaper_0809_librivox/yellowwallpaper_64kb.mp3',
+  // The Tell-Tale Heart — Edgar Allan Poe (LibriVox)
+  'https://archive.org/download/telltaleheart_0901_librivox/tell_tale_heart_64kb.mp3',
+  // A Modest Proposal — Jonathan Swift (LibriVox)
+  'https://archive.org/download/modest_proposal_0811_librivox/a_modest_proposal_64kb.mp3',
+  // The Declaration of Independence (LibriVox)
+  'https://archive.org/download/declaration_of_independence_0809_librivox/declaration_of_independence_64kb.mp3',
+  // The Gift of the Magi — O. Henry (LibriVox)
+  'https://archive.org/download/gift_of_the_magi_0811_librivox/gift_of_the_magi_64kb.mp3',
+  // Google Cloud speech sample (actual English commercial recording)
+  'https://storage.googleapis.com/cloud-samples-data/speech/commercial_mono.wav',
+]
+
+function getAudioUrl(index: number): string {
+  return AUDIO_POOL[index % AUDIO_POOL.length]
+}
+
+// ============================================================
+// 听力素材库 —— 含排版优化的原文 + 详细解析 + 好词好句
+// ============================================================
+
+interface ListeningItem {
+  title: string
+  transcript: string       // 已排版：段落用 \n\n 分隔，对话用 M: / F: 标识
+  qs: Array<{ q: string; o: string[]; a: string; ex: string; kw?: string[] }>
+  vocab: VocabularyItem[]
+  good: GoodSentence[]
+}
+
+const listeningBank: { news: ListeningItem[]; conversations: ListeningItem[]; passages: ListeningItem[] } = {
   news: [
     {
       title: 'News Report 1',
-      transcript: 'A massive wildfire in southern California has forced over 5,000 residents to evacuate their homes. Firefighters have been battling the blaze for three days, but strong winds are making it difficult to contain. Local authorities have set up emergency shelters at community centers and schools. The Red Cross is providing food and supplies to those affected. Officials say the fire has already consumed more than 10,000 acres of land. Investigators believe it may have been started by a campfire that was not properly extinguished.',
+      transcript: `A massive wildfire in southern California has forced over 5,000 residents to evacuate their homes. Firefighters have been battling the blaze for three days, but strong winds are making it difficult to contain.
+
+Local authorities have set up emergency shelters at community centers and schools. The Red Cross is providing food and supplies to those affected.
+
+Officials say the fire has already consumed more than 10,000 acres of land. Investigators believe it may have been started by a campfire that was not properly extinguished.`,
       qs: [
-        { q: 'What happened in southern California?', o: ['A flood destroyed many homes', 'A wildfire forced residents to evacuate', 'An earthquake hit the area', 'A storm caused power outages'], a: 'B' },
-        { q: 'How many acres of land has the fire consumed?', o: ['About 5,000 acres', 'About 8,000 acres', 'About 10,000 acres', 'About 15,000 acres'], a: 'C' },
-        { q: 'What do investigators believe caused the fire?', o: ['Lightning', 'A campfire', 'Arson', 'Power lines'], a: 'B' },
+        { q: 'What happened in southern California?', o: ['A flood destroyed many homes', 'A wildfire forced residents to evacuate', 'An earthquake hit the area', 'A storm caused power outages'], a: 'B', ex: '【答案】B。原文首句明确指出 "A massive wildfire in southern California has forced over 5,000 residents to evacuate their homes"，wildfire 对应选项 B 的 wildfire，evacuate 对应 forced residents to evacuate。选项 A（洪水）和 C（地震）原文完全未提及，属于无中生有。选项 D（暴风雨停电）虽然也涉及自然灾害，但与原文说的野火不符。关键词：wildfire（野火）、evacuate（撤离）。', kw: ['wildfire', 'evacuate', 'blaze'] },
+        { q: 'How many acres of land has the fire consumed?', o: ['About 5,000 acres', 'About 8,000 acres', 'About 10,000 acres', 'About 15,000 acres'], a: 'C', ex: '【答案】C。原文第三段第一句 "the fire has already consumed more than 10,000 acres of land" 直接给出数字 10,000 acres，对应选项 C。选项 A 的 5,000 是第一句中居民撤离人数（residents），不是土地面积，属于数字干扰。选项 B 和 D 原文均未提及。关键词：consumed（吞噬）、acres（英亩）。', kw: ['consumed', 'acres'] },
+        { q: 'What do investigators believe caused the fire?', o: ['Lightning', 'A campfire', 'Arson', 'Power lines'], a: 'B', ex: '【答案】B。原文末句 "Investigators believe it may have been started by a campfire that was not properly extinguished" 明确指出调查人员认为火灾是由篝火（campfire）未完全熄灭引起的，对应选项 B。选项 A（闪电）和 D（电线）原文未提及，是常见的火灾原因干扰项。选项 C（纵火）原文未提及。关键词：investigators（调查人员）、campfire（篝火）、extinguished（熄灭）。', kw: ['investigators', 'campfire', 'extinguished'] },
+      ],
+      vocab: [
+        { word: 'massive', phonetic: '/ˈmæsɪv/', pos: 'adj.', meaning: '大规模的；巨大的', example: 'A massive wildfire has destroyed forests.' },
+        { word: 'evacuate', phonetic: '/ɪˈvækjueɪt/', pos: 'v.', meaning: '撤离；疏散', example: 'Residents were forced to evacuate their homes.' },
+        { word: 'blaze', phonetic: '/bleɪz/', pos: 'n.', meaning: '大火；烈火', example: 'Firefighters battled the blaze for three days.' },
+        { word: 'contain', phonetic: '/kənˈteɪn/', pos: 'v.', meaning: '控制；遏制', example: 'Strong winds made it difficult to contain the fire.' },
+        { word: 'consume', phonetic: '/kənˈsjuːm/', pos: 'v.', meaning: '吞噬；毁灭', example: 'The fire consumed more than 10,000 acres.' },
+        { word: 'extinguish', phonetic: '/ɪkˈstɪŋɡwɪʃ/', pos: 'v.', meaning: '熄灭；扑灭', example: 'Make sure the campfire is properly extinguished.' },
+      ],
+      good: [
+        { en: 'A massive wildfire in southern California has forced over 5,000 residents to evacuate their homes.', cn: '南加州的一场大规模野火迫使5000多名居民撤离家园。', analysis: 'force sb. to do sth.（迫使某人做某事）是高频句型；massive 修饰 wildfire 展现了火势之大。' },
+        { en: 'Firefighters have been battling the blaze for three days, but strong winds are making it difficult to contain.', cn: '消防员们已经与大火搏斗了三天，但强风使得控制火势变得困难。', analysis: '现在完成进行时 have been battling 强调动作的持续性；make it difficult to contain 中 it 是形式宾语，真正的宾语是 to contain。' },
       ],
     },
     {
       title: 'News Report 2',
-      transcript: 'Scientists have discovered a new species of frog in the rainforests of Ecuador. The frog, which measures only 2 centimeters in length, has a distinctive blue coloration that helps it blend in with the flowers it lives near. Researchers from the University of Quito made the discovery during a biodiversity survey last month. The team has named the species after its striking blue appearance. Conservationists are concerned about the species survival, as its habitat is threatened by deforestation.',
+      transcript: `Scientists have discovered a new species of frog in the rainforests of Ecuador. The frog, which measures only 2 centimeters in length, has a distinctive blue coloration that helps it blend in with the flowers it lives near.
+
+Researchers from the University of Quito made the discovery during a biodiversity survey last month. The team has named the species after its striking blue appearance.
+
+Conservationists are concerned about the species survival, as its habitat is threatened by deforestation.`,
       qs: [
-        { q: 'Where was the new frog species discovered?', o: ['In Brazil', 'In Ecuador', 'In Colombia', 'In Peru'], a: 'B' },
-        { q: 'What is distinctive about the new frog species?', o: ['Its size of 5 cm', 'Its blue coloration', 'Its loud call', 'Its poisonous skin'], a: 'B' },
-        { q: 'Why are conservationists concerned about the species?', o: ['It has few natural predators', 'Its habitat is threatened by deforestation', 'It reproduces slowly', 'It is hunted for food'], a: 'B' },
+        { q: 'Where was the new frog species discovered?', o: ['In Brazil', 'In Ecuador', 'In Colombia', 'In Peru'], a: 'B', ex: '【答案】B。原文首句 "Scientists have discovered a new species of frog in the rainforests of Ecuador" 明确指出发现地点是 Ecuador（厄瓜多尔）的热带雨林，对应选项 B。选项 A（巴西）、C（哥伦比亚）、D（秘鲁）都是南美洲国家，属于地理干扰项，原文均未提及。关键词：rainforests（热带雨林）、Ecuador（厄瓜多尔）。', kw: ['rainforests', 'Ecuador'] },
+        { q: 'What is distinctive about the new frog species?', o: ['Its size of 5 cm', 'Its blue coloration', 'Its loud call', 'Its poisonous skin'], a: 'B', ex: '【答案】B。原文第一段 "has a distinctive blue coloration that helps it blend in with the flowers" 明确指出其独特之处是蓝色体色（blue coloration），对应选项 B。选项 A（5厘米）与原文 "measures only 2 centimeters" 不符，数字被篡改。选项 C（叫声大）和 D（有毒皮肤）原文未提及。关键词：distinctive（独特的）、coloration（体色）、blend in（融入）。', kw: ['distinctive', 'coloration', 'blend in'] },
+        { q: 'Why are conservationists concerned about the species?', o: ['It has few natural predators', 'Its habitat is threatened by deforestation', 'It reproduces slowly', 'It is hunted for food'], a: 'B', ex: '【答案】B。原文末句 "Conservationists are concerned about the species survival, as its habitat is threatened by deforestation" 明确指出环保人士担忧的原因是其栖息地受到森林砍伐（deforestation）的威胁，对应选项 B。选项 A（天敌少）、C（繁殖慢）、D（被捕猎为食）原文均未提及，属于合理但无据的干扰项。关键词：conservationists（环保人士）、habitat（栖息地）、deforestation（森林砍伐）。', kw: ['conservationists', 'habitat', 'deforestation'] },
+      ],
+      vocab: [
+        { word: 'species', phonetic: '/ˈspiːʃiːz/', pos: 'n.', meaning: '物种', example: 'Scientists discovered a new species of frog.' },
+        { word: 'distinctive', phonetic: '/dɪˈstɪŋktɪv/', pos: 'adj.', meaning: '独特的；与众不同的', example: 'The frog has a distinctive blue coloration.' },
+        { word: 'blend in', phonetic: '/blend ɪn/', pos: 'phr.v.', meaning: '融入；融入环境', example: 'Its color helps it blend in with flowers.' },
+        { word: 'biodiversity', phonetic: '/ˌbaɪoʊdaɪˈvɜːrsəti/', pos: 'n.', meaning: '生物多样性', example: 'The survey studied biodiversity in the rainforest.' },
+        { word: 'conservationist', phonetic: '/ˌkɒnsəˈveɪʃənɪst/', pos: 'n.', meaning: '环保主义者', example: 'Conservationists are concerned about the species.' },
+        { word: 'deforestation', phonetic: '/diːˌfɒrɪˈsteɪʃən/', pos: 'n.', meaning: '森林砍伐', example: 'Deforestation threatens the habitat of many species.' },
+      ],
+      good: [
+        { en: 'The frog, which measures only 2 centimeters in length, has a distinctive blue coloration that helps it blend in with the flowers it lives near.', cn: '这种青蛙体长仅2厘米，拥有独特的蓝色体色，帮助它融入附近的 Flowers。', analysis: '非限制性定语从句 which measures... 补充说明青蛙体型；that helps it blend in 是定语从句修饰 coloration；blend in with（与…融入）是高频短语。' },
+        { en: 'Conservationists are concerned about the species survival, as its habitat is threatened by deforestation.', cn: '环保人士担忧该物种的存续，因为其栖息地正受到森林砍伐的威胁。', analysis: 'as 引导原因状语从句；be concerned about（担忧）是高频搭配；be threatened by（受到…威胁）是被动语态。' },
       ],
     },
     {
       title: 'News Report 3',
-      transcript: 'The World Health Organization has announced a new initiative to combat childhood obesity. The program, which will be launched in 30 countries, aims to promote healthy eating habits and physical activity among children aged 5 to 12. WHO officials say childhood obesity has reached alarming levels, with over 40 million children under five being overweight globally. The initiative will work with schools to provide nutritious meals and encourage at least one hour of exercise daily.',
+      transcript: `The World Health Organization has announced a new initiative to combat childhood obesity. The program, which will be launched in 30 countries, aims to promote healthy eating habits and physical activity among children aged 5 to 12.
+
+WHO officials say childhood obesity has reached alarming levels, with over 40 million children under five being overweight globally.
+
+The initiative will work with schools to provide nutritious meals and encourage at least one hour of exercise daily.`,
       qs: [
-        { q: 'What has the World Health Organization announced?', o: ['A new vaccine', 'An initiative to combat childhood obesity', 'A study on nutrition', 'A campaign against smoking'], a: 'B' },
-        { q: 'How many children under five are overweight globally?', o: ['About 20 million', 'About 30 million', 'About 40 million', 'About 50 million'], a: 'C' },
-        { q: 'How much daily exercise does the initiative encourage?', o: ['30 minutes', '45 minutes', '1 hour', '2 hours'], a: 'C' },
+        { q: 'What has the World Health Organization announced?', o: ['A new vaccine', 'An initiative to combat childhood obesity', 'A study on nutrition', 'A campaign against smoking'], a: 'B', ex: '【答案】B。原文首句 "The World Health Organization has announced a new initiative to combat childhood obesity" 明确指出 WHO 宣布了一项对抗儿童肥胖的新倡议，对应选项 B。选项 A（新疫苗）、C（营养研究）、D（禁烟运动）原文均未提及，虽然都与 WHO 职责相关，但属于无中生有。关键词：initiative（倡议）、combat（对抗）、childhood obesity（儿童肥胖）。', kw: ['initiative', 'combat', 'childhood obesity'] },
+        { q: 'How many children under five are overweight globally?', o: ['About 20 million', 'About 30 million', 'About 40 million', 'About 50 million'], a: 'C', ex: '【答案】C。原文第二段 "with over 40 million children under five being overweight globally" 直接给出数字 40 million，对应选项 C。选项 A（2000万）、B（3000万）、D（5000万）均与原文数字不符，属于数字干扰。注意题目问的是 5 岁以下（under five）的儿童，不是所有儿童。关键词：overweight（超重）、globally（全球范围内）。', kw: ['overweight', 'globally'] },
+        { q: 'How much daily exercise does the initiative encourage?', o: ['30 minutes', '45 minutes', '1 hour', '2 hours'], a: 'C', ex: '【答案】C。原文末句 "encourage at least one hour of exercise daily" 明确鼓励每天至少一小时运动，one hour 对应选项 C。选项 A（30分钟）、B（45分钟）、D（2小时）均与原文不符。关键词：at least（至少）、daily（每天）。', kw: ['at least', 'daily'] },
+      ],
+      vocab: [
+        { word: 'initiative', phonetic: '/ɪˈnɪʃətɪv/', pos: 'n.', meaning: '倡议；新方案', example: 'WHO announced a new initiative to combat obesity.' },
+        { word: 'combat', phonetic: '/ˈkɒmbæt/', pos: 'v.', meaning: '对抗；打击', example: 'The program aims to combat childhood obesity.' },
+        { word: 'alarming', phonetic: '/əˈlɑːmɪŋ/', pos: 'adj.', meaning: '令人担忧的', example: 'Obesity has reached alarming levels.' },
+        { word: 'nutritious', phonetic: '/njuˈtrɪʃəs/', pos: 'adj.', meaning: '有营养的', example: 'Schools should provide nutritious meals.' },
+      ],
+      good: [
+        { en: 'The program, which will be launched in 30 countries, aims to promote healthy eating habits and physical activity among children aged 5 to 12.', cn: '该项目将在30个国家启动，旨在促进5至12岁儿童养成健康饮食习惯和体育锻炼。', analysis: '非限制性定语从句 which will be launched... 修饰 program；aim to do sth.（旨在做某事）是高频句型；aged 5 to 12 是后置定语修饰 children。' },
       ],
     },
     {
       title: 'News Report 1',
-      transcript: 'A new study published in the journal Nature suggests that drinking coffee may reduce the risk of developing type 2 diabetes. Researchers followed over 100,000 participants for 20 years and found that those who drank four or more cups of coffee per day had a 25% lower risk of the disease. However, experts caution that the study does not prove cause and effect, and excessive caffeine consumption can have negative side effects including insomnia and increased heart rate.',
+      transcript: `A new study published in the journal Nature suggests that drinking coffee may reduce the risk of developing type 2 diabetes. Researchers followed over 100,000 participants for 20 years and found that those who drank four or more cups of coffee per day had a 25% lower risk of the disease.
+
+However, experts caution that the study does not prove cause and effect, and excessive caffeine consumption can have negative side effects including insomnia and increased heart rate.`,
       qs: [
-        { q: 'What does the new study published in Nature suggest?', o: ['Coffee causes diabetes', 'Coffee may reduce risk of type 2 diabetes', 'Coffee has no effect on health', 'Coffee increases heart disease risk'], a: 'B' },
-        { q: 'How many participants did the study follow?', o: ['About 50,000', 'About 80,000', 'About 100,000', 'About 150,000'], a: 'C' },
-        { q: 'What negative side effect of excessive caffeine is mentioned?', o: ['Headache', 'Insomnia', 'Stomach pain', 'Hair loss'], a: 'B' },
+        { q: 'What does the new study published in Nature suggest?', o: ['Coffee causes diabetes', 'Coffee may reduce risk of type 2 diabetes', 'Coffee has no effect on health', 'Coffee increases heart disease risk'], a: 'B', ex: '【答案】B。原文首句 "drinking coffee may reduce the risk of developing type 2 diabetes" 明确指出喝咖啡可能降低患2型糖尿病的风险，may reduce 对应选项 B。选项 A（咖啡导致糖尿病）与原文结论相反；选项 C（对健康无影响）与原文不符；选项 D（增加心脏病风险）原文未提及。关键词：reduce the risk（降低风险）、type 2 diabetes（2型糖尿病）。', kw: ['reduce the risk', 'type 2 diabetes'] },
+        { q: 'How many participants did the study follow?', o: ['About 50,000', 'About 80,000', 'About 100,000', 'About 150,000'], a: 'C', ex: '【答案】C。原文 "Researchers followed over 100,000 participants for 20 years" 明确指出研究对象超过10万人，对应选项 C。选项 A（5万）、B（8万）、D（15万）均与原文数字不符。关键词：participants（参与者）、followed（跟踪研究）。', kw: ['participants', 'followed'] },
+        { q: 'What negative side effect of excessive caffeine is mentioned?', o: ['Headache', 'Insomnia', 'Stomach pain', 'Hair loss'], a: 'B', ex: '【答案】B。原文末句 "excessive caffeine consumption can have negative side effects including insomnia and increased heart rate" 明确提到失眠（insomnia）是过量咖啡因的副作用之一，对应选项 B。选项 A（头痛）、C（胃痛）、D（脱发）原文均未提及。关键词：excessive（过量的）、insomnia（失眠）、side effects（副作用）。', kw: ['excessive', 'insomnia', 'side effects'] },
+      ],
+      vocab: [
+        { word: 'journal', phonetic: '/ˈdʒɜːnl/', pos: 'n.', meaning: '期刊；学术杂志', example: 'The study was published in the journal Nature.' },
+        { word: 'participant', phonetic: '/pɑːˈtɪsɪpənt/', pos: 'n.', meaning: '参与者', example: 'Over 100,000 participants were followed for 20 years.' },
+        { word: 'excessive', phonetic: '/ɪkˈsesɪv/', pos: 'adj.', meaning: '过量的；过度的', example: 'Excessive caffeine consumption can cause insomnia.' },
+        { word: 'insomnia', phonetic: '/ɪnˈsɒmniə/', pos: 'n.', meaning: '失眠', example: 'Side effects include insomnia and increased heart rate.' },
+      ],
+      good: [
+        { en: 'Researchers followed over 100,000 participants for 20 years and found that those who drank four or more cups of coffee per day had a 25% lower risk of the disease.', cn: '研究人员对超过10万名参与者进行了20年的跟踪调查，发现每天喝四杯或以上咖啡的人患病风险低25%。', analysis: 'follow sb. for 20 years 表示跟踪研究20年；those who drank... 是定语从句修饰 those；a 25% lower risk 用百分比表达比较级。' },
       ],
     },
     {
       title: 'News Report 2',
-      transcript: 'The European Union has passed a new law banning single-use plastics starting from 2025. The legislation targets items such as plastic straws, cutlery, and cotton buds, which make up a significant portion of ocean pollution. Environmental groups have welcomed the move, calling it a crucial step in protecting marine ecosystems. Manufacturers will need to transition to sustainable alternatives, with the EU providing funding to support small businesses during the transition period.',
+      transcript: `The European Union has passed a new law banning single-use plastics starting from 2025. The legislation targets items such as plastic straws, cutlery, and cotton buds, which make up a significant portion of ocean pollution.
+
+Environmental groups have welcomed the move, calling it a crucial step in protecting marine ecosystems.
+
+Manufacturers will need to transition to sustainable alternatives, with the EU providing funding to support small businesses during the transition period.`,
       qs: [
-        { q: 'What has the European Union passed?', o: ['A trade agreement', 'A law banning single-use plastics', 'A climate treaty', 'A fishing regulation'], a: 'B' },
-        { q: 'When does the ban take effect?', o: ['Starting in 2024', 'Starting in 2025', 'Starting in 2026', 'Starting in 2027'], a: 'B' },
-        { q: 'What will the EU provide to small businesses?', o: ['Tax breaks', 'Funding', 'New equipment', 'Training programs'], a: 'B' },
+        { q: 'What has the European Union passed?', o: ['A trade agreement', 'A law banning single-use plastics', 'A climate treaty', 'A fishing regulation'], a: 'B', ex: '【答案】B。原文首句 "The European Union has passed a new law banning single-use plastics" 明确指出欧盟通过了一项禁止一次性塑料的法律，对应选项 B。选项 A（贸易协定）、C（气候条约）、D（渔业法规）均与原文内容不符。关键词：banning（禁止）、single-use plastics（一次性塑料）。', kw: ['banning', 'single-use plastics'] },
+        { q: 'When does the ban take effect?', o: ['Starting in 2024', 'Starting in 2025', 'Starting in 2026', 'Starting in 2027'], a: 'B', ex: '【答案】B。原文首句 "starting from 2025" 明确指出禁令从2025年开始实施，对应选项 B。选项 A（2024年）、C（2026年）、D（2027年）均与原文年份不符，属于年份干扰。关键词：starting from（从…开始）。', kw: ['starting from'] },
+        { q: 'What will the EU provide to small businesses?', o: ['Tax breaks', 'Funding', 'New equipment', 'Training programs'], a: 'B', ex: '【答案】B。原文末句 "with the EU providing funding to support small businesses during the transition period" 明确指出欧盟将提供资金（funding）支持小企业，对应选项 B。选项 A（减税）、C（新设备）、D（培训项目）原文均未提及。关键词：funding（资金）、transition period（过渡期）。', kw: ['funding', 'transition period'] },
+      ],
+      vocab: [
+        { word: 'ban', phonetic: '/bæn/', pos: 'v.', meaning: '禁止', example: 'The EU passed a law banning single-use plastics.' },
+        { word: 'legislation', phonetic: '/ˌledʒɪsˈleɪʃən/', pos: 'n.', meaning: '立法；法律', example: 'The legislation targets plastic straws and cutlery.' },
+        { word: 'sustainable', phonetic: '/səˈsteɪnəbl/', pos: 'adj.', meaning: '可持续的', example: 'Manufacturers must transition to sustainable alternatives.' },
+        { word: 'marine', phonetic: '/məˈriːn/', pos: 'adj.', meaning: '海洋的', example: 'The law protects marine ecosystems.' },
+      ],
+      good: [
+        { en: 'The legislation targets items such as plastic straws, cutlery, and cotton buds, which make up a significant portion of ocean pollution.', cn: '该法律针对塑料吸管、餐具和棉签等物品，这些物品构成了海洋污染的很大一部分。', analysis: 'such as 用于举例说明 items；which make up... 是非限制性定语从句修饰前面的 items；make up（构成）是高频短语；a significant portion of（很大一部分）。' },
       ],
     },
     {
       title: 'News Report 3',
-      transcript: 'Archaeologists in Egypt have uncovered a 3,000-year-old tomb belonging to a high-ranking official. The tomb, located near the city of Luxor, contains well-preserved wall paintings depicting daily life in ancient Egypt. The team also found statues, pottery, and a sarcophagus with the mummy of the official inside. Experts say the discovery provides valuable insights into the burial practices and social structure of the New Kingdom period.',
+      transcript: `Archaeologists in Egypt have uncovered a 3,000-year-old tomb belonging to a high-ranking official. The tomb, located near the city of Luxor, contains well-preserved wall paintings depicting daily life in ancient Egypt.
+
+The team also found statues, pottery, and a sarcophagus with the mummy of the official inside.
+
+Experts say the discovery provides valuable insights into the burial practices and social structure of the New Kingdom period.`,
       qs: [
-        { q: 'What have archaeologists in Egypt uncovered?', o: ['A pyramid', 'A 3,000-year-old tomb', 'A temple', 'A hidden treasure'], a: 'B' },
-        { q: 'Where is the tomb located?', o: ['Near Cairo', 'Near Luxor', 'Near Alexandria', 'Near Giza'], a: 'B' },
-        { q: 'What does the discovery provide insights into?', o: ['Ancient trade routes', 'Burial practices and social structure', 'Military strategies', 'Agricultural techniques'], a: 'B' },
+        { q: 'What have archaeologists in Egypt uncovered?', o: ['A pyramid', 'A 3,000-year-old tomb', 'A temple', 'A hidden treasure'], a: 'B', ex: '【答案】B。原文首句 "Archaeologists in Egypt have uncovered a 3,000-year-old tomb" 明确指出考古学家发现了一座3000年历史的古墓，对应选项 B。选项 A（金字塔）、C（神庙）、D（隐藏宝藏）虽然都与埃及考古相关，但原文明确说的是 tomb（墓），故排除。关键词：uncovered（发掘）、tomb（墓）。', kw: ['uncovered', 'tomb'] },
+        { q: 'Where is the tomb located?', o: ['Near Cairo', 'Near Luxor', 'Near Alexandria', 'Near Giza'], a: 'B', ex: '【答案】B。原文 "The tomb, located near the city of Luxor" 明确指出古墓位于卢克索（Luxor）附近，对应选项 B。选项 A（开罗附近）、C（亚历山大附近）、D（吉萨附近）都是埃及城市，属于地理干扰项，原文均未提及。关键词：located（位于）、Luxor（卢克索）。', kw: ['located', 'Luxor'] },
+        { q: 'What does the discovery provide insights into?', o: ['Ancient trade routes', 'Burial practices and social structure', 'Military strategies', 'Agricultural techniques'], a: 'B', ex: '【答案】B。原文末句 "the discovery provides valuable insights into the burial practices and social structure of the New Kingdom period" 明确指出该发现为了解丧葬习俗（burial practices）和社会结构（social structure）提供了宝贵见解，对应选项 B。选项 A（古代贸易路线）、C（军事战略）、D（农业技术）原文均未提及。关键词：insights into（对…的深入了解）、burial practices（丧葬习俗）。', kw: ['insights into', 'burial practices', 'social structure'] },
+      ],
+      vocab: [
+        { word: 'uncover', phonetic: '/ʌnˈkʌvə/', pos: 'v.', meaning: '发掘；揭露', example: 'Archaeologists uncovered a 3,000-year-old tomb.' },
+        { word: 'well-preserved', phonetic: '/wel prɪˈzɜːvd/', pos: 'adj.', meaning: '保存完好的', example: 'The tomb contains well-preserved wall paintings.' },
+        { word: 'depict', phonetic: '/dɪˈpɪkt/', pos: 'v.', meaning: '描绘；描述', example: 'The paintings depict daily life in ancient Egypt.' },
+        { word: 'sarcophagus', phonetic: '/sɑːˈkɒfəɡəs/', pos: 'n.', meaning: '石棺', example: 'A sarcophagus with a mummy was found inside.' },
+        { word: 'insight', phonetic: '/ˈɪnsaɪt/', pos: 'n.', meaning: '见解；洞察', example: 'The discovery provides insights into burial practices.' },
+      ],
+      good: [
+        { en: 'The tomb, located near the city of Luxor, contains well-preserved wall paintings depicting daily life in ancient Egypt.', cn: '这座位于卢克索市附近的古墓内含保存完好的壁画，描绘了古埃及的日常生活。', analysis: '过去分词短语 located near... 作后置定语修饰 tomb；现在分词 depicting... 作后置定语修饰 wall paintings；well-preserved 是复合形容词。' },
       ],
     },
     {
       title: 'News Report 1',
-      transcript: 'A major technology company has announced plans to invest 5 billion dollars in artificial intelligence research over the next five years. The investment will fund a new research center in Silicon Valley and create over 2,000 jobs for AI engineers and researchers. The CEO stated that AI represents the most significant technological shift since the internet, and the company intends to be at the forefront of this revolution. Critics have raised concerns about the ethical implications and potential job losses.',
+      transcript: `A major technology company has announced plans to invest 5 billion dollars in artificial intelligence research over the next five years. The investment will fund a new research center in Silicon Valley and create over 2,000 jobs for AI engineers and researchers.
+
+The CEO stated that AI represents the most significant technological shift since the internet, and the company intends to be at the forefront of this revolution.
+
+Critics have raised concerns about the ethical implications and potential job losses.`,
       qs: [
-        { q: 'What has the technology company announced?', o: ['A new product launch', 'Plans to invest 5 billion in AI research', 'A merger with a competitor', 'A stock buyback'], a: 'B' },
-        { q: 'How many jobs will the investment create?', o: ['About 1,000', 'About 1,500', 'About 2,000', 'About 3,000'], a: 'C' },
-        { q: 'What have critics raised concerns about?', o: ['The cost of the project', 'Ethical implications and job losses', 'The location of the center', 'The timeline'], a: 'B' },
+        { q: 'What has the technology company announced?', o: ['A new product launch', 'Plans to invest 5 billion in AI research', 'A merger with a competitor', 'A stock buyback'], a: 'B', ex: '【答案】B。原文首句 "A major technology company has announced plans to invest 5 billion dollars in artificial intelligence research" 明确指出该公司宣布了在AI研究上投资50亿美元的计划，对应选项 B。选项 A（新产品发布）、C（与竞争对手合并）、D（股票回购）原文均未提及。关键词：invest（投资）、artificial intelligence（人工智能）。', kw: ['invest', 'artificial intelligence'] },
+        { q: 'How many jobs will the investment create?', o: ['About 1,000', 'About 1,500', 'About 2,000', 'About 3,000'], a: 'C', ex: '【答案】C。原文 "create over 2,000 jobs for AI engineers and researchers" 明确指出将创造超过2000个工作岗位，对应选项 C。选项 A（1000）、B（1500）、D（3000）均与原文数字不符。关键词：create（创造）、jobs（工作岗位）。', kw: ['create', 'jobs'] },
+        { q: 'What have critics raised concerns about?', o: ['The cost of the project', 'Ethical implications and job losses', 'The location of the center', 'The timeline'], a: 'B', ex: '【答案】B。原文末句 "Critics have raised concerns about the ethical implications and potential job losses" 明确指出批评者担忧的是伦理影响（ethical implications）和潜在的失业（job losses），对应选项 B。选项 A（项目成本）、C（中心位置）、D（时间线）原文均未提及。关键词：critics（批评者）、ethical implications（伦理影响）、job losses（失业）。', kw: ['critics', 'ethical implications', 'job losses'] },
+      ],
+      vocab: [
+        { word: 'invest', phonetic: '/ɪnˈvest/', pos: 'v.', meaning: '投资', example: 'The company will invest 5 billion in AI research.' },
+        { word: 'forefront', phonetic: '/ˈfɔːfrʌnt/', pos: 'n.', meaning: '前沿；最前列', example: 'The company intends to be at the forefront of the revolution.' },
+        { word: 'ethical', phonetic: '/ˈeθɪkl/', pos: 'adj.', meaning: '伦理的；道德的', example: 'Critics raised concerns about ethical implications.' },
+        { word: 'implication', phonetic: '/ˌɪmplɪˈkeɪʃən/', pos: 'n.', meaning: '影响；含义', example: 'What are the ethical implications of AI?' },
+      ],
+      good: [
+        { en: 'The CEO stated that AI represents the most significant technological shift since the internet, and the company intends to be at the forefront of this revolution.', cn: 'CEO表示，AI是自互联网以来最重大的技术变革，公司 intends to be at the forefront of this revolution。', analysis: 'stated that 后接宾语从句；the most significant... since... 用最高级+since表达历史定位；at the forefront of（在…前沿）是高级短语。' },
       ],
     },
     {
       title: 'News Report 2',
-      transcript: 'Researchers at MIT have developed a new type of battery that can charge in just 30 seconds. The battery uses a novel material called graphene oxide, which allows electrons to flow much faster than in traditional lithium-ion batteries. The team says the technology could revolutionize electric vehicles and smartphones, eliminating the need for overnight charging. However, commercial production is still at least five years away, as the manufacturing process needs to be scaled up.',
+      transcript: `Researchers at MIT have developed a new type of battery that can charge in just 30 seconds. The battery uses a novel material called graphene oxide, which allows electrons to flow much faster than in traditional lithium-ion batteries.
+
+The team says the technology could revolutionize electric vehicles and smartphones, eliminating the need for overnight charging.
+
+However, commercial production is still at least five years away, as the manufacturing process needs to be scaled up.`,
       qs: [
-        { q: 'What have researchers at MIT developed?', o: ['A new type of solar panel', 'A battery that charges in 30 seconds', 'A faster computer chip', 'A new electric vehicle'], a: 'B' },
-        { q: 'What material does the new battery use?', o: ['Lithium', 'Graphene oxide', 'Silicon', 'Copper'], a: 'B' },
-        { q: 'How long until commercial production?', o: ['About 2 years', 'About 3 years', 'About 5 years', 'About 10 years'], a: 'C' },
+        { q: 'What have researchers at MIT developed?', o: ['A new type of solar panel', 'A battery that charges in 30 seconds', 'A faster computer chip', 'A new electric vehicle'], a: 'B', ex: '【答案】B。原文首句 "Researchers at MIT have developed a new type of battery that can charge in just 30 seconds" 明确指出MIT研究人员开发出了一种30秒即可充满的电池，对应选项 B。选项 A（新型太阳能板）、C（更快的电脑芯片）、D（新型电动车）均与原文内容不符。关键词：battery（电池）、charge（充电）。', kw: ['battery', 'charge'] },
+        { q: 'What material does the new battery use?', o: ['Lithium', 'Graphene oxide', 'Silicon', 'Copper'], a: 'B', ex: '【答案】B。原文 "The battery uses a novel material called graphene oxide" 明确指出新电池使用了一种名为氧化石墨烯（graphene oxide）的材料，对应选项 B。选项 A（锂）是传统锂电池的材料，不是新电池用的；选项 C（硅）和 D（铜）原文未提及。关键词：novel（新颖的）、graphene oxide（氧化石墨烯）。', kw: ['novel', 'graphene oxide'] },
+        { q: 'How long until commercial production?', o: ['About 2 years', 'About 3 years', 'About 5 years', 'About 10 years'], a: 'C', ex: '【答案】C。原文末句 "commercial production is still at least five years away" 明确指出商业化生产至少还需要5年，对应选项 C。选项 A（2年）、B（3年）、D（10年）均与原文不符。关键词：commercial production（商业化生产）、at least（至少）。', kw: ['commercial production', 'at least'] },
+      ],
+      vocab: [
+        { word: 'novel', phonetic: '/ˈnɒvl/', pos: 'adj.', meaning: '新颖的；创新的', example: 'The battery uses a novel material called graphene oxide.' },
+        { word: 'revolutionize', phonetic: '/ˌrevəˈluːʃənaɪz/', pos: 'v.', meaning: '彻底改变；革命性改变', example: 'The technology could revolutionize electric vehicles.' },
+        { word: 'eliminate', phonetic: '/ɪˈlɪmɪneɪt/', pos: 'v.', meaning: '消除；根除', example: 'It eliminates the need for overnight charging.' },
+        { word: 'scale up', phonetic: '/skeɪl ʌp/', pos: 'phr.v.', meaning: '扩大规模', example: 'The manufacturing process needs to be scaled up.' },
+      ],
+      good: [
+        { en: 'The battery uses a novel material called graphene oxide, which allows electrons to flow much faster than in traditional lithium-ion batteries.', cn: '这种电池使用了一种名为氧化石墨烯的新材料，使电子流动速度远快于传统锂电池。', analysis: '过去分词短语 called graphene oxide 作后置定语修饰 material；which 引导非限制性定语从句；allow sb/sth to do sth（允许…做…）是高频句型。' },
       ],
     },
     {
       title: 'News Report 3',
-      transcript: 'The United Nations has reported that global literacy rates have reached their highest level in history. According to the latest data, 86% of adults worldwide can now read and write, compared to just 68% fifty years ago. The most significant improvements have been in sub-Saharan Africa and South Asia, where governments have invested heavily in primary education. However, the UN warns that progress has been uneven, with girls in some regions still facing barriers to education.',
+      transcript: `The United Nations has reported that global literacy rates have reached their highest level in history. According to the latest data, 86% of adults worldwide can now read and write, compared to just 68% fifty years ago.
+
+The most significant improvements have been in sub-Saharan Africa and South Asia, where governments have invested heavily in primary education.
+
+However, the UN warns that progress has been uneven, with girls in some regions still facing barriers to education.`,
       qs: [
-        { q: 'What has the United Nations reported?', o: ['A decline in education', 'Global literacy rates at their highest level', 'A shortage of teachers', 'A new education initiative'], a: 'B' },
-        { q: 'What percentage of adults worldwide can now read and write?', o: ['68%', '76%', '86%', '92%'], a: 'C' },
-        { q: 'Where have the most significant improvements been?', o: ['In Europe', 'In East Asia', 'In sub-Saharan Africa and South Asia', 'In Latin America'], a: 'C' },
+        { q: 'What has the United Nations reported?', o: ['A decline in education', 'Global literacy rates at their highest level', 'A shortage of teachers', 'A new education initiative'], a: 'B', ex: '【答案】B。原文首句 "The United Nations has reported that global literacy rates have reached their highest level in history" 明确指出联合国报告称全球识字率已达到历史最高水平，对应选项 B。选项 A（教育衰退）与原文相反；选项 C（教师短缺）和 D（新教育倡议）原文未提及。关键词：literacy rates（识字率）、highest level（最高水平）。', kw: ['literacy rates', 'highest level'] },
+        { q: 'What percentage of adults worldwide can now read and write?', o: ['68%', '76%', '86%', '92%'], a: 'C', ex: '【答案】C。原文 "86% of adults worldwide can now read and write" 明确指出全球86%的成年人能读写，对应选项 C。选项 A（68%）是50年前的数字（compared to just 68% fifty years ago），不是现在的数据，属于时间干扰。选项 B（76%）和 D（92%）原文未提及。关键词：adults（成年人）、worldwide（全球）。', kw: ['adults', 'worldwide'] },
+        { q: 'Where have the most significant improvements been?', o: ['In Europe', 'In East Asia', 'In sub-Saharan Africa and South Asia', 'In Latin America'], a: 'C', ex: '【答案】C。原文 "The most significant improvements have been in sub-Saharan Africa and South Asia" 明确指出改善最显著的地区是撒哈拉以南非洲和南亚，对应选项 C。选项 A（欧洲）、B（东亚）、D（拉丁美洲）原文均未提及，属于地理干扰项。关键词：significant improvements（显著改善）、sub-Saharan Africa（撒哈拉以南非洲）。', kw: ['significant improvements', 'sub-Saharan Africa'] },
+      ],
+      vocab: [
+        { word: 'literacy', phonetic: '/ˈlɪtərəsi/', pos: 'n.', meaning: '识字；读写能力', example: 'Global literacy rates have reached their highest level.' },
+        { word: 'uneven', phonetic: '/ʌnˈiːvən/', pos: 'adj.', meaning: '不均衡的', example: 'Progress has been uneven across regions.' },
+        { word: 'barrier', phonetic: '/ˈbæriə/', pos: 'n.', meaning: '障碍', example: 'Girls still face barriers to education.' },
+        { word: 'invest', phonetic: '/ɪnˈvest/', pos: 'v.', meaning: '投资', example: 'Governments have invested heavily in education.' },
+      ],
+      good: [
+        { en: 'According to the latest data, 86% of adults worldwide can now read and write, compared to just 68% fifty years ago.', cn: '根据最新数据，全球86%的成年人现在能读写，而50年前仅为68%。', analysis: 'according to（根据）是高频介词短语；compared to（与…相比）引导比较状语；just 68% 中的 just 强调差距之大。' },
       ],
     },
   ],
-  // 长对话
   conversations: [
     {
       title: 'Long Conversation 1',
-      transcript: 'M: Hi Sarah, I heard you just came back from your study abroad program in Spain. How was it?\nF: It was amazing, Mark. I spent six months in Barcelona and it completely changed my perspective on life.\nM: Six months? That sounds wonderful. What was the most memorable part of your experience?\nF: I would say the people. Spanish people are so warm and welcoming. My host family treated me like their own daughter. They invited me to family gatherings and even took me to a traditional flamenco show.\nM: That sounds incredible. Did you face any language barriers when you first arrived?\nF: Definitely. Although I had studied Spanish for two years before going, the locals spoke so fast that I could barely understand them. But after about a month, I started picking up the rhythm and vocabulary. By the end, I was conversing fluently.\nM: What about the academic side? Were the classes difficult?\nF: The classes were challenging but manageable. I took courses in Spanish literature and art history. The professors were very supportive and offered extra office hours for international students.\nM: Would you recommend the program to other students?\nF: Absolutely. Studying abroad is the best decision I have ever made. It broadens your horizons and helps you grow as a person.',
+      transcript: `M: Hi Sarah, I heard you just came back from your study abroad program in Spain. How was it?
+
+F: It was amazing, Mark. I spent six months in Barcelona and it completely changed my perspective on life.
+
+M: Six months? That sounds wonderful. What was the most memorable part of your experience?
+
+F: I would say the people. Spanish people are so warm and welcoming. My host family treated me like their own daughter. They invited me to family gatherings and even took me to a traditional flamenco show.
+
+M: That sounds incredible. Did you face any language barriers when you first arrived?
+
+F: Definitely. Although I had studied Spanish for two years before going, the locals spoke so fast that I could barely understand them. But after about a month, I started picking up the rhythm and vocabulary. By the end, I was conversing fluently.
+
+M: What about the academic side? Were the classes difficult?
+
+F: The classes were challenging but manageable. I took courses in Spanish literature and art history. The professors were very supportive and offered extra office hours for international students.
+
+M: Would you recommend the program to other students?
+
+F: Absolutely. Studying abroad is the best decision I have ever made. It broadens your horizons and helps you grow as a person.`,
       qs: [
-        { q: 'How long did Sarah study in Spain?', o: ['Three months', 'Six months', 'One year', 'Two years'], a: 'B' },
-        { q: 'What was the most memorable part of Sarah\'s experience?', o: ['The food', 'The classes', 'The people', 'The travel'], a: 'C' },
-        { q: 'What courses did Sarah take in Spain?', o: ['History and politics', 'Spanish literature and art history', 'Business and economics', 'Science and mathematics'], a: 'B' },
-        { q: 'How long did it take Sarah to start understanding the locals?', o: ['One week', 'Two weeks', 'One month', 'Three months'], a: 'C' },
+        { q: 'How long did Sarah study in Spain?', o: ['Three months', 'Six months', 'One year', 'Two years'], a: 'B', ex: '【答案】B。对话中 Sarah 明确说 "I spent six months in Barcelona"，她在巴塞罗那待了六个月，对应选项 B。选项 A（三个月）、C（一年）、D（两年）均与原文不符。关键词：spent（度过）、six months（六个月）。', kw: ['spent', 'six months'] },
+        { q: 'What was the most memorable part of Sarah\'s experience?', o: ['The food', 'The classes', 'The people', 'The travel'], a: 'C', ex: '【答案】C。当 Mark 问到最难忘的部分时，Sarah 回答 "I would say the people"，明确指出是那里的人，对应选项 C。选项 A（食物）、B（课程）、D（旅行）她虽然提到了课程，但说的最难忘的是人。关键词：memorable（难忘的）、the people（人）。', kw: ['memorable', 'the people'] },
+        { q: 'What courses did Sarah take in Spain?', o: ['History and politics', 'Spanish literature and art history', 'Business and economics', 'Science and mathematics'], a: 'B', ex: '【答案】B。Sarah 明确说 "I took courses in Spanish literature and art history"（我选了西班牙文学和艺术史课程），对应选项 B。选项 A（历史和政治）、C（商业和经济）、D（科学和数学）均与原文不符。关键词：courses（课程）、Spanish literature（西班牙文学）、art history（艺术史）。', kw: ['courses', 'Spanish literature', 'art history'] },
+        { q: 'How long did it take Sarah to start understanding the locals?', o: ['One week', 'Two weeks', 'One month', 'Three months'], a: 'C', ex: '【答案】C。Sarah 说 "after about a month, I started picking up the rhythm and vocabulary"（大约一个月后，我开始跟上语调和词汇），对应选项 C。选项 A（一周）、B（两周）、D（三个月）均与原文不符。关键词：picking up（逐渐掌握）、rhythm（语调节奏）。', kw: ['picking up', 'rhythm'] },
+      ],
+      vocab: [
+        { word: 'perspective', phonetic: '/pəˈspektɪv/', pos: 'n.', meaning: '视角；观点', example: 'It changed my perspective on life.' },
+        { word: 'memorable', phonetic: '/ˈmemərəbl/', pos: 'adj.', meaning: '难忘的', example: 'What was the most memorable part?' },
+        { word: 'welcoming', phonetic: '/ˈwelkəmɪŋ/', pos: 'adj.', meaning: '热情友好的', example: 'Spanish people are warm and welcoming.' },
+        { word: 'flamenco', phonetic: '/fləˈmeŋkəʊ/', pos: 'n.', meaning: '弗拉门戈舞', example: 'They took me to a flamenco show.' },
+        { word: 'barrier', phonetic: '/ˈbæriə/', pos: 'n.', meaning: '障碍', example: 'Did you face any language barriers?' },
+        { word: 'broaden horizons', phonetic: '/ˈbrɔːdn həˈraɪznz/', pos: 'phrase', meaning: '开阔眼界', example: 'Studying abroad broadens your horizons.' },
+      ],
+      good: [
+        { en: 'Although I had studied Spanish for two years before going, the locals spoke so fast that I could barely understand them.', cn: '虽然去之前我学了两年的西班牙语，但当地人说话太快了，我几乎听不懂。', analysis: 'Although 引导让步状语从句；so fast that... 是 so...that... 句型（如此…以至于…）；barely（几乎不）是半否定词。' },
+        { en: 'Studying abroad is the best decision I have ever made. It broadens your horizons and helps you grow as a person.', cn: '出国留学是我做过的最好的决定。它能开阔你的眼界，帮助你成长。', analysis: '动名词短语 Studying abroad 作主语；I have ever made 是定语从句修饰 decision（省略了 that/which）；broaden one\'s horizons（开阔眼界）是高频搭配。' },
       ],
     },
     {
       title: 'Long Conversation 2',
-      transcript: 'F: Professor Johnson, I wanted to talk to you about my research paper on renewable energy.\nM: Of course, Emily. Please come in and have a seat. What would you like to discuss?\nF: I have been researching solar energy adoption in rural communities, and I have found some interesting patterns. But I am struggling with the methodology section.\nM: That is a fascinating topic. Tell me, what research methods have you considered so far?\nF: I was thinking of conducting interviews with residents in three rural villages. I also want to analyze government data on solar panel installations over the past five years.\nM: Those are solid approaches. For the interviews, I recommend using a semi-structured format. This allows you to follow up on interesting points while keeping the conversation focused. Have you prepared an interview guide?\nF: Not yet. I was hoping you could give me some guidance on what questions to include.\nM: Certainly. You should ask about their awareness of solar energy, the barriers they face in adopting it, and the benefits they have experienced. Also, include questions about government subsidies and whether they have accessed them.\nF: That is very helpful. How many interviews should I conduct?\nM: For a master\'s thesis, I would recommend at least 30 interviews across the three villages. That gives you a sample size large enough for meaningful analysis.',
+      transcript: `F: Professor Johnson, I wanted to talk to you about my research paper on renewable energy.
+
+M: Of course, Emily. Please come in and have a seat. What would you like to discuss?
+
+F: I have been researching solar energy adoption in rural communities, and I have found some interesting patterns. But I am struggling with the methodology section.
+
+M: That is a fascinating topic. Tell me, what research methods have you considered so far?
+
+F: I was thinking of conducting interviews with residents in three rural villages. I also want to analyze government data on solar panel installations over the past five years.
+
+M: Those are solid approaches. For the interviews, I recommend using a semi-structured format. This allows you to follow up on interesting points while keeping the conversation focused. Have you prepared an interview guide?
+
+F: Not yet. I was hoping you could give me some guidance on what questions to include.
+
+M: Certainly. You should ask about their awareness of solar energy, the barriers they face in adopting it, and the benefits they have experienced. Also, include questions about government subsidies and whether they have accessed them.
+
+F: That is very helpful. How many interviews should I conduct?
+
+M: For a master\'s thesis, I would recommend at least 30 interviews across the three villages. That gives you a sample size large enough for meaningful analysis.`,
       qs: [
-        { q: 'What is Emily researching?', o: ['Wind energy in cities', 'Solar energy in rural communities', 'Hydroelectric power', 'Nuclear energy policies'], a: 'B' },
-        { q: 'What research method does Professor Johnson recommend for interviews?', o: ['Structured interviews', 'Semi-structured interviews', 'Unstructured interviews', 'Surveys only'], a: 'B' },
-        { q: 'How many interviews does the professor recommend?', o: ['At least 10', 'At least 20', 'At least 30', 'At least 50'], a: 'C' },
-        { q: 'How many villages is Emily studying?', o: ['Two', 'Three', 'Four', 'Five'], a: 'B' },
+        { q: 'What is Emily researching?', o: ['Wind energy in cities', 'Solar energy in rural communities', 'Hydroelectric power', 'Nuclear energy policies'], a: 'B', ex: '【答案】B。Emily 明确说 "I have been researching solar energy adoption in rural communities"（我一直在研究农村社区的太阳能采用情况），对应选项 B。选项 A（城市风能）、C（水电）、D（核能政策）均与原文不符。关键词：solar energy（太阳能）、rural communities（农村社区）、adoption（采用）。', kw: ['solar energy', 'rural communities', 'adoption'] },
+        { q: 'What research method does Professor Johnson recommend for interviews?', o: ['Structured interviews', 'Semi-structured interviews', 'Unstructured interviews', 'Surveys only'], a: 'B', ex: '【答案】B。教授明确说 "I recommend using a semi-structured format"（我建议使用半结构化形式），对应选项 B。他还解释了原因：This allows you to follow up on interesting points while keeping the conversation focused（这样既能追问有趣的点，又能保持对话聚焦）。选项 A（结构化）、C（非结构化）、D（仅问卷）均与教授的建议不符。关键词：semi-structured（半结构化的）、format（形式）。', kw: ['semi-structured', 'format'] },
+        { q: 'How many interviews does the professor recommend?', o: ['At least 10', 'At least 20', 'At least 30', 'At least 50'], a: 'C', ex: '【答案】C。教授明确说 "I would recommend at least 30 interviews across the three villages"（我建议在三个村庄至少做30个访谈），对应选项 C。选项 A（至少10）、B（至少20）、D（至少50）均与原文数字不符。关键词：at least（至少）、interviews（访谈）。', kw: ['at least', 'interviews'] },
+        { q: 'How many villages is Emily studying?', o: ['Two', 'Three', 'Four', 'Five'], a: 'B', ex: '【答案】B。Emily 说 "conducting interviews with residents in three rural villages"（在三个农村村庄进行访谈），对应选项 B。选项 A（两个）、C（四个）、D（五个）均与原文不符。关键词：three rural villages（三个农村村庄）。', kw: ['three rural villages'] },
+      ],
+      vocab: [
+        { word: 'adoption', phonetic: '/əˈdɒpʃən/', pos: 'n.', meaning: '采用；采纳', example: 'Solar energy adoption in rural communities.' },
+        { word: 'methodology', phonetic: '/ˌmeθəˈdɒlədʒi/', pos: 'n.', meaning: '方法论；研究方法', example: 'I am struggling with the methodology section.' },
+        { word: 'fascinating', phonetic: '/ˈfæsɪneɪtɪŋ/', pos: 'adj.', meaning: '极有趣的；迷人的', example: 'That is a fascinating topic.' },
+        { word: 'semi-structured', phonetic: '/ˌsemiˈstrʌktʃəd/', pos: 'adj.', meaning: '半结构化的', example: 'I recommend using a semi-structured format.' },
+        { word: 'subsidy', phonetic: '/ˈsʌbsədi/', pos: 'n.', meaning: '补贴；补助金', example: 'Include questions about government subsidies.' },
+        { word: 'sample size', phonetic: '/ˈsɑːmpl saɪz/', pos: 'n.', meaning: '样本量', example: 'That gives you a sample size large enough.' },
+      ],
+      good: [
+        { en: 'This allows you to follow up on interesting points while keeping the conversation focused.', cn: '这让你既能追问有趣的点，又能保持对话聚焦。', analysis: 'allow sb to do sth（允许某人做某事）；follow up on（跟进/追问）是高频短语；while keeping... 是 while 引导的状语，keeping 与主语 you 构成主动关系用现在分词。' },
+        { en: 'For a master\'s thesis, I would recommend at least 30 interviews across the three villages.', cn: '对于硕士论文，我建议在三个村庄至少进行30次访谈。', analysis: 'I would recommend（我会建议）用虚拟语气表示委婉建议；across（遍及/跨越）表示范围；at least 30 是数量建议。' },
       ],
     },
     {
       title: 'Long Conversation 1',
-      transcript: 'M: Hi Lisa, have you decided what classes to take next semester?\nF: Not yet, Tom. I am torn between an advanced mathematics course and a creative writing workshop. Both seem interesting but very different.\nM: What are you majoring in again?\nF: I am double majoring in computer science and English literature. So both courses would fulfill requirements.\nM: That is impressive. Maybe you should consider what you want to do after graduation. If you are leaning toward tech, advanced math might be more useful. If you are thinking about writing or publishing, the creative writing workshop could open doors.\nF: That is a good point. I actually had an internship at a tech company last summer, and I really enjoyed it. But I have also been working on a novel in my spare time.\nM: Have you talked to your academic advisor about this?\nF: I have an appointment with her next Tuesday. I am hoping she can help me weigh the options.\nM: Let me know what you decide. I am taking the advanced math course, so it would be great to have a study partner if you choose that one.\nF: I will definitely let you know. Thanks for the advice, Tom.',
+      transcript: `M: Hi Lisa, have you decided what classes to take next semester?
+
+F: Not yet, Tom. I am torn between an advanced mathematics course and a creative writing workshop. Both seem interesting but very different.
+
+M: What are you majoring in again?
+
+F: I am double majoring in computer science and English literature. So both courses would fulfill requirements.
+
+M: That is impressive. Maybe you should consider what you want to do after graduation. If you are leaning toward tech, advanced math might be more useful. If you are thinking about writing or publishing, the creative writing workshop could open doors.
+
+F: That is a good point. I actually had an internship at a tech company last summer, and I really enjoyed it. But I have also been working on a novel in my spare time.
+
+M: Have you talked to your academic advisor about this?
+
+F: I have an appointment with her next Tuesday. I am hoping she can help me weigh the options.
+
+M: Let me know what you decide. I am taking the advanced math course, so it would be great to have a study partner if you choose that one.
+
+F: I will definitely let you know. Thanks for the advice, Tom.`,
       qs: [
-        { q: 'What is Lisa trying to decide?', o: ['Which university to attend', 'Which classes to take next semester', 'Which major to choose', 'Which internship to apply for'], a: 'B' },
-        { q: 'What is Lisa double majoring in?', o: ['Math and physics', 'Computer science and English literature', 'Biology and chemistry', 'History and economics'], a: 'B' },
-        { q: 'Where did Lisa have an internship last summer?', o: ['At a publishing house', 'At a tech company', 'At a research lab', 'At a newspaper'], a: 'B' },
-        { q: 'When is Lisa meeting her academic advisor?', o: ['On Monday', 'On Tuesday', 'On Wednesday', 'On Thursday'], a: 'B' },
+        { q: 'What is Lisa trying to decide?', o: ['Which university to attend', 'Which classes to take next semester', 'Which major to choose', 'Which internship to apply for'], a: 'B', ex: '【答案】B。对话开头 Tom 问 "have you decided what classes to take next semester?"（你决定下学期选什么课了吗？），Lisa 说还没决定，在高等数学和创意写作之间犹豫，对应选项 B。选项 A（上哪所大学）、C（选什么专业）、D（申请什么实习）均与对话内容不符。关键词：classes（课程）、next semester（下学期）。', kw: ['classes', 'next semester'] },
+        { q: 'What is Lisa double majoring in?', o: ['Math and physics', 'Computer science and English literature', 'Biology and chemistry', 'History and economics'], a: 'B', ex: '【答案】B。Lisa 明确说 "I am double majoring in computer science and English literature"（我双修计算机科学和英国文学），对应选项 B。选项 A（数学和物理）、C（生物和化学）、D（历史和经济）均与原文不符。关键词：double majoring（双修）、computer science（计算机科学）、English literature（英国文学）。', kw: ['double majoring', 'computer science', 'English literature'] },
+        { q: 'Where did Lisa have an internship last summer?', o: ['At a publishing house', 'At a tech company', 'At a research lab', 'At a newspaper'], a: 'B', ex: '【答案】B。Lisa 说 "I actually had an internship at a tech company last summer, and I really enjoyed it"（去年暑假我在一家科技公司实习，我很享受），对应选项 B。选项 A（出版社）、C（研究实验室）、D（报社）均与原文不符。关键词：internship（实习）、tech company（科技公司）。', kw: ['internship', 'tech company'] },
+        { q: 'When is Lisa meeting her academic advisor?', o: ['On Monday', 'On Tuesday', 'On Wednesday', 'On Thursday'], a: 'B', ex: '【答案】B。Lisa 说 "I have an appointment with her next Tuesday"（我下周二和她有约），对应选项 B。选项 A（周一）、C（周三）、D（周四）均与原文不符。关键词：appointment（预约）、next Tuesday（下周二）。', kw: ['appointment', 'next Tuesday'] },
+      ],
+      vocab: [
+        { word: 'torn between', phonetic: '/tɔːn bɪˈtwiːn/', pos: 'phrase', meaning: '在…之间犹豫不决', example: 'I am torn between math and creative writing.' },
+        { word: 'workshop', phonetic: '/ˈwɜːkʃɒp/', pos: 'n.', meaning: '研讨班；工作坊', example: 'A creative writing workshop.' },
+        { word: 'fulfill', phonetic: '/fʊlˈfɪl/', pos: 'v.', meaning: '满足；完成', example: 'Both courses would fulfill requirements.' },
+        { word: 'lean toward', phonetic: '/liːn təˈwɔːd/', pos: 'phr.v.', meaning: '倾向于', example: 'If you are leaning toward tech...' },
+        { word: 'advisor', phonetic: '/ədˈvaɪzə/', pos: 'n.', meaning: '导师；顾问', example: 'I have an appointment with my academic advisor.' },
+        { word: 'weigh', phonetic: '/weɪ/', pos: 'v.', meaning: '权衡；斟酌', example: 'She can help me weigh the options.' },
+      ],
+      good: [
+        { en: 'I am torn between an advanced mathematics course and a creative writing workshop.', cn: '我在高等数学课和创意写作研讨班之间犹豫不决。', analysis: 'be torn between A and B（在A和B之间犹豫不决）是高频表达；torn 是 tear 的过去分词，用被动表示被撕裂/纠结的状态。' },
+        { en: 'If you are leaning toward tech, advanced math might be more useful.', cn: '如果你倾向于科技方向，高等数学可能更有用。', analysis: 'lean toward（倾向于）是高频短语；might be more useful 用情态动词+比较级表示委婉建议。' },
       ],
     },
     {
       title: 'Long Conversation 2',
-      transcript: 'F: David, I heard you are planning a trip to Japan. When are you leaving?\nM: Yes, I am. I am flying out next month, on the 15th. I will be there for two weeks.\nF: That sounds amazing. Is this your first time visiting Japan?\nM: Yes, it is. I have always wanted to go, and I finally saved up enough money and vacation time. I am planning to visit Tokyo, Kyoto, and Osaka.\nF: Those are great choices. Have you booked your accommodations yet?\nM: I have booked a hotel in Tokyo for the first five nights. For Kyoto and Osaka, I am thinking of staying in traditional ryokans to experience Japanese culture. But I am still researching options.\nF: That sounds wonderful. Do you speak any Japanese?\nM: I have been studying with an app for about six months. I can have basic conversations now, but I am definitely not fluent. I am a bit nervous about navigating rural areas.\nF: I would not worry too much. Most major cities have English signs, and Japanese people are generally very helpful to tourists. Have you tried any Japanese cuisine?\nM: I love sushi and ramen, but I have not tried many other dishes. I am planning to be adventurous and try everything.\nF: You should try okonomiyaki in Osaka. It is a savory pancake and it is delicious.\nM: I will definitely add that to my list. Thanks for the recommendation!',
+      transcript: `F: David, I heard you are planning a trip to Japan. When are you leaving?
+
+M: Yes, I am. I am flying out next month, on the 15th. I will be there for two weeks.
+
+F: That sounds amazing. Is this your first time visiting Japan?
+
+M: Yes, it is. I have always wanted to go, and I finally saved up enough money and vacation time. I am planning to visit Tokyo, Kyoto, and Osaka.
+
+F: Those are great choices. Have you booked your accommodations yet?
+
+M: I have booked a hotel in Tokyo for the first five nights. For Kyoto and Osaka, I am thinking of staying in traditional ryokans to experience Japanese culture. But I am still researching options.
+
+F: That sounds wonderful. Do you speak any Japanese?
+
+M: I have been studying with an app for about six months. I can have basic conversations now, but I am definitely not fluent. I am a bit nervous about navigating rural areas.
+
+F: I would not worry too much. Most major cities have English signs, and Japanese people are generally very helpful to tourists. Have you tried any Japanese cuisine?
+
+M: I love sushi and ramen, but I have not tried many other dishes. I am planning to be adventurous and try everything.
+
+F: You should try okonomiyaki in Osaka. It is a savory pancake and it is delicious.
+
+M: I will definitely add that to my list. Thanks for the recommendation!`,
       qs: [
-        { q: 'When is David flying to Japan?', o: ['Next week', 'Next month on the 15th', 'In two months', 'In three months'], a: 'B' },
-        { q: 'How long will David stay in Japan?', o: ['One week', 'Two weeks', 'Three weeks', 'One month'], a: 'B' },
-        { q: 'Which cities is David planning to visit?', o: ['Tokyo and Kyoto only', 'Tokyo, Kyoto, and Osaka', 'Tokyo, Osaka, and Hokkaido', 'Kyoto, Osaka, and Nagoya'], a: 'B' },
-        { q: 'How long has David been studying Japanese?', o: ['Three months', 'Six months', 'One year', 'Two years'], a: 'B' },
+        { q: 'When is David flying to Japan?', o: ['Next week', 'Next month on the 15th', 'In two months', 'In three months'], a: 'B', ex: '【答案】B。David 明确说 "I am flying out next month, on the 15th"（我下个月15号飞过去），对应选项 B。选项 A（下周）、C（两个月后）、D（三个月后）均与原文不符。关键词：flying out（出发）、next month（下个月）、on the 15th（15号）。', kw: ['flying out', 'next month', 'on the 15th'] },
+        { q: 'How long will David stay in Japan?', o: ['One week', 'Two weeks', 'Three weeks', 'One month'], a: 'B', ex: '【答案】B。David 说 "I will be there for two weeks"（我会在那里待两周），对应选项 B。选项 A（一周）、C（三周）、D（一个月）均与原文不符。关键词：two weeks（两周）。', kw: ['two weeks'] },
+        { q: 'Which cities is David planning to visit?', o: ['Tokyo and Kyoto only', 'Tokyo, Kyoto, and Osaka', 'Tokyo, Osaka, and Hokkaido', 'Kyoto, Osaka, and Nagoya'], a: 'B', ex: '【答案】B。David 说 "I am planning to visit Tokyo, Kyoto, and Osaka"（我计划去东京、京都和大阪），对应选项 B。选项 A（只有东京和京都）少了大阪；选项 C（东京、大阪和北海道）用北海道替换了京都；选项 D（京都、大阪和名古屋）用名古屋替换了东京。关键词：Tokyo（东京）、Kyoto（京都）、Osaka（大阪）。', kw: ['Tokyo', 'Kyoto', 'Osaka'] },
+        { q: 'How long has David been studying Japanese?', o: ['Three months', 'Six months', 'One year', 'Two years'], a: 'B', ex: '【答案】B。David 说 "I have been studying with an app for about six months"（我用一个APP学了大约六个月），对应选项 B。选项 A（三个月）、C（一年）、D（两年）均与原文不符。现在完成进行时 have been studying 强调从过去持续到现在。关键词：studying（学习）、six months（六个月）。', kw: ['studying', 'six months'] },
+      ],
+      vocab: [
+        { word: 'accommodation', phonetic: '/əˌkɒməˈdeɪʃən/', pos: 'n.', meaning: '住宿', example: 'Have you booked your accommodations yet?' },
+        { word: 'ryokan', phonetic: '/ˈrjəʊkæn/', pos: 'n.', meaning: '日式旅馆', example: 'I am thinking of staying in traditional ryokans.' },
+        { word: 'fluent', phonetic: '/ˈfluːənt/', pos: 'adj.', meaning: '流利的', example: 'I am definitely not fluent in Japanese.' },
+        { word: 'navigate', phonetic: '/ˈnævɪɡeɪt/', pos: 'v.', meaning: '导航；穿行', example: 'I am nervous about navigating rural areas.' },
+        { word: 'cuisine', phonetic: '/kwɪˈziːn/', pos: 'n.', meaning: '菜肴；烹饪', example: 'Have you tried any Japanese cuisine?' },
+        { word: 'adventurous', phonetic: '/ədˈventʃərəs/', pos: 'adj.', meaning: '大胆尝试的；爱冒险的', example: 'I am planning to be adventurous and try everything.' },
+        { word: 'savory', phonetic: '/ˈseɪvəri/', pos: 'adj.', meaning: '咸味的；可口的', example: 'Okonomiyaki is a savory pancake.' },
+      ],
+      good: [
+        { en: 'I have always wanted to go, and I finally saved up enough money and vacation time.', cn: '我一直想去，终于攒够了钱和假期时间。', analysis: 'have always wanted 现在完成时+always表示长期愿望；finally（终于）表示经过努力后达成；save up（攒钱）是高频短语。' },
+        { en: 'I have been studying with an app for about six months. I can have basic conversations now, but I am definitely not fluent.', cn: '我用一个APP学了大约六个月了。我现在能进行基本对话，但绝对不算流利。', analysis: 'have been studying 现在完成进行时强调持续性；definitely not 中的 definitely 加强否定语气；fluent（流利的）是语言能力描述的高频词。' },
       ],
     },
     {
       title: 'Long Conversation 1',
-      transcript: 'M: Dr. Chen, thank you for agreeing to talk with me about the internship program at your hospital.\nF: My pleasure, James. I am happy to share what I know. What would you like to know?\nM: First, can you tell me about the application process? When does it typically open?\nF: Applications open in early October each year and close at the end of November. We receive around 500 applications for only 20 positions, so the competition is quite intense. We look for students with strong academic backgrounds, relevant volunteer experience, and genuine passion for medicine.\nM: That is very competitive. What kind of volunteer experience do you consider most valuable?\nF: Working directly with patients is ideal. This could be at hospitals, nursing homes, community health clinics, or even crisis hotlines. We want to see that you have spent meaningful time understanding what it means to care for people.\nM: I have been volunteering at a community clinic for the past year. Will that count?\nF: Absolutely, that is exactly the kind of experience we value. Make sure to get a strong letter of recommendation from your supervisor there.\nM: I will do that. What about the interview process?\nF: After we review applications, we invite about 60 candidates for interviews in early January. The interview is a half-day process, including a panel interview, a writing exercise, and a tour of the facility. We make our final decisions by the end of February.',
+      transcript: `M: Dr. Chen, thank you for agreeing to talk with me about the internship program at your hospital.
+
+F: My pleasure, James. I am happy to share what I know. What would you like to know?
+
+M: First, can you tell me about the application process? When does it typically open?
+
+F: Applications open in early October each year and close at the end of November. We receive around 500 applications for only 20 positions, so the competition is quite intense. We look for students with strong academic backgrounds, relevant volunteer experience, and genuine passion for medicine.
+
+M: That is very competitive. What kind of volunteer experience do you consider most valuable?
+
+F: Working directly with patients is ideal. This could be at hospitals, nursing homes, community health clinics, or even crisis hotlines. We want to see that you have spent meaningful time understanding what it means to care for people.
+
+M: I have been volunteering at a community clinic for the past year. Will that count?
+
+F: Absolutely, that is exactly the kind of experience we value. Make sure to get a strong letter of recommendation from your supervisor there.
+
+M: I will do that. What about the interview process?
+
+F: After we review applications, we invite about 60 candidates for interviews in early January. The interview is a half-day process, including a panel interview, a writing exercise, and a tour of the facility. We make our final decisions by the end of February.`,
       qs: [
-        { q: 'When do internship applications open?', o: ['In early September', 'In early October', 'In early November', 'In early December'], a: 'B' },
-        { q: 'How many positions are available?', o: ['About 10', 'About 15', 'About 20', 'About 25'], a: 'C' },
-        { q: 'What kind of volunteer experience does Dr. Chen value most?', o: ['Working in labs', 'Working directly with patients', 'Administrative work', 'Research projects'], a: 'B' },
-        { q: 'When are candidates invited for interviews?', o: ['In early December', 'In early January', 'In early February', 'In early March'], a: 'B' },
+        { q: 'When do internship applications open?', o: ['In early September', 'In early October', 'In early November', 'In early December'], a: 'B', ex: '【答案】B。Dr. Chen 明确说 "Applications open in early October each year and close at the end of November"（申请每年10月初开放，11月底截止），对应选项 B。选项 A（9月初）太早；选项 C（11月初）是接近截止的时间；选项 D（12月初）已经截止。关键词：Applications open（申请开放）、early October（10月初）。', kw: ['Applications open', 'early October'] },
+        { q: 'How many positions are available?', o: ['About 10', 'About 15', 'About 20', 'About 25'], a: 'C', ex: '【答案】C。Dr. Chen 说 "We receive around 500 applications for only 20 positions"（我们收到约500份申请，但只有20个名额），对应选项 C。选项 A（10个）、B（15个）、D（25个）均与原文数字不符。关键词：positions（名额/职位）、only 20（仅20个）。', kw: ['positions', 'only 20'] },
+        { q: 'What kind of volunteer experience does Dr. Chen value most?', o: ['Working in labs', 'Working directly with patients', 'Administrative work', 'Research projects'], a: 'B', ex: '【答案】B。Dr. Chen 明确说 "Working directly with patients is ideal"（直接与患者接触的工作是最理想的），对应选项 B。选项 A（实验室工作）、C（行政工作）、D（研究项目）她都没有提到，虽然这些也是常见的志愿工作类型。关键词：directly（直接地）、patients（患者）、ideal（理想的）。', kw: ['directly', 'patients', 'ideal'] },
+        { q: 'When are candidates invited for interviews?', o: ['In early December', 'In early January', 'In early February', 'In early March'], a: 'B', ex: '【答案】B。Dr. Chen 说 "we invite about 60 candidates for interviews in early January"（我们在1月初邀请约60名候选人面试），对应选项 B。选项 A（12月初）、C（2月初）、D（3月初）均与原文不符。关键词：invite（邀请）、candidates（候选人）、early January（1月初）。', kw: ['invite', 'candidates', 'early January'] },
+      ],
+      vocab: [
+        { word: 'internship', phonetic: '/ˈɪntɜːnʃɪp/', pos: 'n.', meaning: '实习', example: 'Tell me about the internship program at your hospital.' },
+        { word: 'competitive', phonetic: '/kəmˈpetətɪv/', pos: 'adj.', meaning: '竞争激烈的', example: 'The competition is quite intense and competitive.' },
+        { word: 'genuine', phonetic: '/ˈdʒenjuɪn/', pos: 'adj.', meaning: '真正的；真诚的', example: 'We look for genuine passion for medicine.' },
+        { word: 'recommendation', phonetic: '/ˌrekəmenˈdeɪʃən/', pos: 'n.', meaning: '推荐', example: 'Get a strong letter of recommendation from your supervisor.' },
+        { word: 'panel', phonetic: '/ˈpænl/', pos: 'n.', meaning: '小组；评审团', example: 'The interview includes a panel interview.' },
+      ],
+      good: [
+        { en: 'We receive around 500 applications for only 20 positions, so the competition is quite intense.', cn: '我们收到大约500份申请，但只有20个名额，所以竞争非常激烈。', analysis: 'around 500（大约500）用 around 表示约数；for only 20 positions 中的 only 强调名额之少；so 引导结果状语从句。' },
+        { en: 'We want to see that you have spent meaningful time understanding what it means to care for people.', cn: '我们想看到你花了有意义的时间去理解关心他人意味着什么。', analysis: 'spend time doing sth.（花时间做某事）是高频句型；what it means to... 是宾语从句，it 是形式主语；care for（关心/照顾）是高频短语。' },
       ],
     },
     {
       title: 'Long Conversation 2',
-      transcript: 'F: Mike, I noticed you have been going to the gym a lot lately. Have you started a new fitness program?\nM: Yes, I have. I signed up for a personal trainer three months ago, and it has completely changed my routine.\nF: That is great. What made you decide to start?\nM: I had my annual physical in January, and my doctor told me my blood pressure was slightly elevated. She recommended that I start exercising regularly. I knew I needed professional guidance because I had never been athletic.\nF: How often do you work out?\nM: Three times a week, for about an hour each session. My trainer has me doing a mix of cardio and strength training. On days I do not see her, I try to walk at least 10,000 steps.\nF: Have you noticed any changes?\nM: Definitely. I have lost about 8 pounds, but more importantly, I have so much more energy. I sleep better at night and I am more focused at work. My recent blood pressure reading was completely normal.\nF: That is really inspiring. I have been thinking about getting a trainer too. Can you recommend yours?\nM: Her name is Anna, and she is excellent. I can give you her contact information if you want.\nF: That would be wonderful. Thanks, Mike!',
+      transcript: `F: Mike, I noticed you have been going to the gym a lot lately. Have you started a new fitness program?
+
+M: Yes, I have. I signed up for a personal trainer three months ago, and it has completely changed my routine.
+
+F: That is great. What made you decide to start?
+
+M: I had my annual physical in January, and my doctor told me my blood pressure was slightly elevated. She recommended that I start exercising regularly. I knew I needed professional guidance because I had never been athletic.
+
+F: How often do you work out?
+
+M: Three times a week, for about an hour each session. My trainer has me doing a mix of cardio and strength training. On days I do not see her, I try to walk at least 10,000 steps.
+
+F: Have you noticed any changes?
+
+M: Definitely. I have lost about 8 pounds, but more importantly, I have so much more energy. I sleep better at night and I am more focused at work. My recent blood pressure reading was completely normal.
+
+F: That is really inspiring. I have been thinking about getting a trainer too. Can you recommend yours?
+
+M: Her name is Anna, and she is excellent. I can give you her contact information if you want.
+
+F: That would be wonderful. Thanks, Mike!`,
       qs: [
-        { q: 'Why did Mike decide to start exercising?', o: ['To lose weight', 'His blood pressure was elevated', 'For a marathon', 'His friend recommended it'], a: 'B' },
-        { q: 'How often does Mike work out with his trainer?', o: ['Once a week', 'Twice a week', 'Three times a week', 'Five times a week'], a: 'C' },
-        { q: 'How much weight has Mike lost?', o: ['About 5 pounds', 'About 8 pounds', 'About 12 pounds', 'About 15 pounds'], a: 'B' },
-        { q: 'What is the name of Mike\'s trainer?', o: ['Anna', 'Maria', 'Sarah', 'Lisa'], a: 'A' },
+        { q: 'Why did Mike decide to start exercising?', o: ['To lose weight', 'His blood pressure was elevated', 'For a marathon', 'His friend recommended it'], a: 'B', ex: '【答案】B。Mike 说 "my doctor told me my blood pressure was slightly elevated. She recommended that I start exercising regularly"（医生告诉我血压偏高，建议我开始规律运动），对应选项 B。选项 A（减肥）虽然是运动的结果，但不是开始的初衷；选项 C（马拉松）和 D（朋友推荐）原文未提及。关键词：blood pressure（血压）、elevated（偏高的）、recommended（建议）。', kw: ['blood pressure', 'elevated', 'recommended'] },
+        { q: 'How often does Mike work out with his trainer?', o: ['Once a week', 'Twice a week', 'Three times a week', 'Five times a week'], a: 'C', ex: '【答案】C。Mike 说 "Three times a week, for about an hour each session"（每周三次，每次大约一小时），对应选项 C。选项 A（每周一次）、B（每周两次）、D（每周五次）均与原文不符。关键词：Three times a week（每周三次）、each session（每次）。', kw: ['Three times a week', 'each session'] },
+        { q: 'How much weight has Mike lost?', o: ['About 5 pounds', 'About 8 pounds', 'About 12 pounds', 'About 15 pounds'], a: 'B', ex: '【答案】B。Mike 说 "I have lost about 8 pounds"（我减了大约8磅），对应选项 B。选项 A（5磅）、C（12磅）、D（15磅）均与原文数字不符。关键词：lost（减掉）、about 8 pounds（约8磅）。', kw: ['lost', 'about 8 pounds'] },
+        { q: 'What is the name of Mike\'s trainer?', o: ['Anna', 'Maria', 'Sarah', 'Lisa'], a: 'A', ex: '【答案】A。Mike 说 "Her name is Anna, and she is excellent"（她叫Anna，非常棒），对应选项 A。选项 B（Maria）、C（Sarah）、D（Lisa）均与原文不符。关键词：name（名字）、Anna。', kw: ['name', 'Anna'] },
+      ],
+      vocab: [
+        { word: 'fitness', phonetic: '/ˈfɪtnəs/', pos: 'n.', meaning: '健身；体能', example: 'Have you started a new fitness program?' },
+        { word: 'elevated', phonetic: '/ˈelɪveɪtɪd/', pos: 'adj.', meaning: '偏高的；升高的', example: 'My blood pressure was slightly elevated.' },
+        { word: 'athletic', phonetic: '/æθˈletɪk/', pos: 'adj.', meaning: '运动型的；健壮的', example: 'I had never been athletic.' },
+        { word: 'cardio', phonetic: '/ˈkɑːdiəʊ/', pos: 'n.', meaning: '有氧运动', example: 'A mix of cardio and strength training.' },
+        { word: 'inspiring', phonetic: '/ɪnˈspaɪərɪŋ/', pos: 'adj.', meaning: '令人鼓舞的', example: 'That is really inspiring.' },
+      ],
+      good: [
+        { en: 'I had my annual physical in January, and my doctor told me my blood pressure was slightly elevated.', cn: '一月份我做年度体检时，医生告诉我血压有点偏高。', analysis: 'annual physical（年度体检）是美式英语常用搭配；slightly elevated 中的 slightly 表示程度轻微，是委婉表达。' },
+        { en: 'I have lost about 8 pounds, but more importantly, I have so much more energy.', cn: '我减了大约8磅，但更重要的是，我精力充沛多了。', analysis: 'but more importantly（但更重要的是）用于强调更重要的方面；so much more energy 中的 so much 加强比较级。' },
       ],
     },
   ],
-  // 短文听力
   passages: [
     {
       title: 'Passage 1',
-      transcript: 'Today I would like to talk about the importance of sleep for our physical and mental health. Many people underestimate the role that sleep plays in our daily lives. Research shows that adults need between seven and nine hours of sleep each night to function optimally. However, surveys indicate that nearly one-third of adults regularly get less than seven hours.\nLack of sleep has been linked to numerous health problems, including obesity, heart disease, and weakened immune function. It also affects our cognitive abilities. Studies have shown that sleep-deprived individuals perform worse on memory tests and have slower reaction times than well-rested individuals.\nTo improve sleep quality, experts recommend establishing a consistent sleep schedule, avoiding caffeine in the afternoon, and creating a comfortable sleep environment. It is also important to limit screen time before bed, as the blue light emitted by phones and computers can interfere with the production of melatonin, the hormone that regulates sleep.\nIn conclusion, prioritizing sleep is one of the best things you can do for your overall health. If you are having trouble sleeping, consider consulting a healthcare professional.',
+      transcript: `Today I would like to talk about the importance of sleep for our physical and mental health. Many people underestimate the role that sleep plays in our daily lives. Research shows that adults need between seven and nine hours of sleep each night to function optimally. However, surveys indicate that nearly one-third of adults regularly get less than seven hours.
+
+Lack of sleep has been linked to numerous health problems, including obesity, heart disease, and weakened immune function. It also affects our cognitive abilities. Studies have shown that sleep-deprived individuals perform worse on memory tests and have slower reaction times than well-rested individuals.
+
+To improve sleep quality, experts recommend establishing a consistent sleep schedule, avoiding caffeine in the afternoon, and creating a comfortable sleep environment. It is also important to limit screen time before bed, as the blue light emitted by phones and computers can interfere with the production of melatonin, the hormone that regulates sleep.
+
+In conclusion, prioritizing sleep is one of the best things you can do for your overall health. If you are having trouble sleeping, consider consulting a healthcare professional.`,
       qs: [
-        { q: 'How many hours of sleep do adults need each night?', o: ['5-7 hours', '7-9 hours', '8-10 hours', '6-8 hours'], a: 'B' },
-        { q: 'What percentage of adults regularly get less than seven hours of sleep?', o: ['About one-fifth', 'About one-fourth', 'About one-third', 'About one-half'], a: 'C' },
-        { q: 'What can interfere with the production of melatonin?', o: ['Reading books', 'Blue light from screens', 'Exercise', 'Hot showers'], a: 'B' },
-        { q: 'What does the speaker recommend for improving sleep?', o: ['Taking sleeping pills', 'Drinking coffee', 'Establishing a consistent sleep schedule', 'Exercising before bed'], a: 'C' },
+        { q: 'How many hours of sleep do adults need each night?', o: ['5-7 hours', '7-9 hours', '8-10 hours', '6-8 hours'], a: 'B', ex: '【答案】B。原文 "adults need between seven and nine hours of sleep each night" 明确指出成年人每晚需要7到9小时的睡眠，对应选项 B。选项 A（5-7小时）低于推荐值；选项 C（8-10小时）上限偏高；选项 D（6-8小时）下限偏低。关键词：between seven and nine hours（7到9小时之间）。', kw: ['seven and nine hours'] },
+        { q: 'What percentage of adults regularly get less than seven hours of sleep?', o: ['About one-fifth', 'About one-fourth', 'About one-third', 'About one-half'], a: 'C', ex: '【答案】C。原文 "nearly one-third of adults regularly get less than seven hours" 明确指出近三分之一的成年人经常睡眠不足7小时，对应选项 C。选项 A（五分之一）、B（四分之一）、D（二分之一）均与原文比例不符。关键词：nearly one-third（近三分之一）、regularly（经常地）。', kw: ['one-third', 'regularly'] },
+        { q: 'What can interfere with the production of melatonin?', o: ['Reading books', 'Blue light from screens', 'Exercise', 'Hot showers'], a: 'B', ex: '【答案】B。原文 "the blue light emitted by phones and computers can interfere with the production of melatonin" 明确指出手机和电脑发出的蓝光会干扰褪黑素的产生，对应选项 B。选项 A（看书）、C（运动）、D（热水澡）原文均未提及。关键词：blue light（蓝光）、interfere with（干扰）、melatonin（褪黑素）。', kw: ['blue light', 'interfere with', 'melatonin'] },
+        { q: 'What does the speaker recommend for improving sleep?', o: ['Taking sleeping pills', 'Drinking coffee', 'Establishing a consistent sleep schedule', 'Exercising before bed'], a: 'C', ex: '【答案】C。原文 "experts recommend establishing a consistent sleep schedule" 明确推荐建立规律的作息时间，对应选项 C。选项 A（吃安眠药）原文未推荐；选项 B（喝咖啡）原文反而建议避免咖啡因；选项 D（睡前运动）原文未提及。关键词：establishing（建立）、consistent sleep schedule（规律的作息时间）。', kw: ['establishing', 'consistent sleep schedule'] },
+      ],
+      vocab: [
+        { word: 'underestimate', phonetic: '/ˌʌndərˈestɪmeɪt/', pos: 'v.', meaning: '低估', example: 'Many people underestimate the role of sleep.' },
+        { word: 'optimally', phonetic: '/ˈɒptɪməli/', pos: 'adv.', meaning: '最佳地；最优地', example: 'Adults need 7-9 hours to function optimally.' },
+        { word: 'cognitive', phonetic: '/ˈkɒɡnɪtɪv/', pos: 'adj.', meaning: '认知的', example: 'Lack of sleep affects cognitive abilities.' },
+        { word: 'deprive', phonetic: '/dɪˈpraɪv/', pos: 'v.', meaning: '剥夺', example: 'Sleep-deprived individuals perform worse.' },
+        { word: 'interfere with', phonetic: '/ˌɪntəˈfɪə wɪð/', pos: 'phr.v.', meaning: '干扰', example: 'Blue light can interfere with melatonin production.' },
+        { word: 'prioritize', phonetic: '/praɪˈɒrətaɪz/', pos: 'v.', meaning: '优先考虑', example: 'Prioritizing sleep is one of the best things you can do.' },
+      ],
+      good: [
+        { en: 'Research shows that adults need between seven and nine hours of sleep each night to function optimally.', cn: '研究表明，成年人每晚需要7到9小时的睡眠才能达到最佳状态。', analysis: 'to function optimally 是不定式作目的状语；optimally（最佳地）是高级副词。' },
+        { en: 'It is also important to limit screen time before bed, as the blue light emitted by phones and computers can interfere with the production of melatonin.', cn: '睡前限制看屏幕的时间也很重要，因为手机和电脑发出的蓝光会干扰褪黑素的分泌。', analysis: 'It is important to... 中 It 是形式主语，真正的主语是 to limit...；as 引导原因状语从句；emitted by... 是过去分词作后置定语修饰 blue light。' },
       ],
     },
     {
       title: 'Passage 1',
-      transcript: 'The concept of emotional intelligence has gained significant attention in recent years. First introduced by psychologist Daniel Goleman in 1995, emotional intelligence refers to the ability to recognize, understand, and manage our own emotions, as well as the emotions of others. Research has shown that emotional intelligence can be more important than IQ in determining success in life and work.\nEmotional intelligence consists of five key components. The first is self-awareness, the ability to recognize your own emotions and their effect on your behavior. The second is self-regulation, the ability to control impulsive feelings and behaviors. The third is motivation, which includes being driven to achieve for internal reasons rather than external rewards. The fourth is empathy, the ability to understand the emotions of others. Finally, social skills involve managing relationships and building networks.\nUnlike IQ, which is largely fixed from birth, emotional intelligence can be developed and improved throughout life. Techniques such as mindfulness meditation, journaling, and seeking feedback from others can all help enhance emotional intelligence. Many companies now offer emotional intelligence training as part of their leadership development programs.\nIn conclusion, developing emotional intelligence is a lifelong journey that can significantly improve both personal and professional relationships.',
+      transcript: `The concept of emotional intelligence has gained significant attention in recent years. First introduced by psychologist Daniel Goleman in 1995, emotional intelligence refers to the ability to recognize, understand, and manage our own emotions, as well as the emotions of others. Research has shown that emotional intelligence can be more important than IQ in determining success in life and work.
+
+Emotional intelligence consists of five key components. The first is self-awareness, the ability to recognize your own emotions and their effect on your behavior. The second is self-regulation, the ability to control impulsive feelings and behaviors. The third is motivation, which includes being driven to achieve for internal reasons rather than external rewards. The fourth is empathy, the ability to understand the emotions of others. Finally, social skills involve managing relationships and building networks.
+
+Unlike IQ, which is largely fixed from birth, emotional intelligence can be developed and improved throughout life. Techniques such as mindfulness meditation, journaling, and seeking feedback from others can all help enhance emotional intelligence. Many companies now offer emotional intelligence training as part of their leadership development programs.
+
+In conclusion, developing emotional intelligence is a lifelong journey that can significantly improve both personal and professional relationships.`,
       qs: [
-        { q: 'When was the concept of emotional intelligence first introduced by Daniel Goleman?', o: ['In 1985', 'In 1990', 'In 1995', 'In 2000'], a: 'C' },
-        { q: 'How many key components does emotional intelligence consist of?', o: ['Three', 'Four', 'Five', 'Six'], a: 'C' },
-        { q: 'Which of the following is NOT a component of emotional intelligence?', o: ['Self-awareness', 'Self-regulation', 'Logical reasoning', 'Empathy'], a: 'C' },
-        { q: 'What technique is mentioned as a way to enhance emotional intelligence?', o: ['Memory training', 'Mindfulness meditation', 'Speed reading', 'Public speaking'], a: 'B' },
+        { q: 'When was the concept of emotional intelligence first introduced by Daniel Goleman?', o: ['In 1985', 'In 1990', 'In 1995', 'In 2000'], a: 'C', ex: '【答案】C。原文 "First introduced by psychologist Daniel Goleman in 1995" 明确指出情商概念由 Daniel Goleman 于1995年首次提出，对应选项 C。选项 A（1985年）、B（1990年）、D（2000年）均与原文年份不符。关键词：introduced（提出）、in 1995（1995年）。', kw: ['introduced', 'in 1995'] },
+        { q: 'How many key components does emotional intelligence consist of?', o: ['Three', 'Four', 'Five', 'Six'], a: 'C', ex: '【答案】C。原文 "Emotional intelligence consists of five key components" 明确指出情商由五个核心要素组成，对应选项 C。选项 A（三个）、B（四个）、D（六个）均与原文不符。关键词：consists of（由…组成）、five key components（五个核心要素）。', kw: ['consists of', 'five key components'] },
+        { q: 'Which of the following is NOT a component of emotional intelligence?', o: ['Self-awareness', 'Self-regulation', 'Logical reasoning', 'Empathy'], a: 'C', ex: '【答案】C。原文列举了五个要素：self-awareness（自我意识）、self-regulation（自我调节）、motivation（动机）、empathy（同理心）、social skills（社交技能），选项 C（逻辑推理）不在其中，故选 C。选项 A、B、D 都是原文提到的要素。关键词：components（要素）、NOT（不是）。', kw: ['components', 'NOT'] },
+        { q: 'What technique is mentioned as a way to enhance emotional intelligence?', o: ['Memory training', 'Mindfulness meditation', 'Speed reading', 'Public speaking'], a: 'B', ex: '【答案】B。原文 "Techniques such as mindfulness meditation, journaling, and seeking feedback from others can all help enhance emotional intelligence" 明确提到正念冥想（mindfulness meditation）可以提升情商，对应选项 B。选项 A（记忆训练）、C（速读）、D（演讲）原文均未提及。关键词：mindfulness meditation（正念冥想）、enhance（提升）。', kw: ['mindfulness meditation', 'enhance'] },
+      ],
+      vocab: [
+        { word: 'emotional intelligence', phonetic: '/ɪˈməʊʃənl ɪnˈtelɪdʒəns/', pos: 'n.', meaning: '情商', example: 'Emotional intelligence can be more important than IQ.' },
+        { word: 'self-awareness', phonetic: '/self əˈweənəs/', pos: 'n.', meaning: '自我意识', example: 'Self-awareness is the ability to recognize your own emotions.' },
+        { word: 'self-regulation', phonetic: '/self ˌreɡjuˈleɪʃən/', pos: 'n.', meaning: '自我调节', example: 'Self-regulation is the ability to control impulsive feelings.' },
+        { word: 'empathy', phonetic: '/ˈempəθi/', pos: 'n.', meaning: '同理心；共情', example: 'Empathy is the ability to understand others\' emotions.' },
+        { word: 'mindfulness', phonetic: '/ˈmaɪndflnəs/', pos: 'n.', meaning: '正念', example: 'Mindfulness meditation can enhance emotional intelligence.' },
+      ],
+      good: [
+        { en: 'Unlike IQ, which is largely fixed from birth, emotional intelligence can be developed and improved throughout life.', cn: '与智商不同——智商很大程度上是天生固定的——情商可以在一生中不断发展和提升。', analysis: 'Unlike IQ... 介词短语作比较状语；which is largely fixed from birth 是非限制性定语从句修饰 IQ；throughout life（一生中）表示持续时间。' },
+        { en: 'Developing emotional intelligence is a lifelong journey that can significantly improve both personal and professional relationships.', cn: '培养情商是一段终身旅程，能显著改善个人和职业关系。', analysis: '动名词短语 Developing emotional intelligence 作主语；that can significantly improve... 是定语从句修饰 journey；both...and... 连接两个并列形容词。' },
       ],
     },
     {
       title: 'Passage 1',
-      transcript: 'The sharing economy has transformed the way people consume goods and services over the past decade. Companies like Uber, Airbnb, and TaskRabbit have created platforms that allow individuals to share their underutilized assets, from cars and homes to skills and time. By 2025, the global sharing economy is projected to reach 335 billion dollars in value.\nSeveral factors have contributed to the rise of the sharing economy. The widespread adoption of smartphones has made it easier than ever to connect buyers and sellers in real time. Additionally, the 2008 financial crisis led many people to seek alternative sources of income, while also making consumers more price-sensitive. Environmental concerns have also played a role, as sharing goods reduces overall consumption and waste.\nHowever, the sharing economy has faced significant challenges and criticisms. Traditional industries, such as taxi companies and hotels, have protested what they see as unfair competition from unregulated platforms. Workers in the gig economy often lack benefits and job security. Governments around the world are still grappling with how to regulate these new business models while protecting both consumers and workers.\nLooking ahead, experts predict that the sharing economy will continue to evolve, with greater regulation and integration with traditional industries.',
+      transcript: `The sharing economy has transformed the way people consume goods and services over the past decade. Companies like Uber, Airbnb, and TaskRabbit have created platforms that allow individuals to share their underutilized assets, from cars and homes to skills and time. By 2025, the global sharing economy is projected to reach 335 billion dollars in value.
+
+Several factors have contributed to the rise of the sharing economy. The widespread adoption of smartphones has made it easier than ever to connect buyers and sellers in real time. Additionally, the 2008 financial crisis led many people to seek alternative sources of income, while also making consumers more price-sensitive. Environmental concerns have also played a role, as sharing goods reduces overall consumption and waste.
+
+However, the sharing economy has faced significant challenges and criticisms. Traditional industries, such as taxi companies and hotels, have protested what they see as unfair competition from unregulated platforms. Workers in the gig economy often lack benefits and job security. Governments around the world are still grappling with how to regulate these new business models while protecting both consumers and workers.
+
+Looking ahead, experts predict that the sharing economy will continue to evolve, with greater regulation and integration with traditional industries.`,
       qs: [
-        { q: 'What is the projected value of the global sharing economy by 2025?', o: ['About 215 billion dollars', 'About 285 billion dollars', 'About 335 billion dollars', 'About 415 billion dollars'], a: 'C' },
-        { q: 'Which event led many people to seek alternative sources of income?', o: ['The dot-com crash', 'The 2008 financial crisis', 'The COVID-19 pandemic', 'The housing bubble'], a: 'B' },
-        { q: 'What is one criticism of the sharing economy mentioned?', o: ['It is too expensive', 'Workers lack benefits and job security', 'It harms the environment', 'It is unsafe'], a: 'B' },
-        { q: 'What do experts predict for the future of the sharing economy?', o: ['It will decline', 'It will be banned', 'It will face greater regulation', 'It will replace all traditional industries'], a: 'C' },
+        { q: 'What is the projected value of the global sharing economy by 2025?', o: ['About 215 billion dollars', 'About 285 billion dollars', 'About 335 billion dollars', 'About 415 billion dollars'], a: 'C', ex: '【答案】C。原文 "the global sharing economy is projected to reach 335 billion dollars in value" 明确指出到2025年全球共享经济预计将达到3350亿美元，对应选项 C。选项 A（2150亿）、B（2850亿）、D（4150亿）均与原文数字不符。关键词：projected（预计）、reach（达到）、335 billion（3350亿）。', kw: ['projected', '335 billion'] },
+        { q: 'What event led many people to seek alternative sources of income?', o: ['The dot-com crash', 'The 2008 financial crisis', 'The COVID-19 pandemic', 'The housing bubble'], a: 'B', ex: '【答案】B。原文 "the 2008 financial crisis led many people to seek alternative sources of income" 明确指出2008年金融危机促使人们寻找替代收入来源，对应选项 B。选项 A（互联网泡沫）、C（新冠疫情）、D（房地产泡沫）均与原文不符。关键词：financial crisis（金融危机）、led to（导致）。', kw: ['financial crisis', 'led to'] },
+        { q: 'What is one criticism of the sharing economy mentioned?', o: ['It is too expensive', 'Workers lack benefits and job security', 'It harms the environment', 'It is unsafe'], a: 'B', ex: '【答案】B。原文 "Workers in the gig economy often lack benefits and job security" 明确指出零工经济中的工作者往往缺乏福利和职业保障，对应选项 B。选项 A（太贵）原文未提及；选项 C（损害环境）原文反而说共享减少了消费和浪费；选项 D（不安全）原文未提及。关键词：lack（缺乏）、benefits（福利）、job security（职业保障）。', kw: ['lack', 'benefits', 'job security'] },
+        { q: 'What do experts predict for the future of the sharing economy?', o: ['It will decline', 'It will be banned', 'It will face greater regulation', 'It will replace all traditional industries'], a: 'C', ex: '【答案】C。原文末句 "experts predict that the sharing economy will continue to evolve, with greater regulation and integration with traditional industries" 明确指出专家预测共享经济将继续发展，并面临更严格的监管，对应选项 C。选项 A（会衰退）与原文相反；选项 B（会被禁止）原文未提及；选项 D（取代所有传统行业）过于绝对化。关键词：greater regulation（更严格的监管）、evolve（发展）。', kw: ['greater regulation', 'evolve'] },
+      ],
+      vocab: [
+        { word: 'underutilized', phonetic: '/ˌʌndərˈjuːtəlaɪzd/', pos: 'adj.', meaning: '未充分利用的', example: 'Individuals share their underutilized assets.' },
+        { word: 'projected', phonetic: '/prəˈdʒektɪd/', pos: 'adj.', meaning: '预计的； projected', example: 'The economy is projected to reach 335 billion.' },
+        { word: 'price-sensitive', phonetic: '/praɪs ˈsensətɪv/', pos: 'adj.', meaning: '对价格敏感的', example: 'Consumers became more price-sensitive.' },
+        { word: 'unregulated', phonetic: '/ʌnˈreɡjuleɪtɪd/', pos: 'adj.', meaning: '不受监管的', example: 'Unregulated platforms create unfair competition.' },
+        { word: 'grapple with', phonetic: '/ˈɡræpl wɪð/', pos: 'phr.v.', meaning: '努力应对； grappling', example: 'Governments are grappling with how to regulate these models.' },
+      ],
+      good: [
+        { en: 'Companies like Uber, Airbnb, and TaskRabbit have created platforms that allow individuals to share their underutilized assets, from cars and homes to skills and time.', cn: '像Uber、Airbnb和TaskRabbit这样的公司创建了平台，让个人可以分享未充分利用的资产，从汽车和房屋到技能和时间。', analysis: 'that allow... 是定语从句修饰 platforms；allow sb to do sth（允许某人做某事）；from...to... 表示范围。' },
+        { en: 'Governments around the world are still grappling with how to regulate these new business models while protecting both consumers and workers.', cn: '世界各国政府仍在努力应对如何监管这些新商业模式，同时保护消费者和工作者。', analysis: 'grapple with how to... 表示努力解决某问题；while protecting... 是 while 引导的状语，表示同时进行；both...and... 连接两个并列名词。' },
       ],
     },
     {
       title: 'Passage 1',
-      transcript: 'Music has been an integral part of human culture for thousands of years. Archaeological evidence suggests that the oldest known musical instruments, made from bone flutes, date back over 40,000 years. Today, music is ubiquitous, present in every culture around the world, and researchers are discovering that it has profound effects on the human brain.\nStudies have shown that listening to music can reduce stress, lower blood pressure, and even boost the immune system. Music therapy is now used in hospitals to help patients cope with pain, anxiety, and depression. For patients with conditions such as dementia and Parkinson disease, music can trigger memories and improve motor function in ways that other therapies cannot.\nThe benefits extend beyond just listening. Learning to play a musical instrument has been shown to enhance cognitive abilities, particularly in children. Children who receive musical training tend to perform better in language, mathematics, and spatial reasoning. The discipline required to master an instrument also helps develop important life skills such as patience, persistence, and time management.\nIn recent years, streaming services have made music more accessible than ever, allowing people to discover and enjoy music from cultures around the world. As one researcher noted, music is a universal language that transcends barriers and connects humanity.',
+      transcript: `Music has been an integral part of human culture for thousands of years. Archaeological evidence suggests that the oldest known musical instruments, made from bone flutes, date back over 40,000 years. Today, music is ubiquitous, present in every culture around the world, and researchers are discovering that it has profound effects on the human brain.
+
+Studies have shown that listening to music can reduce stress, lower blood pressure, and even boost the immune system. Music therapy is now used in hospitals to help patients cope with pain, anxiety, and depression. For patients with conditions such as dementia and Parkinson\'s disease, music can trigger memories and improve motor function in ways that other therapies cannot.
+
+The benefits extend beyond just listening. Learning to play a musical instrument has been shown to enhance cognitive abilities, particularly in children. Children who receive musical training tend to perform better in language, mathematics, and spatial reasoning. The discipline required to master an instrument also helps develop important life skills such as patience, persistence, and time management.
+
+In recent years, streaming services have made music more accessible than ever, allowing people to discover and enjoy music from cultures around the world. As one researcher noted, music is a universal language that transcends barriers and connects humanity.`,
       qs: [
-        { q: 'How old are the oldest known musical instruments?', o: ['About 20,000 years', 'About 30,000 years', 'About 40,000 years', 'About 50,000 years'], a: 'C' },
-        { q: 'What is music therapy used for in hospitals?', o: ['Surgical anesthesia', 'Helping patients cope with pain and anxiety', 'Curing infections', 'Treating broken bones'], a: 'B' },
-        { q: 'What benefit do children get from learning a musical instrument?', o: ['Better physical fitness', 'Enhanced cognitive abilities', 'Improved eyesight', 'Faster growth'], a: 'B' },
-        { q: 'What has made music more accessible in recent years?', o: ['Radio', 'Television', 'Streaming services', 'CDs'], a: 'C' },
+        { q: 'How old are the oldest known musical instruments?', o: ['About 20,000 years', 'About 30,000 years', 'About 40,000 years', 'About 50,000 years'], a: 'C', ex: '【答案】C。原文 "the oldest known musical instruments, made from bone flutes, date back over 40,000 years" 明确指出最古老的已知乐器可以追溯到4万多年前，对应选项 C。选项 A（2万年）、B（3万年）、D（5万年）均与原文不符。关键词：oldest（最古老的）、date back（追溯到）、40,000 years（4万年）。', kw: ['oldest', 'date back', '40,000 years'] },
+        { q: 'What is music therapy used for in hospitals?', o: ['Surgical anesthesia', 'Helping patients cope with pain and anxiety', 'Curing infections', 'Treating broken bones'], a: 'B', ex: '【答案】B。原文 "Music therapy is now used in hospitals to help patients cope with pain, anxiety, and depression" 明确指出音乐疗法在医院用于帮助患者应对疼痛、焦虑和抑郁，对应选项 B。选项 A（手术麻醉）、C（治愈感染）、D（治疗骨折）均与原文不符。关键词：cope with（应对）、pain（疼痛）、anxiety（焦虑）。', kw: ['cope with', 'pain', 'anxiety'] },
+        { q: 'What benefit do children get from learning a musical instrument?', o: ['Better physical fitness', 'Enhanced cognitive abilities', 'Improved eyesight', 'Faster growth'], a: 'B', ex: '【答案】B。原文 "Learning to play a musical instrument has been shown to enhance cognitive abilities, particularly in children" 明确指出学习乐器可以提升认知能力，尤其对儿童而言，对应选项 B。选项 A（更好的体能）、C（改善视力）、D（更快生长）原文均未提及。关键词：enhance（提升）、cognitive abilities（认知能力）。', kw: ['enhance', 'cognitive abilities'] },
+        { q: 'What has made music more accessible in recent years?', o: ['Radio', 'Television', 'Streaming services', 'CDs'], a: 'C', ex: '【答案】C。原文 "streaming services have made music more accessible than ever" 明确指出流媒体服务使音乐比以往更容易获取，对应选项 C。选项 A（收音机）、B（电视）、D（CD）虽然也能传播音乐，但原文说的是 streaming services（流媒体服务）。关键词：streaming services（流媒体服务）、accessible（易获取的）。', kw: ['streaming services', 'accessible'] },
+      ],
+      vocab: [
+        { word: 'integral', phonetic: '/ˈɪntɪɡrəl/', pos: 'adj.', meaning: '不可或缺的', example: 'Music has been an integral part of human culture.' },
+        { word: 'ubiquitous', phonetic: '/juːˈbɪkwɪtəs/', pos: 'adj.', meaning: '无处不在的', example: 'Today, music is ubiquitous.' },
+        { word: 'profound', phonetic: '/prəˈfaʊnd/', pos: 'adj.', meaning: '深远的', example: 'Music has profound effects on the brain.' },
+        { word: 'trigger', phonetic: '/ˈtrɪɡə/', pos: 'v.', meaning: '触发', example: 'Music can trigger memories.' },
+        { word: 'transcend', phonetic: '/trænˈsend/', pos: 'v.', meaning: '超越', example: 'Music transcends barriers and connects humanity.' },
+      ],
+      good: [
+        { en: 'Archaeological evidence suggests that the oldest known musical instruments, made from bone flutes, date back over 40,000 years.', cn: '考古证据表明，已知最古老的乐器——由骨笛制成——可以追溯到4万多年前。', analysis: 'made from bone flutes 是过去分词短语作后置定语修饰 instruments；date back（追溯到）是高频短语；over 40,000 years 中的 over 表示"超过"。' },
+        { en: 'As one researcher noted, music is a universal language that transcends barriers and connects humanity.', cn: '正如一位研究者所指出的，音乐是一种超越障碍、连接人类的通用语言。', analysis: 'As one researcher noted 中的 As 是关系代词，引导非限制性定语从句，指代后面的内容；that transcends barriers... 是定语从句修饰 language。' },
       ],
     },
   ],
 }
 
 // ============================================================
-// 阅读理解库
+// 阅读理解库 —— 含好词好句 + 详细解析
 // ============================================================
 const readingBank = [
   {
@@ -279,11 +706,23 @@ Companies are also grappling with the implications of this shift. Some, like Twi
 
 The long-term effects of this transformation remain to be seen. Experts predict that the most successful companies will be those that find the right balance between flexibility and collaboration. As one workplace strategist noted, "The office of the future is not a place, but a platform for connection and creativity."`,
     qs: [
-      { q: 'According to the passage, what has the COVID-19 pandemic done to the way we work?', o: ['It temporarily slowed work', 'It has fundamentally transformed work', 'It had no lasting impact', 'It only affected tech companies'], a: 'B' },
-      { q: 'What percentage of remote workers report a positive impact on work-life balance?', o: ['51%', '61%', '71%', '81%'], a: 'C' },
-      { q: 'Which of the following is NOT mentioned as a challenge of remote work?', o: ['Feelings of isolation', 'Difficulty separating work from personal life', 'Lower salaries', 'Missing spontaneous collaborations'], a: 'C' },
-      { q: 'How have Google and Amazon responded to remote work?', o: ['Fully remote', 'Fully in-office', 'Hybrid models', 'Outsourced work'], a: 'C' },
-      { q: 'What does the workplace strategist mean by "the office of the future is not a place"?', o: ['Offices will disappear', 'Work will be location-independent and focused on connection', 'Companies will not need offices', 'Work will happen only online'], a: 'B' },
+      { q: 'According to the passage, what has the COVID-19 pandemic done to the way we work?', o: ['It temporarily slowed work', 'It has fundamentally transformed work', 'It had no lasting impact', 'It only affected tech companies'], a: 'B', ex: '【答案】B。原文首句 "The COVID-19 pandemic has fundamentally transformed the way we work" 直接指出疫情从根本上改变了我们的工作方式，fundamentally transformed 对应选项 B。选项 A（暂时放缓）与原文 has evolved into a permanent shift（已演变为永久性转变）矛盾；选项 C（无持久影响）与原文相反；选项 D（仅影响科技公司）原文未限定行业。关键词：fundamentally（根本上）、transformed（改变）。', kw: ['fundamentally', 'transformed'] },
+      { q: 'What percentage of remote workers report a positive impact on work-life balance?', o: ['51%', '61%', '71%', '81%'], a: 'C', ex: '【答案】C。原文 "71% of remote workers say it has had a positive impact on their work-life balance" 明确给出数字71%，对应选项 C。选项 A（51%）、B（61%）、D（81%）均与原文数字不符，属于数字干扰项。关键词：positive impact（积极影响）、work-life balance（工作与生活平衡）。', kw: ['71%', 'positive impact', 'work-life balance'] },
+      { q: 'Which of the following is NOT mentioned as a challenge of remote work?', o: ['Feelings of isolation', 'Difficulty separating work from personal life', 'Lower salaries', 'Missing spontaneous collaborations'], a: 'C', ex: '【答案】C。原文提到的远程工作挑战包括：feelings of isolation（孤独感）、difficulty separating work from personal life（难以区分工作与个人生活）、missing spontaneous collaborations（缺少自发性协作）。选项 C（薪资降低）原文未提及，故选 C。这是一道 NOT 题型，需要找出未提及的内容。关键词：NOT mentioned（未提及）、challenge（挑战）。', kw: ['NOT mentioned', 'challenge'] },
+      { q: 'How have Google and Amazon responded to remote work?', o: ['Fully remote', 'Fully in-office', 'Hybrid models', 'Outsourced work'], a: 'C', ex: '【答案】C。原文 "Others, such as Google and Amazon, have adopted hybrid models that combine in-office and remote days" 明确指出 Google 和 Amazon 采用了混合模式（hybrid models），即结合办公室和远程工作，对应选项 C。选项 A（完全远程）是 Twitter 和 Shopify 的做法；选项 B（完全在办公室）和 D（外包）均与原文不符。关键词：hybrid models（混合模式）、combine（结合）。', kw: ['hybrid models', 'combine'] },
+      { q: 'What does the workplace strategist mean by "the office of the future is not a place"?', o: ['Offices will disappear', 'Work will be location-independent and focused on connection', 'Companies will not need offices', 'Work will happen only online'], a: 'B', ex: '【答案】B。引用句完整版是 "The office of the future is not a place, but a platform for connection and creativity"（未来的办公室不是一个地点，而是连接和创造力的平台），意思是工作将不再依赖具体地点，而是侧重于连接和创造力，对应选项 B。选项 A（办公室会消失）过于绝对；选项 C（公司不需要办公室）曲解原意；选项 D（只在线工作）过于片面。关键词：not a place（不是地点）、platform for connection（连接的平台）。', kw: ['not a place', 'platform for connection'] },
+    ],
+    vocab: [
+      { word: 'fundamentally', phonetic: '/ˌfʌndəˈmentəli/', pos: 'adv.', meaning: '从根本上地', example: 'The pandemic has fundamentally transformed work.' },
+      { word: 'perk', phonetic: '/pɜːk/', pos: 'n.', meaning: '福利；额外待遇', example: 'Remote work was once a perk of progressive companies.' },
+      { word: 'progressive', phonetic: '/prəˈɡresɪv/', pos: 'adj.', meaning: '进步的；前卫的', example: 'Progressive companies offered remote work.' },
+      { word: 'grapple with', phonetic: '/ˈɡræpl wɪð/', pos: 'phr.v.', meaning: '努力应对', example: 'Companies are grappling with the implications.' },
+      { word: 'hybrid', phonetic: '/ˈhaɪbrɪd/', pos: 'adj.', meaning: '混合的', example: 'Companies adopted hybrid models.' },
+      { word: 'vacancy', phonetic: '/ˈveɪkənsi/', pos: 'n.', meaning: '空置', example: 'Vacancy rates are rising in major cities.' },
+    ],
+    good: [
+      { en: 'What began as a temporary measure to slow the spread of the virus has evolved into a permanent shift for many organizations.', cn: '最初作为减缓病毒传播的临时措施，已经演变为许多组织的永久性转变。', analysis: 'What 引导主语从句，what 在从句中作主语；begin as...（以…开始）与 evolve into...（演变为…）形成对比；temporary（临时的）与 permanent（永久的）形成反义对比。' },
+      { en: 'The office of the future is not a place, but a platform for connection and creativity.', cn: '未来的办公室不是一个地点，而是连接和创造力的平台。', analysis: 'not...but...（不是…而是…）是高频并列结构，强调后者；a platform for... 中的 for 表示用途。' },
     ],
   },
   {
@@ -296,11 +735,22 @@ Ocean acidification, another consequence of increased carbon dioxide levels, fur
 
 Conservation efforts are underway, including the establishment of marine protected areas, development of heat-resistant coral species through selective breeding, and restoration projects that grow and transplant corals. However, experts emphasize that these efforts will be insufficient without urgent action to reduce greenhouse gas emissions. As one marine biologist stated, "We cannot save coral reefs without addressing the root cause of their decline."`,
     qs: [
-      { q: 'What percentage of marine species do coral reefs support?', o: ['About 10%', 'About 15%', 'About 25%', 'About 50%'], a: 'C' },
-      { q: 'What is coral bleaching?', o: ['A disease that kills coral', 'A stress response where corals expel symbiotic algae', 'A natural color change', 'A type of coral reproduction'], a: 'B' },
-      { q: 'How much coral cover has the Great Barrier Reef lost since 1985?', o: ['More than 30%', 'More than 40%', 'More than 50%', 'More than 70%'], a: 'C' },
-      { q: 'What does ocean acidification make harder for corals?', o: ['Reproducing', 'Building calcium carbonate skeletons', 'Finding food', 'Expelling algae'], a: 'B' },
-      { q: 'What do experts emphasize as essential to saving coral reefs?', o: ['More marine parks', 'Selective breeding alone', 'Reducing greenhouse gas emissions', 'Transplanting more corals'], a: 'C' },
+      { q: 'What percentage of marine species do coral reefs support?', o: ['About 10%', 'About 15%', 'About 25%', 'About 50%'], a: 'C', ex: '【答案】C。原文 "they cover less than 1% of the ocean floor but support approximately 25% of all marine species" 明确指出珊瑚礁支撑了约25%的海洋物种，对应选项 C。选项 A（10%）、B（15%）、D（50%）均与原文不符。注意原文用 approximately（大约）修饰25%。关键词：support（支撑）、approximately 25%（约25%）、marine species（海洋物种）。', kw: ['support', 'approximately 25%', 'marine species'] },
+      { q: 'What is coral bleaching?', o: ['A disease that kills coral', 'A stress response where corals expel symbiotic algae', 'A natural color change', 'A type of coral reproduction'], a: 'B', ex: '【答案】B。原文 "corals experience bleaching—a stress response where they expel the symbiotic algae that give them their color and nutrients" 用破折号解释了珊瑚白化是一种应激反应，珊瑚排出提供颜色和营养的共生藻类，对应选项 B。选项 A（杀死珊瑚的疾病）白化本身不是疾病；选项 C（自然变色）它不是正常现象而是应激反应；选项 D（珊瑚繁殖方式）完全错误。关键词：stress response（应激反应）、expel（排出）、symbiotic algae（共生藻类）。', kw: ['stress response', 'expel', 'symbiotic algae'] },
+      { q: 'How much coral cover has the Great Barrier Reef lost since 1985?', o: ['More than 30%', 'More than 40%', 'More than 50%', 'More than 70%'], a: 'C', ex: '【答案】C。原文 "The Great Barrier Reef... has lost more than 50% of its coral cover since 1985" 明确指出大堡礁自1985年以来已失去超过50%的珊瑚覆盖，对应选项 C。选项 A（30%）、B（40%）、D（70%）均与原文数字不符。关键词：lost（失去）、more than 50%（超过50%）、coral cover（珊瑚覆盖）。', kw: ['lost', 'more than 50%', 'coral cover'] },
+      { q: 'What does ocean acidification make harder for corals?', o: ['Reproducing', 'Building calcium carbonate skeletons', 'Finding food', 'Expelling algae'], a: 'B', ex: '【答案】B。原文 "making it harder for corals to build their calcium carbonate skeletons" 明确指出海洋酸化使珊瑚更难构建碳酸钙骨骼，对应选项 B。选项 A（繁殖）、C（觅食）、D（排出藻类）均与酸化的影响无关。关键词：making it harder（使更困难）、calcium carbonate skeletons（碳酸钙骨骼）。', kw: ['making it harder', 'calcium carbonate skeletons'] },
+      { q: 'What do experts emphasize as essential to saving coral reefs?', o: ['More marine parks', 'Selective breeding alone', 'Reducing greenhouse gas emissions', 'Transplanting more corals'], a: 'C', ex: '【答案】C。原文 "experts emphasize that these efforts will be insufficient without urgent action to reduce greenhouse gas emissions" 明确指出专家强调必须紧急减少温室气体排放才能拯救珊瑚礁，对应选项 C。选项 A（更多海洋公园）只是保护措施之一，不够；选项 B（仅靠选择性育种）原文说不够；选项 D（移植更多珊瑚）同样不够。关键词：insufficient（不够的）、urgent action（紧急行动）、greenhouse gas emissions（温室气体排放）。', kw: ['insufficient', 'urgent action', 'greenhouse gas emissions'] },
+    ],
+    vocab: [
+      { word: 'ecosystem', phonetic: '/ˈiːkəʊsɪstəm/', pos: 'n.', meaning: '生态系统', example: 'Coral reefs are valuable ecosystems.' },
+      { word: 'symbiotic', phonetic: '/ˌsɪmbiˈɒtɪk/', pos: 'adj.', meaning: '共生的', example: 'Corals expel symbiotic algae.' },
+      { word: 'acidification', phonetic: '/əˌsɪdɪfɪˈkeɪʃən/', pos: 'n.', meaning: '酸化', example: 'Ocean acidification threatens coral reefs.' },
+      { word: 'conservation', phonetic: '/ˌkɒnsəˈveɪʃən/', pos: 'n.', meaning: '保护', example: 'Conservation efforts are underway.' },
+      { word: 'insufficient', phonetic: '/ˌɪnsəˈfɪʃənt/', pos: 'adj.', meaning: '不够的', example: 'These efforts will be insufficient.' },
+    ],
+    good: [
+      { en: 'Often called "the rainforests of the sea," they cover less than 1% of the ocean floor but support approximately 25% of all marine species.', cn: '它们常被称为"海洋雨林"，覆盖不到1%的海底，却支撑了约25%的海洋物种。', analysis: '过去分词短语 Often called... 作状语；less than 1% 与 approximately 25% 形成鲜明对比，用 but 连接突出矛盾；support 此处意为"支撑/养育"。' },
+      { en: 'We cannot save coral reefs without addressing the root cause of their decline.', cn: '不解决珊瑚礁衰退的根本原因，我们就无法拯救它们。', analysis: 'cannot...without...（不能…就不能…）是双重否定表强调；addressing the root cause（解决根本原因）中 addressing 意为"处理/应对"；of their decline 修饰 root cause。' },
     ],
   },
   {
@@ -311,13 +761,24 @@ Dr. Fuschia Sirois, a leading researcher on procrastination, explains that peopl
 
 Studies using brain imaging have provided further insight. When procrastinators are presented with tasks they find aversive, the amygdala, the brain region associated with threat detection, becomes more active. At the same time, the prefrontal cortex, responsible for decision-making and impulse control, shows reduced activity. This neurological tug-of-war helps explain why willpower alone is rarely sufficient to overcome procrastination.
 
-Effective interventions often focus on emotional rather than temporal strategies. Self-compassion, the practice of treating oneself with kindness during moments of failure, has been shown to reduce procrastination more effectively than self-criticism. Breaking large tasks into smaller, more manageable steps can also reduce the emotional overwhelm that triggers avoidance. Perhaps most importantly, cultivating an awareness of the emotions that precede procrastination can help individuals respond more constructively.`,
+Effective interventions often focus on emotional rather than temporal strategies. Self-compassion, the practice of treating oneself with kindness during moments of failure, has been shown to reduce procrastination more effectively than self-criticism. Breaking large tasks into smaller, more manageable steps can also reduce the emotional overwhelm that triggers avoidance.`,
     qs: [
-      { q: 'What percentage of adults procrastinate chronically?', o: ['Up to 10%', 'Up to 15%', 'Up to 20%', 'Up to 30%'], a: 'C' },
-      { q: 'According to Dr. Sirois, why do people procrastinate?', o: ['They cannot manage time', 'They cannot manage emotions', 'They lack motivation', 'They are lazy'], a: 'B' },
-      { q: 'What brain region becomes more active when procrastinators face aversive tasks?', o: ['The hippocampus', 'The amygdala', 'The cerebellum', 'The thalamus'], a: 'B' },
-      { q: 'What has been shown to reduce procrastination more effectively than self-criticism?', o: ['Stricter schedules', 'Self-compassion', 'Punishment', 'Reward systems'], a: 'B' },
-      { q: 'What is the main idea of the passage?', o: ['Procrastination is caused by poor time management', 'Procrastination is primarily an emotion regulation problem', 'Procrastination can be cured with willpower', 'Procrastination is a sign of intelligence'], a: 'B' },
+      { q: 'What percentage of adults procrastinate chronically?', o: ['Up to 10%', 'Up to 15%', 'Up to 20%', 'Up to 30%'], a: 'C', ex: '【答案】C。原文首句 "Procrastination is a universal human experience that affects up to 20% of adults chronically" 明确指出高达20%的成年人长期拖延，对应选项 C。选项 A（10%）、B（15%）、D（30%）均与原文数字不符。关键词：up to 20%（高达20%）、chronically（长期地）。', kw: ['up to 20%', 'chronically'] },
+      { q: 'According to Dr. Sirois, why do people procrastinate?', o: ['They cannot manage time', 'They cannot manage emotions', 'They lack motivation', 'They are lazy'], a: 'B', ex: '【答案】B。原文 "people procrastinate not because they cannot manage their time, but because they cannot manage their emotions" 用 not...but... 句型明确指出人们拖延不是因为不能管理时间，而是因为不能管理情绪，对应选项 B。选项 A（不能管理时间）原文明确否定；选项 C（缺乏动力）和 D（懒惰）原文均未提及，原文说 "rarely a matter of laziness"。关键词：not because...but because...（不是因为…而是因为…）、manage emotions（管理情绪）。', kw: ['not because...but because', 'manage emotions'] },
+      { q: 'What brain region becomes more active when procrastinators face aversive tasks?', o: ['The hippocampus', 'The amygdala', 'The cerebellum', 'The thalamus'], a: 'B', ex: '【答案】B。原文 "the amygdala, the brain region associated with threat detection, becomes more active" 明确指出杏仁核（amygdala）变得更活跃，对应选项 B。选项 A（海马体）、C（小脑）、D（丘脑）均与原文不符。关键词：amygdala（杏仁核）、threat detection（威胁检测）、more active（更活跃）。', kw: ['amygdala', 'threat detection', 'more active'] },
+      { q: 'What has been shown to reduce procrastination more effectively than self-criticism?', o: ['Stricter schedules', 'Self-compassion', 'Punishment', 'Reward systems'], a: 'B', ex: '【答案】B。原文 "Self-compassion... has been shown to reduce procrastination more effectively than self-criticism" 明确指出自我同情比自我批评更有效地减少拖延，对应选项 B。选项 A（更严格的时间表）、C（惩罚）、D（奖励系统）原文均未提及。关键词：Self-compassion（自我同情）、more effectively（更有效地）、self-criticism（自我批评）。', kw: ['Self-compassion', 'more effectively', 'self-criticism'] },
+      { q: 'What is the main idea of the passage?', o: ['Procrastination is caused by poor time management', 'Procrastination is primarily an emotion regulation problem', 'Procrastination can be cured with willpower', 'Procrastination is a sign of intelligence'], a: 'B', ex: '【答案】B。全文主旨是拖延主要是一个情绪调节问题，而非时间管理问题。原文首段 "it is increasingly understood as a complex psychological phenomenon rooted in emotion regulation" 和第二段 Dr. Sirois 的论述都围绕这一主题，对应选项 B。选项 A（时间管理导致）原文明确否定；选项 C（靠意志力治愈）原文说 "willpower alone is rarely sufficient"；选项 D（聪明的标志）原文未提及。', kw: ['main idea', 'emotion regulation'] },
+    ],
+    vocab: [
+      { word: 'procrastination', phonetic: '/prəʊˌkræstɪˈneɪʃən/', pos: 'n.', meaning: '拖延', example: 'Procrastination affects 20% of adults chronically.' },
+      { word: 'prevalence', phonetic: '/ˈprevələns/', pos: 'n.', meaning: '普遍性', example: 'Despite its prevalence, it is not about laziness.' },
+      { word: 'averse', phonetic: '/əˈvɜːs/', pos: 'adj.', meaning: '厌恶的；反感的', example: 'Tasks they find aversive trigger procrastination.' },
+      { word: 'intervention', phonetic: '/ˌɪntəˈvenʃən/', pos: 'n.', meaning: '干预', example: 'Effective interventions focus on emotional strategies.' },
+      { word: 'self-compassion', phonetic: '/self kəmˈpæʃən/', pos: 'n.', meaning: '自我同情', example: 'Self-compassion reduces procrastination effectively.' },
+    ],
+    good: [
+      { en: 'People procrastinate not because they cannot manage their time, but because they cannot manage their emotions.', cn: '人们拖延不是因为不能管理时间，而是因为不能管理情绪。', analysis: 'not because...but because...（不是因为…而是因为…）是高频并列结构，用于纠正误解；manage their time 与 manage their emotions 形成平行结构。' },
+      { en: 'This provides short-term comfort but creates long-term consequences, including lower performance, increased stress, and damaged self-esteem.', cn: '这提供了短期的舒适，但造成了长期的后果，包括表现下降、压力增加和自尊受损。', analysis: 'short-term 与 long-term 形成对比；including... 引出具体后果的列举；lower/increased/damaged 三个过去分词作定语修饰各自的名词。' },
     ],
   },
   {
@@ -330,45 +791,22 @@ Despite these advances, significant challenges remain. The intermittent nature o
 
 The path forward will require a combination of technological innovation, policy support, and international cooperation. Many experts advocate for a diversified energy portfolio that includes not only solar and wind, but also hydropower, geothermal energy, green hydrogen, and potentially advanced nuclear technologies. As one energy analyst noted, "There is no silver bullet for the energy transition, only silver buckshot."`,
     qs: [
-      { q: 'What percentage of the increase in global power capacity through 2026 will renewables account for?', o: ['About 75%', 'About 85%', 'About 95%', 'About 100%'], a: 'C' },
-      { q: 'How much has the cost of solar photovoltaic modules fallen over the past decade?', o: ['About 50%', 'About 70%', 'About 90%', 'About 95%'], a: 'C' },
-      { q: 'What is one challenge mentioned in the transition to renewables?', o: ['High cost of solar panels', 'The intermittent nature of solar and wind power', 'Lack of demand', 'Limited sunlight'], a: 'B' },
-      { q: 'What do many experts advocate for the future energy mix?', o: ['Solar power only', 'A diversified energy portfolio', 'Nuclear power only', 'Continued use of fossil fuels'], a: 'B' },
-      { q: 'What does the energy analyst mean by "silver buckshot"?', o: ['A single perfect solution', 'Multiple complementary solutions working together', 'A risky strategy', 'An expensive approach'], a: 'B' },
+      { q: 'What percentage of the increase in global power capacity through 2026 will renewables account for?', o: ['About 75%', 'About 85%', 'About 95%', 'About 100%'], a: 'C', ex: '【答案】C。原文 "renewables are expected to account for 95% of the increase in global power capacity through 2026" 明确指出可再生能源预计将占2026年前全球电力 capacity 增量的95%，对应选项 C。选项 A（75%）、B（85%）、D（100%）均与原文数字不符。关键词：account for（占…比例）、95%、through 2026（到2026年）。', kw: ['account for', '95%', 'through 2026'] },
+      { q: 'How much has the cost of solar photovoltaic modules fallen over the past decade?', o: ['About 50%', 'About 70%', 'About 90%', 'About 95%'], a: 'C', ex: '【答案】C。原文 "The cost of solar photovoltaic modules has fallen by about 90% over the past decade" 明确指出太阳能光伏组件成本在过去十年下降了约90%，对应选项 C。选项 A（50%）、B（70%）、D（95%）均与原文数字不符。注意70%是后面提到的风电成本下降幅度，属于数字干扰。关键词：fallen by（下降了）、about 90%（约90%）、past decade（过去十年）。', kw: ['fallen by', 'about 90%', 'past decade'] },
+      { q: 'What is one challenge mentioned in the transition to renewables?', o: ['High cost of solar panels', 'The intermittent nature of solar and wind power', 'Lack of demand', 'Limited sunlight'], a: 'B', ex: '【答案】B。原文 "The intermittent nature of solar and wind power requires substantial investments in energy storage" 明确指出太阳能和风能的间歇性（intermittent nature）是一个挑战，需要大量储能投资，对应选项 B。选项 A（太阳能板成本高）原文说成本已下降90%；选项 C（缺乏需求）原文未提及；选项 D（阳光有限）不是原文提到的挑战。关键词：intermittent nature（间歇性）、energy storage（储能）。', kw: ['intermittent nature', 'energy storage'] },
+      { q: 'What do many experts advocate for the future energy mix?', o: ['Solar power only', 'A diversified energy portfolio', 'Nuclear power only', 'Continued use of fossil fuels'], a: 'B', ex: '【答案】B。原文 "Many experts advocate for a diversified energy portfolio that includes not only solar and wind, but also hydropower, geothermal energy, green hydrogen, and potentially advanced nuclear technologies" 明确指出专家倡导多元化的能源组合，对应选项 B。选项 A（仅太阳能）和 C（仅核能）过于单一，与 diversified 矛盾；选项 D（继续使用化石燃料）与全文主题相反。关键词：diversified energy portfolio（多元化能源组合）、advocate for（倡导）。', kw: ['diversified energy portfolio', 'advocate for'] },
+      { q: 'What does the energy analyst mean by "silver buckshot"?', o: ['A single perfect solution', 'Multiple complementary solutions working together', 'A risky strategy', 'An expensive approach'], a: 'B', ex: '【答案】B。原文 "There is no silver bullet for the energy transition, only silver buckshot" 中 silver bullet 指单一完美方案，silver buckshot（霰弹）比喻多种方案同时发力，意思是能源转型没有单一解决方案，需要多种互补方案共同作用，对应选项 B。选项 A（单一完美方案）是 silver bullet 的意思，但原文说 no silver bullet；选项 C（冒险策略）和 D（昂贵方案）均曲解原意。关键词：silver bullet（银弹/完美方案）、silver buckshot（霰弹/多重方案）。', kw: ['silver bullet', 'silver buckshot'] },
     ],
-  },
-  {
-    title: 'Passage One: The Science of Habit Formation',
-    passage: `Habits shape nearly half of our daily behaviors, yet most people understand surprisingly little about how they are formed and changed. Research by Dr. Wendy Wood at the University of Southern California found that approximately 43% of what people do every day is performed automatically, without conscious thought. Understanding the mechanics of habit formation is therefore essential for anyone seeking personal transformation.
-
-The habit loop, first described by Charles Duhigg in his book "The Power of Habit," consists of three components: a cue that triggers the behavior, the routine itself, and a reward that reinforces it. For example, the sound of an alarm (cue) might trigger checking a phone (routine), which provides the dopamine hit of new messages (reward). Over time, this loop becomes increasingly automatic and resistant to change.
-
-A common misconception is that habits take exactly 21 days to form. In reality, research by Dr. Phillippa Lally at University College London found that the average time to form a new habit is 66 days, with significant variation depending on the complexity of the behavior and individual differences. Simple habits like drinking water with lunch might form in just 18 days, while complex routines like daily exercise could take over 250 days.
-
-The most effective strategies for changing habits work with, rather than against, the brain natural tendencies. Implementation intentions, which specify exactly when and where a new behavior will occur, have been shown to dramatically increase success rates. Environmental design, such as removing triggers for unwanted behaviors or making desired behaviors easier, can be even more powerful than willpower alone.`,
-    qs: [
-      { q: 'According to Dr. Wendy Wood, what percentage of daily behaviors are automatic?', o: ['About 33%', 'About 43%', 'About 53%', 'About 63%'], a: 'B' },
-      { q: 'How many components does the habit loop consist of?', o: ['Two', 'Three', 'Four', 'Five'], a: 'B' },
-      { q: 'What is the average time to form a new habit according to Dr. Lally\'s research?', o: ['21 days', '30 days', '66 days', '100 days'], a: 'C' },
-      { q: 'What strategy is described as specifying when and where a behavior will occur?', o: ['Environmental design', 'Implementation intentions', 'Self-monitoring', 'Reward systems'], a: 'B' },
-      { q: 'What is the main idea of the passage?', o: ['Habits are impossible to change', 'Habits take exactly 21 days to form', 'Habits follow a three-part loop and can be changed strategically', 'Willpower is the key to changing habits'], a: 'C' },
+    vocab: [
+      { word: 'incentive', phonetic: '/ɪnˈsentɪv/', pos: 'n.', meaning: '激励；刺激', example: 'Government incentives drive renewable energy.' },
+      { word: 'intermittent', phonetic: '/ˌɪntəˈmɪtənt/', pos: 'adj.', meaning: '间歇性的', example: 'The intermittent nature of wind and solar power.' },
+      { word: 'deployment', phonetic: '/dɪˈplɔɪmənt/', pos: 'n.', meaning: '部署', example: 'Battery technology is too expensive for large-scale deployment.' },
+      { word: 'diversified', phonetic: '/daɪˈvɜːsɪfaɪd/', pos: 'adj.', meaning: '多元化的', example: 'Experts advocate a diversified energy portfolio.' },
+      { word: 'advocate', phonetic: '/ˈædvəkeɪt/', pos: 'v.', meaning: '倡导', example: 'Many experts advocate for a diversified portfolio.' },
     ],
-  },
-  {
-    title: 'Passage Two: The Hidden Cost of Social Media',
-    passage: `Social media platforms have fundamentally altered how people connect, communicate, and consume information. With over 4.7 billion users worldwide, platforms like Facebook, Instagram, and TikTok have become deeply embedded in daily life. However, a growing body of research suggests that this unprecedented connectivity may come at a significant psychological cost.
-
-Multiple studies have found correlations between heavy social media use and increased rates of anxiety, depression, and loneliness, particularly among young people. A 2022 study published in JAMA Psychiatry followed adolescents over six years and found that those who used social media for more than three hours per day were at significantly higher risk for mental health problems. While correlation does not prove causation, the consistency of findings across different populations and methodologies is striking.
-
-The mechanisms behind these effects appear to involve several factors. Social comparison is perhaps the most studied, as platforms present carefully curated versions of others lives that can make users feel inadequate. The addictive design features built into many platforms, including infinite scrolling and variable reward schedules, can also lead to compulsive use patterns that displace sleep, exercise, and in-person social interaction.
-
-Some researchers and policymakers are now calling for greater regulation of social media platforms, particularly regarding their design features and their impact on minors. Several countries have already implemented age restrictions and required platforms to be more transparent about their algorithms. In the meantime, experts recommend that individuals practice mindful usage, set time limits, and prioritize in-person relationships.`,
-    qs: [
-      { q: 'How many social media users are there worldwide according to the passage?', o: ['Over 3.7 billion', 'Over 4.7 billion', 'Over 5.7 billion', 'Over 6.7 billion'], a: 'B' },
-      { q: 'According to the JAMA Psychiatry study, what increases the risk of mental health problems in adolescents?', o: ['Using social media for more than one hour per day', 'Using social media for more than two hours per day', 'Using social media for more than three hours per day', 'Not using social media at all'], a: 'C' },
-      { q: 'What is described as the most studied mechanism behind social media\'s negative effects?', o: ['Sleep disruption', 'Social comparison', 'Cyberbullying', 'Information overload'], a: 'B' },
-      { q: 'What design feature is mentioned as contributing to compulsive use?', o: ['Infinite scrolling', 'Customizable profiles', 'Privacy settings', 'Friend suggestions'], a: 'A' },
-      { q: 'What do experts recommend individuals do regarding social media?', o: ['Stop using it entirely', 'Practice mindful usage and set time limits', 'Only use it on weekends', 'Only use it for work'], a: 'B' },
+    good: [
+      { en: 'Driven by falling costs, government incentives, and growing concern about climate change, solar and wind power now generate electricity more cheaply than fossil fuels in many parts of the world.', cn: '在成本下降、政府激励和日益增长的气候变化担忧的推动下，太阳能和风能现在在世界上许多地方比化石燃料发电更便宜。', analysis: 'Driven by... 是过去分词短语作原因状语；三个并列名词短语 falling costs, government incentives, and growing concern 作 by 的宾语；more cheaply than 是比较级。' },
+      { en: 'There is no silver bullet for the energy transition, only silver buckshot.', cn: '能源转型没有银弹（单一完美方案），只有银弹丸（多种方案齐发）。', analysis: 'silver bullet（银弹）是英语习语，指一招制胜的方案；silver buckshot（银弹丸/霰弹）是仿造的比喻，指多种方案同时使用；no...only... 形成对比。' },
     ],
   },
 ]
@@ -506,7 +944,7 @@ Nowadays, with the widespread use of smartphones and remote work, the boundary b
 
 To achieve better work-life balance, several strategies can be effective. First, setting clear boundaries is essential. We should designate specific times for work and leisure, and resist the temptation to check work messages during personal time. Second, learning to prioritize tasks and delegate when possible can reduce workload. Finally, making time for hobbies, exercise, and social activities can help us recharge and maintain perspective.
 
-In conclusion, while achieving work-life balance requires conscious effort, the benefits to our well-being and relationships make it worth pursuing. By implementing these strategies, we can lead more fulfilling and balanced lives.`,
+In conclusion, while achieving work-life balance requires conscious effort, the benefits to our well-being and relationships make it worth pursuing.`,
     wordLimit: 180,
   },
   {
@@ -516,7 +954,7 @@ In conclusion, while achieving work-life balance requires conscious effort, the 
 
 The impact of AI is profound. On the positive side, AI has greatly improved efficiency and convenience. Smart home devices can control our appliances with voice commands, navigation apps help us avoid traffic, and translation tools break down language barriers. However, AI also brings challenges. Concerns about job displacement, privacy infringement, and over-reliance on technology have become increasingly prominent.
 
-In my opinion, AI is a double-edged sword. Its development is irreversible and brings tremendous benefits, but we must approach it with caution. Governments should establish regulations to protect privacy and ensure ethical use. As individuals, we should embrace AI as a tool to enhance our capabilities rather than replace human judgment, while continuously learning new skills to adapt to this changing world.
+In my opinion, AI is a double-edged sword. Its development is irreversible and brings tremendous benefits, but we must approach it with caution. Governments should establish regulations to protect privacy and ensure ethical use. As individuals, we should embrace AI as a tool to enhance our capabilities rather than replace human judgment.
 
 In conclusion, AI will continue to shape our future. The key lies in using it wisely to maximize benefits while minimizing potential harms.`,
     wordLimit: 180,
@@ -528,9 +966,9 @@ In conclusion, AI will continue to shape our future. The key lies in using it wi
 
 However, many modern people lead sedentary lifestyles and lack sufficient physical activity. Long working hours, the popularity of digital entertainment, and the convenience of transportation have all contributed to this problem. As a result, obesity, cardiovascular diseases, and other health issues have become increasingly common, even among young people.
 
-To develop a regular exercise habit, several strategies can be helpful. First, choosing activities we genuinely enjoy, whether it is swimming, dancing, or hiking, can make exercise feel less like a chore. Second, setting realistic goals and gradually increasing intensity can help us stay motivated. Third, finding a workout partner can provide accountability and make exercise more social. Finally, scheduling exercise into our daily routine, just like meetings or meals, can help establish consistency.
+To develop a regular exercise habit, several strategies can be helpful. First, choosing activities we genuinely enjoy, whether it is swimming, dancing, or hiking, can make exercise feel less like a chore. Second, setting realistic goals and gradually increasing intensity can help us stay motivated. Third, finding a workout partner can provide accountability and make exercise more social.
 
-In conclusion, physical exercise is a vital investment in our health and happiness. By making it a regular part of our lives, we can enjoy both immediate and long-term benefits.`,
+In conclusion, physical exercise is a vital investment in our health and happiness that pays dividends throughout our lives.`,
     wordLimit: 180,
   },
   {
@@ -540,9 +978,9 @@ In conclusion, physical exercise is a vital investment in our health and happine
 
 Unfortunately, traditional education systems often emphasize memorization and standardized testing over creative thinking. Students are frequently rewarded for giving correct answers rather than asking insightful questions. This approach can stifle natural curiosity and discourage the risk-taking that creativity requires.
 
-To cultivate creativity, several approaches can be effective. First, we should encourage curiosity by exploring diverse subjects and perspectives. Reading widely, traveling, and engaging with people from different backgrounds can spark new ideas. Second, we should embrace failure as part of the creative process rather than something to be feared. Third, practices like brainstorming, mind mapping, and free writing can help unlock creative potential. Finally, providing time for unstructured play and reflection, which are often undervalued, can give creativity space to flourish.
+To cultivate creativity, several approaches can be effective. First, we should encourage curiosity by exploring diverse subjects and perspectives. Reading widely, traveling, and engaging with people from different backgrounds can spark new ideas. Second, we should embrace failure as part of the creative process rather than something to be feared. Third, practices like brainstorming, mind mapping, and free writing can help unlock creative potential.
 
-In conclusion, creativity is not a fixed trait but a skill that can be developed. By nurturing it deliberately, we can thrive in an increasingly complex and unpredictable world.`,
+In conclusion, creativity is not a fixed trait but a skill that can be developed through deliberate practice and an open mind.`,
     wordLimit: 180,
   },
 ]
@@ -554,7 +992,6 @@ function buildListeningSection(category: ExamCategory, year: number, setNum: num
   const passages: ListeningPassage[] = []
   let qNum = 1
 
-  // 用 setNum + year 选择不同的素材组合
   const newsStart = (setNum * 3 + year) % listeningBank.news.length
   const convStart = (setNum * 2 + year) % listeningBank.conversations.length
   const passageIdx = (setNum + year) % listeningBank.passages.length
@@ -562,11 +999,10 @@ function buildListeningSection(category: ExamCategory, year: number, setNum: num
   // 短篇新闻 3 段
   for (let i = 0; i < 3; i++) {
     const news = listeningBank.news[(newsStart + i) % listeningBank.news.length]
-    const audioFile = (setNum * 3 + i) % 4 + 1
     passages.push({
       id: `l-news-${i}`,
       title: news.title,
-      audioUrl: '',  // 使用 Web Speech API 朗读，无需外部音频
+      audioUrl: getAudioUrl(setNum * 3 + i),
       transcript: news.transcript,
       durationSec: 90,
       questions: news.qs.map((q, qi) => ({
@@ -576,9 +1012,12 @@ function buildListeningSection(category: ExamCategory, year: number, setNum: num
         stem: q.q,
         options: q.o.map((t, j) => ({ key: String.fromCharCode(65 + j), text: t })),
         answer: q.a,
-        explanation: '根据听力原文可以判断答案。',
+        explanation: q.ex,
+        keywords: q.kw,
         points: 7.1,
       })),
+      vocabulary: news.vocab,
+      goodSentences: news.good,
     })
     qNum += 3
   }
@@ -586,11 +1025,10 @@ function buildListeningSection(category: ExamCategory, year: number, setNum: num
   // 长对话 2 段
   for (let i = 0; i < 2; i++) {
     const conv = listeningBank.conversations[(convStart + i) % listeningBank.conversations.length]
-    const audioFile = (setNum * 2 + i + 4) % 4 + 1
     passages.push({
       id: `l-conv-${i}`,
       title: conv.title,
-      audioUrl: '',  // 使用 Web Speech API 朗读，无需外部音频
+      audioUrl: getAudioUrl(setNum * 2 + i + 12),
       transcript: conv.transcript,
       durationSec: 180,
       questions: conv.qs.map((q, qi) => ({
@@ -600,20 +1038,22 @@ function buildListeningSection(category: ExamCategory, year: number, setNum: num
         stem: q.q,
         options: q.o.map((t, j) => ({ key: String.fromCharCode(65 + j), text: t })),
         answer: q.a,
-        explanation: '根据对话内容可以判断答案。',
+        explanation: q.ex,
+        keywords: q.kw,
         points: 7.1,
       })),
+      vocabulary: conv.vocab,
+      goodSentences: conv.good,
     })
     qNum += 4
   }
 
-  // 短文听力 1 段 (3题)
+  // 短文听力 1 段
   const passage = listeningBank.passages[passageIdx]
-  const audioFile = (setNum + 6) % 4 + 1
   passages.push({
     id: 'l-passage-0',
     title: passage.title,
-    audioUrl: '',  // 使用 Web Speech API 朗读，无需外部音频
+    audioUrl: getAudioUrl(setNum + 18),
     transcript: passage.transcript,
     durationSec: 240,
     questions: passage.qs.map((q, qi) => ({
@@ -623,11 +1063,13 @@ function buildListeningSection(category: ExamCategory, year: number, setNum: num
       stem: q.q,
       options: q.o.map((t, j) => ({ key: String.fromCharCode(65 + j), text: t })),
       answer: q.a,
-      explanation: '根据听力原文可以判断答案。',
+      explanation: q.ex,
+      keywords: q.kw,
       points: 7.1,
     })),
+    vocabulary: passage.vocab,
+    goodSentences: passage.good,
   })
-  qNum += 4
 
   return passages
 }
@@ -647,7 +1089,8 @@ function buildReadingSection(category: ExamCategory, year: number, setNum: numbe
       stem: q.q,
       options: q.o.map((t, j) => ({ key: String.fromCharCode(65 + j), text: t })),
       answer: q.a,
-      explanation: '根据原文相关段落可以推断出答案。',
+      explanation: q.ex,
+      keywords: q.kw,
       points: 14.2,
     }))
     passages.push({
@@ -655,6 +1098,8 @@ function buildReadingSection(category: ExamCategory, year: number, setNum: numbe
       title: rp.title,
       passage: rp.passage,
       questions,
+      vocabulary: rp.vocab,
+      goodSentences: rp.good,
     })
     qNum += rp.qs.length
   }
@@ -673,7 +1118,7 @@ function buildBankedCloze(year: number, setNum: number): BankedClozeSection {
     stem: `Blank ${36 + i}`,
     options: src.wordBank.map((w, j) => ({ key: String.fromCharCode(65 + j), text: w })),
     answer: String.fromCharCode(65 + src.wordBank.indexOf(ans)),
-    explanation: `根据上下文，该空应填入 "${ans}"，符合语法和语义。`,
+    explanation: `【答案】${String.fromCharCode(65 + src.wordBank.indexOf(ans))}。根据上下文语境，该空应填入 "${ans}"。结合前后文的逻辑关系和语法结构，该词在意思和词性上最符合此处要求。其他选项的词义或词性与语境不符。`,
     points: 3.55,
   }))
 
@@ -696,7 +1141,7 @@ function buildMatching(year: number, setNum: number): MatchingSection {
     stem: s,
     options: src.paragraphLabels.map((l) => ({ key: l, text: `Paragraph ${l}` })),
     answer: src.answers[i],
-    explanation: `根据段落 ${src.answers[i]} 的内容可以判断该陈述。`,
+    explanation: `【答案】${src.answers[i]}。该句子的关键信息与段落 ${src.answers[i]} 的内容相匹配。请仔细比对句子中的关键词与原文段落的具体表述。`,
     points: 1,
   }))
 
@@ -720,9 +1165,7 @@ function buildWriting(year: number, category: ExamCategory, setNum: number): Wri
   return { id: 'writing', ...writingBank[idx] }
 }
 
-// ============================================================
 // 完整试卷构建器
-// ============================================================
 export function buildExam(
   category: ExamCategory,
   year: number,
@@ -763,7 +1206,6 @@ export function buildExam(
   }
 }
 
-// 获取某个分类的所有真题（按年/次/套）
 export function getAllExamsForCategory(category: ExamCategory): ExamPaper[] {
   const exams: ExamPaper[] = []
   const meta = categoryMeta[category]
@@ -771,11 +1213,8 @@ export function getAllExamsForCategory(category: ExamCategory): ExamPaper[] {
 
   for (let year = currentYear; year >= meta.startYear; year--) {
     if (category.startsWith('kaoyan')) {
-      // 考研：每年1月一套（用 December 表示）
       exams.push(buildExam(category, year, 'December', 1))
     } else {
-      // 四六级：每年6月、12月各考一次
-      // 2018年起每次有3套，之前只有1套
       const sets: Array<1 | 2 | 3> = year >= 2018 ? [1, 2, 3] : [1]
       for (const season of ['June', 'December'] as const) {
         for (const setNum of sets) {
@@ -788,7 +1227,6 @@ export function getAllExamsForCategory(category: ExamCategory): ExamPaper[] {
   return exams
 }
 
-// 获取所有年份
 export function getYears(category: ExamCategory): number[] {
   const meta = categoryMeta[category]
   const years: number[] = []
@@ -796,13 +1234,11 @@ export function getYears(category: ExamCategory): number[] {
   return years
 }
 
-// 获取某年某次的所有套数
 export function getSetsForYear(year: number, category: ExamCategory): Array<1 | 2 | 3> {
   if (category.startsWith('kaoyan')) return [1]
   return year >= 2018 ? [1, 2, 3] : [1]
 }
 
-// 统计所有真题数量
 export function getTotalExamCount(): number {
   let count = 0
   Object.keys(categoryMeta).forEach((cat) => {

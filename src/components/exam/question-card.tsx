@@ -4,7 +4,7 @@ import { useExamStore } from '@/lib/store'
 import type { Question } from '@/lib/types'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { CheckCircle2, XCircle, AlertCircle } from 'lucide-react'
+import { CheckCircle2, XCircle, AlertCircle, BookOpen, Sparkles } from 'lucide-react'
 
 interface QuestionCardProps {
   question: Question
@@ -136,16 +136,28 @@ export function QuestionCard({ question, showResult = false }: QuestionCardProps
       {/* 解析 */}
       {showResult && question.explanation && (
         <div className="mt-4 ml-10 sm:ml-11 p-3 rounded-lg bg-muted/50 border-l-4 border-emerald-500">
-          <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-1">
-            解析
+          <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-2 flex items-center gap-1.5">
+            <BookOpen className="w-3 h-3" />
+            详细解析 EXPLANATION
           </div>
-          <p className="text-sm text-muted-foreground leading-relaxed">
+          <p className="text-sm text-foreground/80 leading-relaxed font-prose">
             {question.explanation}
           </p>
-          <div className="mt-2 text-xs text-muted-foreground">
-            正确答案: <span className="font-bold text-emerald-700 dark:text-emerald-400">{question.answer}</span>
+          {question.keywords && question.keywords.length > 0 && (
+            <div className="mt-3 flex flex-wrap items-center gap-1.5">
+              <span className="text-xs text-muted-foreground font-mono-tabular">关键词：</span>
+              {question.keywords.map((kw, i) => (
+                <Badge key={i} variant="outline" className="text-[10px] gap-0.5 font-mono-tabular bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800">
+                  <Sparkles className="w-2.5 h-2.5" />
+                  {kw}
+                </Badge>
+              ))}
+            </div>
+          )}
+          <div className="mt-2 text-xs text-muted-foreground pt-2 border-t border-border/40">
+            正确答案: <span className="font-bold text-emerald-700 dark:text-emerald-400 font-mono-tabular">{question.answer}</span>
             {userAnswer && userAnswer !== question.answer && (
-              <span className="ml-3">你的答案: <span className="font-bold text-red-600">{userAnswer}</span></span>
+              <span className="ml-3">你的答案: <span className="font-bold text-red-600 font-mono-tabular">{userAnswer}</span></span>
             )}
           </div>
         </div>
