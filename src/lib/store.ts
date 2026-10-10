@@ -5,34 +5,36 @@ import type { ExamPaper, ExamCategory, UserAnswer, View, Question } from './type
 import { buildExam } from './exam-data'
 
 interface ExamState {
-  // 视图
   view: View
   selectedCategory: ExamCategory | null
   selectedYear: number | null
   selectedSeason: 'June' | 'December' | null
+  selectedSet: 1 | 2 | 3 | null
   currentExam: ExamPaper | null
 
-  // 答题状态
   answers: Record<string, UserAnswer>
   writingAnswer: string
   translationAnswer: string
   startTime: number | null
   submitted: boolean
 
-  // UI 状态
   activeSection: 'listening' | 'reading' | 'cloze' | 'matching' | 'translation' | 'writing'
   showTranscript: Record<string, boolean>
+
+  // 阅读进度（章节滚动 >= 80% 视为完成）
+  completedSections: Set<string>
 
   // Actions
   goHome: () => void
   selectCategory: (cat: ExamCategory) => void
-  selectExam: (cat: ExamCategory, year: number, season: 'June' | 'December') => void
+  selectExam: (cat: ExamCategory, year: number, season: 'June' | 'December', setNum: 1 | 2 | 3) => void
   startExam: (exam: ExamPaper) => void
   answerQuestion: (questionId: string, answer: string) => void
   setWritingAnswer: (text: string) => void
   setTranslationAnswer: (text: string) => void
   setActiveSection: (s: ExamState['activeSection']) => void
   toggleTranscript: (id: string) => void
+  markSectionComplete: (id: string) => void
   submitExam: () => void
   exitExam: () => void
 }
@@ -42,6 +44,7 @@ export const useExamStore = create<ExamState>((set, get) => ({
   selectedCategory: null,
   selectedYear: null,
   selectedSeason: null,
+  selectedSet: null,
   currentExam: null,
   answers: {},
   writingAnswer: '',
@@ -50,6 +53,7 @@ export const useExamStore = create<ExamState>((set, get) => ({
   submitted: false,
   activeSection: 'listening',
   showTranscript: {},
+  completedSections: new Set<string>(),
 
   goHome: () =>
     set({
@@ -57,23 +61,26 @@ export const useExamStore = create<ExamState>((set, get) => ({
       selectedCategory: null,
       selectedYear: null,
       selectedSeason: null,
+      selectedSet: null,
       currentExam: null,
       answers: {},
       writingAnswer: '',
       translationAnswer: '',
       submitted: false,
       activeSection: 'listening',
+      completedSections: new Set(),
     }),
 
   selectCategory: (cat) => set({ view: 'yearList', selectedCategory: cat }),
 
-  selectExam: (cat, year, season) => {
-    const exam = buildExam(cat, year, season)
+  selectExam: (cat, year, season, setNum) => {
+    const exam = buildExam(cat, year, season, setNum)
     set({
       view: 'exam',
       selectedCategory: cat,
       selectedYear: year,
       selectedSeason: season,
+      selectedSet: setNum,
       currentExam: exam,
       answers: {},
       writingAnswer: '',
@@ -82,6 +89,7 @@ export const useExamStore = create<ExamState>((set, get) => ({
       submitted: false,
       activeSection: 'listening',
       showTranscript: {},
+      completedSections: new Set(),
     })
   },
 
@@ -95,6 +103,7 @@ export const useExamStore = create<ExamState>((set, get) => ({
       startTime: Date.now(),
       submitted: false,
       activeSection: 'listening',
+      completedSections: new Set(),
     }),
 
   answerQuestion: (questionId, answer) => {
@@ -123,19 +132,23 @@ export const useExamStore = create<ExamState>((set, get) => ({
       },
     }),
 
+  markSectionComplete: (id) => {
+    const s = new Set(get().completedSections)
+    s.add(id)
+    set({ completedSections: s })
+  },
+
   submitExam: () => {
     const state = get()
     const exam = state.currentExam
     if (!exam) return
 
-    // 评分：客观题自动判分
     const updatedAnswers: Record<string, UserAnswer> = { ...state.answers }
-
     const allQuestions: Question[] = []
     exam.listening.forEach((p) => allQuestions.push(...p.questions))
     exam.reading.forEach((p) => allQuestions.push(...p.questions))
     if (exam.bankedCloze) allQuestions.push(...exam.bankedCloze.questions)
-    if (exam.matching) allQuestions.push(...exam.matching.statements)
+    if (exam.matching) allQuestions.push(...exam.matching.questions)
 
     allQuestions.forEach((q) => {
       const ua = updatedAnswers[q.id]
@@ -159,6 +172,7 @@ export const useExamStore = create<ExamState>((set, get) => ({
       translationAnswer: '',
       submitted: false,
       activeSection: 'listening',
+      completedSections: new Set(),
     }),
 }))
 
@@ -215,7 +229,7 @@ export function calculateScore(exam: ExamPaper, answers: Record<string, UserAnsw
   }
 
   if (exam.matching) {
-    exam.matching.statements.forEach((q) => {
+    exam.matching.questions.forEach((q) => {
       totalCount++
       const ua = answers[q.id]
       if (ua && ua.isCorrect) {

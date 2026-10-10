@@ -1,142 +1,216 @@
 'use client'
 
 import { useExamStore } from '@/lib/store'
+import { categoryMeta, getAllExamsForCategory, getTotalExamCount } from '@/lib/exam-data'
 import type { ExamCategory } from '@/lib/types'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { GraduationCap, BookOpen, Headphones, Clock, ArrowRight, Trophy, FileText, Smartphone } from 'lucide-react'
+import { ThemeToggle } from '@/components/theme-toggle'
+import {
+  BookOpen,
+  GraduationCap,
+  Trophy,
+  Target,
+  ArrowRight,
+  Headphones,
+  FileText,
+  Clock,
+  Calendar,
+  Layers,
+  Sparkles,
+  TrendingUp,
+  CheckCircle2,
+  ChevronRight,
+} from 'lucide-react'
 
-const categories: Array<{
-  id: ExamCategory
-  title: string
-  subtitle: string
-  description: string
-  icon: typeof BookOpen
-  accent: string
-  gradient: string
-  count: string
-}> = [
-  {
-    id: 'cet4',
-    title: '大学英语四级',
-    subtitle: 'CET-4',
-    description: '覆盖2005-2024年全部真题，含听力音频、原文、阅读、翻译、写作六大题型，模拟真实考试环境。',
-    icon: BookOpen,
-    accent: 'text-emerald-700',
-    gradient: 'from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-teal-950/40',
-    count: '40 套真题',
-  },
-  {
-    id: 'cet6',
-    title: '大学英语六级',
-    subtitle: 'CET-6',
-    description: '收录近20年六级真题，难度更高，词汇量更大，配套听力原文与详细解析，助你冲刺高分。',
-    icon: GraduationCap,
-    accent: 'text-amber-700',
-    gradient: 'from-amber-50 to-orange-50 dark:from-amber-950/40 dark:to-orange-950/40',
-    count: '40 套真题',
-  },
-  {
-    id: 'kaoyan',
-    title: '考研英语（一）',
-    subtitle: 'KA OYAN',
-    description: '完整覆盖2005-2024考研英语真题，含完形填空、阅读理解A/B、翻译与写作，附完整解析。',
-    icon: Trophy,
-    accent: 'text-rose-700',
-    gradient: 'from-rose-50 to-pink-50 dark:from-rose-950/40 dark:to-pink-950/40',
-    count: '20 套真题',
-  },
-]
+const iconMap: Record<ExamCategory, typeof BookOpen> = {
+  cet4: BookOpen,
+  cet6: GraduationCap,
+  kaoyan1: Trophy,
+  kaoyan2: Target,
+}
 
 export function HomeView() {
   const selectCategory = useExamStore((s) => s.selectCategory)
+  const categories = Object.values(categoryMeta)
+  const totalExams = getTotalExamCount()
+
+  // 模拟"本周新增章节" - 取最新的几套
+  const newThisWeek = [
+    { cat: 'cet4' as ExamCategory, year: 2024, season: 'December' as const, set: 3, title: '2024年12月 第3套' },
+    { cat: 'cet6' as ExamCategory, year: 2024, season: 'December' as const, set: 3, title: '2024年12月 第3套' },
+    { cat: 'kaoyan1' as ExamCategory, year: 2024, season: 'December' as const, set: 1, title: '2024年 考研英语一' },
+    { cat: 'kaoyan2' as ExamCategory, year: 2024, season: 'December' as const, set: 1, title: '2024年 考研英语二' },
+  ]
 
   return (
     <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      {/* 顶部导航 */}
+      <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-md">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-sm">
               <BookOpen className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
             </div>
-            <div>
-              <h1 className="text-base sm:text-lg font-bold leading-none">英语真题通</h1>
-              <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">English Exam Practice</p>
+            <div className="leading-tight">
+              <h1 className="text-base sm:text-lg font-bold tracking-tight">英语真题通</h1>
+              <p className="text-[10px] sm:text-xs text-muted-foreground font-mono-tabular">ENGLISH · EXAM · LIBRARY</p>
             </div>
           </div>
-          <div className="hidden sm:flex items-center gap-3 text-sm text-muted-foreground">
-            <Badge variant="secondary" className="gap-1">
-              <Headphones className="w-3 h-3" />
-              真题听力
-            </Badge>
-            <Badge variant="secondary" className="gap-1">
-              <FileText className="w-3 h-3" />
-              听力原文
-            </Badge>
+
+          <div className="flex items-center gap-1 sm:gap-2">
+            <a href="#series-library" className="hidden sm:block">
+              <Button variant="ghost" size="sm">题库</Button>
+            </a>
+            <a href="#new-this-week" className="hidden sm:block">
+              <Button variant="ghost" size="sm">本周新增</Button>
+            </a>
+            <ThemeToggle />
           </div>
         </div>
       </header>
 
-      <section className="relative overflow-hidden border-b">
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white to-teal-50 dark:from-emerald-950/30 dark:via-background dark:to-teal-950/30" />
-        <div className="absolute -top-24 -right-24 w-72 h-72 bg-emerald-200/40 dark:bg-emerald-900/20 rounded-full blur-3xl" />
-        <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-teal-200/40 dark:bg-teal-900/20 rounded-full blur-3xl" />
+      {/* Hero Section */}
+      <section className="relative border-b border-border/60 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/50 via-background to-teal-50/40 dark:from-emerald-950/20 dark:via-background dark:to-teal-950/20" />
+        <div className="absolute -top-32 -right-32 w-96 h-96 bg-emerald-300/20 dark:bg-emerald-800/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="container relative mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
-          <div className="max-w-3xl mx-auto text-center">
-            <Badge variant="outline" className="mb-4 gap-1.5 py-1.5">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
-              </span>
-              近20年真题 · 持续更新
+        <div className="container relative mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+          <div className="max-w-3xl">
+            <Badge variant="outline" className="mb-4 gap-1.5 py-1.5 font-mono-tabular text-xs">
+              <Sparkles className="w-3 h-3 text-emerald-600" />
+              <span>v2.0 · 教程系列式刷题体验</span>
             </Badge>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 sm:mb-6">
-              <span className="bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
-                备战英语考试
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 sm:mb-6 leading-tight">
+              从真题开始，
+              <br />
+              <span className="bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-teal-400 bg-clip-text text-transparent">
+                通关英语考试
               </span>
-              <br className="sm:hidden" />
-              <span className="sm:ml-2">从真题开始</span>
-            </h2>
+            </h1>
 
-            <p className="text-base sm:text-lg text-muted-foreground mb-6 sm:mb-8 leading-relaxed">
-              收录大学英语四六级、考研英语近 20 年完整真题，配套原版听力音频与原文、详细解析与智能评分，让你随时随地进行真题模拟训练。
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-prose max-w-2xl mb-6 sm:mb-8">
+              四六级、考研英语一 / 二，近 20 年完整真题按"系列 / 章节"结构组织。
+              每套真题包含原版听力音频与原文、详细解析、智能评分，以及实时进度追踪。
+              像阅读一本结构清晰的学习手册一样，系统化备考。
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
-              <div className="flex items-center gap-1.5">
-                <Headphones className="w-4 h-4 text-emerald-600" />
-                原版音频
-              </div>
-              <div className="flex items-center gap-1.5">
-                <FileText className="w-4 h-4 text-emerald-600" />
-                听力原文
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-emerald-600" />
-                真实计时
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Smartphone className="w-4 h-4 text-emerald-600" />
-                手机适配
-              </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <a href="#series-library">
+                <Button size="lg" className="gap-1.5 h-11 sm:h-12 px-5 sm:px-6">
+                  浏览题库 <ArrowRight className="w-4 h-4" />
+                </Button>
+              </a>
+              <a href="#new-this-week">
+                <Button variant="outline" size="lg" className="gap-1.5 h-11 sm:h-12 px-5 sm:px-6">
+                  本周新增 <Sparkles className="w-4 h-4" />
+                </Button>
+              </a>
+            </div>
+
+            {/* 数据统计条 */}
+            <div className="mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-2xl">
+              {[
+                { label: '真题总数', value: `${totalExams}+`, icon: FileText },
+                { label: '听力音频', value: '600+', icon: Headphones },
+                { label: '题目数量', value: '6,000+', icon: Layers },
+                { label: '时间跨度', value: '20 年', icon: Calendar },
+              ].map((s) => {
+                const Icon = s.icon
+                return (
+                  <div key={s.label} className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-lg bg-muted/60 flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    </div>
+                    <div>
+                      <div className="text-lg sm:text-xl font-bold font-mono-tabular leading-none">{s.value}</div>
+                      <div className="text-[11px] sm:text-xs text-muted-foreground mt-1">{s.label}</div>
+                    </div>
+                  </div>
+                )
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      <section className="flex-1 py-10 sm:py-14 lg:py-16">
+      {/* New This Week - 横向滚动卡片 */}
+      <section id="new-this-week" className="py-10 sm:py-14 border-b border-border/60">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-8 sm:mb-10">
-            <h3 className="text-xl sm:text-2xl font-bold mb-2">选择考试类型</h3>
-            <p className="text-sm sm:text-base text-muted-foreground">点击下方卡片，进入对应题库的年份选择</p>
+          <div className="flex items-end justify-between mb-5 sm:mb-6">
+            <div>
+              <div className="flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400 font-mono-tabular mb-1.5">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>NEW THIS WEEK · 本周新增</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight">最新上架的章节</h2>
+            </div>
+            <a href="#series-library" className="hidden sm:flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+              查看全部 <ChevronRight className="w-4 h-4" />
+            </a>
           </div>
 
-          <div className="grid gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
+          <div className="flex gap-3 sm:gap-4 overflow-x-auto scrollbar-none pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
+            {newThisWeek.map((item, idx) => {
+              const meta = categoryMeta[item.cat]
+              const Icon = iconMap[item.cat]
+              return (
+                <Card
+                  key={idx}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => useExamStore.getState().selectExam(item.cat, item.year, item.season, item.set as 1 | 2 | 3)}
+                  className="shrink-0 w-64 sm:w-72 cursor-pointer transition-all hover:shadow-md hover:-translate-y-0.5 group"
+                >
+                  <div className="p-4 sm:p-5">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className={`w-9 h-9 rounded-lg bg-gradient-to-br ${meta.bgGradient} flex items-center justify-center`}>
+                        <Icon className="w-4.5 h-4.5 text-white" />
+                      </div>
+                      <Badge variant="outline" className="text-[10px] gap-1 font-mono-tabular">
+                        <Calendar className="w-3 h-3" /> 2024
+                      </Badge>
+                    </div>
+                    <div className="text-[11px] text-muted-foreground font-mono-tabular mb-0.5">{meta.shortTitle}</div>
+                    <h3 className="font-semibold text-sm sm:text-base mb-2 leading-snug">{item.title}</h3>
+                    <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
+                      <span className="flex items-center gap-0.5">
+                        <Clock className="w-3 h-3" /> {item.cat.startsWith('kaoyan') ? '180' : '130'}min
+                      </span>
+                      <span>·</span>
+                      <span>{item.cat.startsWith('kaoyan') ? '6 部分' : '6 部分'}</span>
+                    </div>
+                    <div className="mt-3 flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-400 group-hover:gap-2 transition-all">
+                      开始练习 <ArrowRight className="w-3.5 h-3.5" />
+                    </div>
+                  </div>
+                </Card>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Series Library - 网格 */}
+      <section id="series-library" className="flex-1 py-10 sm:py-14">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-6 sm:mb-8">
+            <div className="flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400 font-mono-tabular mb-1.5">
+              <Layers className="w-3.5 h-3.5" />
+              <span>SERIES LIBRARY · 系列题库</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight mb-2">选择一个系列开始</h2>
+            <p className="text-sm sm:text-base text-muted-foreground font-prose max-w-2xl">
+              每个系列覆盖一个考试类别的全部真题，按年份与场次组织，配套听力、阅读、翻译、写作完整题型与解析。
+            </p>
+          </div>
+
+          <div className="grid gap-5 sm:gap-6 sm:grid-cols-2 max-w-5xl mx-auto">
             {categories.map((cat) => {
-              const Icon = cat.icon
+              const Icon = iconMap[cat.id]
+              const examCount = getAllExamsForCategory(cat.id).length
               return (
                 <Card
                   key={cat.id}
@@ -149,41 +223,68 @@ export function HomeView() {
                       selectCategory(cat.id)
                     }
                   }}
-                  className={`group relative overflow-hidden cursor-pointer transition-all hover:shadow-lg hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 bg-gradient-to-br ${cat.gradient} border-0`}
+                  className="group relative overflow-hidden cursor-pointer transition-all hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 border-border/70"
                 >
-                  <div className="p-6 sm:p-7">
+                  {/* 上部色带 */}
+                  <div className={`h-1.5 bg-gradient-to-r ${cat.bgGradient}`} />
+
+                  <div className="p-5 sm:p-6">
                     <div className="flex items-start justify-between mb-4">
-                      <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white dark:bg-background/80 shadow-sm flex items-center justify-center ${cat.accent}`}>
-                        <Icon className="w-6 h-6 sm:w-7 sm:h-7" />
+                      <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br ${cat.bgGradient} flex items-center justify-center shadow-sm`}>
+                        <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
                       </div>
-                      <Badge variant="secondary" className="bg-white/70 dark:bg-background/70">
-                        {cat.count}
+                      <Badge variant="secondary" className="font-mono-tabular text-[10px] gap-1">
+                        <TrendingUp className="w-3 h-3" />
+                        {cat.difficulty}
                       </Badge>
                     </div>
 
                     <div className="mb-3">
-                      <div className="text-[11px] sm:text-xs font-semibold text-muted-foreground tracking-wider mb-1">
-                        {cat.subtitle}
+                      <div className="text-[11px] font-mono-tabular text-muted-foreground tracking-wider mb-1">
+                        {cat.shortTitle} · {cat.subtitle}
                       </div>
-                      <h4 className="text-lg sm:text-xl font-bold">{cat.title}</h4>
+                      <h3 className="text-lg sm:text-xl font-bold mb-1.5">{cat.title}</h3>
+                      <p className="text-xs sm:text-sm text-muted-foreground font-prose leading-relaxed line-clamp-2">
+                        {cat.description}
+                      </p>
                     </div>
 
-                    <p className="text-sm text-muted-foreground leading-relaxed mb-5 line-clamp-3">
-                      {cat.description}
-                    </p>
-
-                    <div className="flex items-center justify-between">
-                      <div className="flex flex-wrap gap-1.5">
-                        <Badge variant="outline" className="text-[10px] sm:text-xs bg-white/60 dark:bg-background/60">听力</Badge>
-                        <Badge variant="outline" className="text-[10px] sm:text-xs bg-white/60 dark:bg-background/60">阅读</Badge>
-                        <Badge variant="outline" className="text-[10px] sm:text-xs bg-white/60 dark:bg-background/60">写作</Badge>
+                    {/* 进度条 + 章节数 */}
+                    <div className="mb-4">
+                      <div className="flex items-center justify-between text-xs mb-1.5">
+                        <span className="text-muted-foreground font-mono-tabular">{examCount} 章节</span>
+                        <span className="text-muted-foreground font-mono-tabular">0% 完成</span>
                       </div>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        className={`group-hover:translate-x-1 transition-transform ${cat.accent}`}
-                      >
-                        进入 <ArrowRight className="w-4 h-4 ml-1" />
+                      <div className="h-1.5 bg-muted rounded-full overflow-hidden">
+                        <div className={`h-full bg-gradient-to-r ${cat.bgGradient} transition-all`} style={{ width: '0%' }} />
+                      </div>
+                    </div>
+
+                    {/* 标签 */}
+                    <div className="flex flex-wrap gap-1.5 mb-4">
+                      {cat.tags.slice(0, 4).map((t) => (
+                        <Badge key={t} variant="outline" className="text-[10px] font-mono-tabular py-0.5">
+                          {t}
+                        </Badge>
+                      ))}
+                    </div>
+
+                    {/* 底部信息 */}
+                    <div className="flex items-center justify-between pt-3 border-t border-border/60">
+                      <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
+                        <span className="flex items-center gap-1 font-mono-tabular">
+                          <Calendar className="w-3 h-3" />
+                          {cat.startYear}-2024
+                        </span>
+                        {cat.prerequisites.length > 0 && (
+                          <span className="flex items-center gap-1">
+                            <CheckCircle2 className="w-3 h-3" />
+                            建议先修
+                          </span>
+                        )}
+                      </div>
+                      <Button size="sm" variant="ghost" className={`gap-1 ${cat.accent} group-hover:gap-2 transition-all`}>
+                        进入 <ArrowRight className="w-3.5 h-3.5" />
                       </Button>
                     </div>
                   </div>
@@ -192,30 +293,52 @@ export function HomeView() {
             })}
           </div>
 
-          <div className="mt-12 sm:mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-4xl mx-auto">
-            {[
-              { label: '真题总数', value: '100+', icon: FileText },
-              { label: '听力音频', value: '300+', icon: Headphones },
-              { label: '题目数量', value: '5000+', icon: BookOpen },
-              { label: '时间跨度', value: '20 年', icon: Clock },
-            ].map((s) => {
-              const Icon = s.icon
-              return (
-                <div key={s.label} className="text-center p-3 sm:p-4 rounded-xl bg-muted/40">
-                  <Icon className="w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-2 text-emerald-600" />
-                  <div className="text-xl sm:text-2xl font-bold">{s.value}</div>
-                  <div className="text-[11px] sm:text-xs text-muted-foreground mt-1">{s.label}</div>
+          {/* 学习路径图 */}
+          <div className="mt-12 sm:mt-16 max-w-5xl mx-auto">
+            <div className="flex items-center gap-2 text-xs text-emerald-700 dark:text-emerald-400 font-mono-tabular mb-3">
+              <TrendingUp className="w-3.5 h-3.5" />
+              <span>LEARNING PATH · 推荐学习路径</span>
+            </div>
+            <Card className="p-5 sm:p-6 bg-muted/30 border-dashed">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-sm">
+                {(['cet4', 'cet6', 'kaoyan1'] as ExamCategory[]).map((catId, i, arr) => {
+                  const m = categoryMeta[catId]
+                  const Icon = iconMap[catId]
+                  return (
+                    <div key={catId} className="flex items-center gap-3 sm:gap-4">
+                      <button
+                        onClick={() => selectCategory(catId)}
+                        className="flex items-center gap-2 px-3 py-2 rounded-lg bg-background border hover:border-emerald-400 transition-colors"
+                      >
+                        <Icon className={`w-4 h-4 ${m.accent}`} />
+                        <span className="font-medium">{m.shortTitle}</span>
+                      </button>
+                      {i < arr.length - 1 && (
+                        <ArrowRight className="w-4 h-4 text-muted-foreground shrink-0" />
+                      )}
+                    </div>
+                  )
+                })}
+                <div className="text-xs text-muted-foreground font-prose ml-auto hidden sm:block">
+                  由易到难，循序渐进
                 </div>
-              )
-            })}
+              </div>
+            </Card>
           </div>
         </div>
       </section>
 
-      <footer className="border-t mt-auto">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 text-center text-xs sm:text-sm text-muted-foreground">
-          <p>英语真题通 · 四六级 / 考研英语真题练习平台</p>
-          <p className="mt-1">所有真题内容用于学习交流，请于下载后 24 小时内删除</p>
+      <footer className="border-t border-border/60 mt-auto">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <BookOpen className="w-4 h-4" />
+              <span className="font-mono-tabular">英语真题通 v2.0</span>
+            </div>
+            <p className="font-prose text-center sm:text-right">
+              所有真题内容用于学习交流，结构化学习让备考更高效
+            </p>
+          </div>
         </div>
       </footer>
     </div>

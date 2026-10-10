@@ -1,18 +1,18 @@
 // 英语考试类型
-export type ExamCategory = 'cet4' | 'cet6' | 'kaoyan'
+export type ExamCategory = 'cet4' | 'cet6' | 'kaoyan1' | 'kaoyan2'
 
 // 题型
 export type QuestionType =
-  | 'listening'      // 听力选择题
-  | 'reading'        // 阅读选择题
-  | 'bankedCloze'    // 选词填空
-  | 'matching'       // 长篇阅读匹配
-  | 'translation'    // 翻译
-  | 'writing'        // 写作
+  | 'listening'
+  | 'reading'
+  | 'bankedCloze'
+  | 'matching'
+  | 'translation'
+  | 'writing'
 
 // 选择题选项
 export interface ChoiceOption {
-  key: string   // A / B / C / D
+  key: string
   text: string
 }
 
@@ -20,22 +20,22 @@ export interface ChoiceOption {
 export interface Question {
   id: string
   type: QuestionType
-  number: number             // 题号
-  stem: string               // 题干
-  options?: ChoiceOption[]   // 选择题选项
-  answer: string             // 正确答案
-  explanation?: string       // 解析
-  points: number             // 分值
+  number: number
+  stem: string
+  options?: ChoiceOption[]
+  answer: string
+  explanation?: string
+  points: number
 }
 
-// 听力段落（含原文 + 音频）
+// 听力段落
 export interface ListeningPassage {
   id: string
   title: string
-  audioUrl: string                 // 音频文件URL
-  transcript: string               // 听力原文
-  durationSec: number              // 时长（秒）
-  questions: Question[]            // 该段听力对应的题目
+  audioUrl: string
+  transcript: string
+  durationSec: number
+  questions: Question[]
 }
 
 // 阅读段落
@@ -46,37 +46,37 @@ export interface ReadingPassage {
   questions: Question[]
 }
 
-// 选词填空题
+// 选词填空
 export interface BankedClozeSection {
   id: string
-  passage: string                 // 含空格的文段，空格用 {{n}} 标记
-  wordBank: string[]              // 备选词库
-  questions: Question[]           // 每空一题
+  passage: string
+  wordBank: string[]
+  questions: Question[]
 }
 
-// 长篇阅读匹配题
+// 长篇阅读匹配
 export interface MatchingSection {
   id: string
-  passage: string                 // 长篇文章
-  statements: Question[]          // 10个句子，匹配段落
-  paragraphLabels: string[]       // 段落标签 i, ii, iii...
+  passage: string
+  questions: Question[]
+  paragraphLabels: string[]
 }
 
 // 翻译题
 export interface TranslationSection {
   id: string
-  sourceText: string              // 中文原文
-  referenceAnswer: string         // 参考译文
-  keyPoints: string[]             // 关键翻译点
+  sourceText: string
+  referenceAnswer: string
+  keyPoints: string[]
 }
 
 // 写作题
 export interface WritingSection {
   id: string
-  prompt: string                  // 题目要求
-  outline?: string                // 提纲
-  referenceAnswer: string         // 范文
-  wordLimit: number               // 字数要求
+  prompt: string
+  outline?: string
+  referenceAnswer: string
+  wordLimit: number
 }
 
 // 完整套真题
@@ -84,10 +84,11 @@ export interface ExamPaper {
   id: string
   category: ExamCategory
   year: number
-  season: 'June' | 'December'     // 6月/12月
+  season: 'June' | 'December' // 6月/12月 (考研只有 December)
+  setNumber: 1 | 2 | 3 // 第几套 (2018+ 四六级有3套；早期1套；考研只有1套)
   title: string
   totalScore: number
-  durationMin: number             // 考试时长（分钟）
+  durationMin: number
 
   listening: ListeningPassage[]
   reading: ReadingPassage[]
@@ -97,7 +98,7 @@ export interface ExamPaper {
   writing: WritingSection
 }
 
-// 用户作答记录
+// 用户作答
 export interface UserAnswer {
   questionId: string
   userAnswer: string
@@ -106,3 +107,18 @@ export interface UserAnswer {
 
 // 视图状态
 export type View = 'home' | 'yearList' | 'exam' | 'result'
+
+// 考试分类元信息
+export interface CategoryMeta {
+  id: ExamCategory
+  title: string
+  shortTitle: string
+  subtitle: string
+  description: string
+  difficulty: '基础' | '进阶' | '高级' | '专业'
+  tags: string[]
+  prerequisites: ExamCategory[]  // 前置建议
+  startYear: number  // 真题起始年份
+  accent: string  // 强调色 tailwind class
+  bgGradient: string
+}
