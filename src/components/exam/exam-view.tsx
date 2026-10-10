@@ -400,7 +400,6 @@ function ListeningSection() {
           </div>
 
           <AudioPlayer
-            audioUrl={passage.audioUrl}
             title={passage.title}
             transcript={passage.transcript}
             durationSec={passage.durationSec}

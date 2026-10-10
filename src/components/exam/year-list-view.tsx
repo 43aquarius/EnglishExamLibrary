@@ -88,7 +88,7 @@ export function YearListView() {
               </div>
               <div className="flex items-center gap-1.5">
                 <Calendar className="w-4 h-4 text-muted-foreground" />
-                <span className="font-mono-tabular font-semibold">{meta.startYear}-2024</span>
+                <span className="font-mono-tabular font-semibold">{meta.startYear}-2026</span>
                 <span className="text-muted-foreground">年份</span>
               </div>
               <div className="flex items-center gap-1.5">
@@ -236,9 +236,9 @@ function ChapterCard({
   onSelect: () => void
 }) {
   // 模拟完成状态 - 用年份+月份+套数生成确定性状态
-  const isCompleted = (year === 2024 && season === 'December' && setNum === 1) ||
-                      (year === 2023 && season === 'June' && setNum === 1)
-  const isInProgress = year === 2024 && season === 'June' && setNum === 1
+  const isCompleted = (year === 2026 && season === 'June' && setNum === 1) ||
+                      (year === 2025 && season === 'June' && setNum === 1)
+  const isInProgress = year === 2026 && season === 'June' && setNum === 2
 
   return (
     <Card

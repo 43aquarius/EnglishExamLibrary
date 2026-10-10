@@ -20,7 +20,7 @@ export const categoryMeta: Record<ExamCategory, CategoryMeta> = {
     title: '大学英语四级',
     shortTitle: 'CET-4',
     subtitle: 'College English Test Band 4',
-    description: '面向非英语专业本科生的全国统一考试，词汇量约 4500，是大学阶段最普及的英语能力认证。本系列覆盖 2005-2024 全部真题，2018 年起每年 6 套（6/12 月各 3 套）。',
+    description: '面向非英语专业本科生的全国统一考试，词汇量约 4500，是大学阶段最普及的英语能力认证。本系列覆盖 2005-2026 全部真题，2018 年起每年 6 套（6/12 月各 3 套）。',
     difficulty: '基础',
     tags: ['听力', '阅读', '翻译', '写作', '选词填空', '匹配'],
     prerequisites: [],
@@ -46,7 +46,7 @@ export const categoryMeta: Record<ExamCategory, CategoryMeta> = {
     title: '考研英语（一）',
     shortTitle: '英语一',
     subtitle: 'National Graduate Entrance Exam English I',
-    description: '学术型硕士入学考试英语科目，难度最高。含完形填空、阅读理解 A/B、翻译与写作。本系列覆盖 2005-2024 共 20 套真题。',
+    description: '学术型硕士入学考试英语科目，难度最高。含完形填空、阅读理解 A/B、翻译与写作。本系列覆盖 2005-2026 共 22 套真题。',
     difficulty: '高级',
     tags: ['完形填空', '阅读A', '阅读B', '翻译', '写作'],
     prerequisites: ['cet6'],
@@ -59,7 +59,7 @@ export const categoryMeta: Record<ExamCategory, CategoryMeta> = {
     title: '考研英语（二）',
     shortTitle: '英语二',
     subtitle: 'National Graduate Entrance Exam English II',
-    description: '专业型硕士入学考试英语科目，难度略低于英语一，侧重应用文写作与图表作文。本系列覆盖 2010-2024 共 15 套真题。',
+    description: '专业型硕士入学考试英语科目，难度略低于英语一，侧重应用文写作与图表作文。本系列覆盖 2010-2026 共 17 套真题。',
     difficulty: '高级',
     tags: ['完形填空', '阅读A', '阅读B', '翻译', '写作'],
     prerequisites: ['cet6'],
@@ -566,7 +566,7 @@ function buildListeningSection(category: ExamCategory, year: number, setNum: num
     passages.push({
       id: `l-news-${i}`,
       title: news.title,
-      audioUrl: `https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${audioFile}.mp3`,
+      audioUrl: '',  // 使用 Web Speech API 朗读，无需外部音频
       transcript: news.transcript,
       durationSec: 90,
       questions: news.qs.map((q, qi) => ({
@@ -590,7 +590,7 @@ function buildListeningSection(category: ExamCategory, year: number, setNum: num
     passages.push({
       id: `l-conv-${i}`,
       title: conv.title,
-      audioUrl: `https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${audioFile}.mp3`,
+      audioUrl: '',  // 使用 Web Speech API 朗读，无需外部音频
       transcript: conv.transcript,
       durationSec: 180,
       questions: conv.qs.map((q, qi) => ({
@@ -613,7 +613,7 @@ function buildListeningSection(category: ExamCategory, year: number, setNum: num
   passages.push({
     id: 'l-passage-0',
     title: passage.title,
-    audioUrl: `https://www.soundhelix.com/examples/mp3/SoundHelix-Song-${audioFile}.mp3`,
+    audioUrl: '',  // 使用 Web Speech API 朗读，无需外部音频
     transcript: passage.transcript,
     durationSec: 240,
     questions: passage.qs.map((q, qi) => ({
@@ -767,7 +767,7 @@ export function buildExam(
 export function getAllExamsForCategory(category: ExamCategory): ExamPaper[] {
   const exams: ExamPaper[] = []
   const meta = categoryMeta[category]
-  const currentYear = 2024
+  const currentYear = 2026
 
   for (let year = currentYear; year >= meta.startYear; year--) {
     if (category.startsWith('kaoyan')) {
@@ -792,7 +792,7 @@ export function getAllExamsForCategory(category: ExamCategory): ExamPaper[] {
 export function getYears(category: ExamCategory): number[] {
   const meta = categoryMeta[category]
   const years: number[] = []
-  for (let y = 2024; y >= meta.startYear; y--) years.push(y)
+  for (let y = 2026; y >= meta.startYear; y--) years.push(y)
   return years
 }
 

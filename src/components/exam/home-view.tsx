@@ -38,10 +38,10 @@ export function HomeView() {
 
   // 模拟"本周新增章节" - 取最新的几套
   const newThisWeek = [
-    { cat: 'cet4' as ExamCategory, year: 2024, season: 'December' as const, set: 3, title: '2024年12月 第3套' },
-    { cat: 'cet6' as ExamCategory, year: 2024, season: 'December' as const, set: 3, title: '2024年12月 第3套' },
-    { cat: 'kaoyan1' as ExamCategory, year: 2024, season: 'December' as const, set: 1, title: '2024年 考研英语一' },
-    { cat: 'kaoyan2' as ExamCategory, year: 2024, season: 'December' as const, set: 1, title: '2024年 考研英语二' },
+    { cat: 'cet4' as ExamCategory, year: 2026, season: 'June' as const, set: 3, title: '2026年6月 第3套' },
+    { cat: 'cet6' as ExamCategory, year: 2026, season: 'June' as const, set: 3, title: '2026年6月 第3套' },
+    { cat: 'kaoyan1' as ExamCategory, year: 2026, season: 'December' as const, set: 1, title: '2026年 考研英语一' },
+    { cat: 'kaoyan2' as ExamCategory, year: 2026, season: 'December' as const, set: 1, title: '2026年 考研英语二' },
   ]
 
   return (
@@ -92,8 +92,8 @@ export function HomeView() {
             </h1>
 
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-prose max-w-2xl mb-6 sm:mb-8">
-              四六级、考研英语一 / 二，近 20 年完整真题按"系列 / 章节"结构组织。
-              每套真题包含原版听力音频与原文、详细解析、智能评分，以及实时进度追踪。
+              四六级、考研英语一 / 二，近 22 年完整真题按"系列 / 章节"结构组织。
+              每套真题包含 TTS 语音朗读听力原文、详细解析、智能评分，以及实时进度追踪。
               像阅读一本结构清晰的学习手册一样，系统化备考。
             </p>
 
@@ -114,9 +114,9 @@ export function HomeView() {
             <div className="mt-10 sm:mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-2xl">
               {[
                 { label: '真题总数', value: `${totalExams}+`, icon: FileText },
-                { label: '听力音频', value: '600+', icon: Headphones },
+                { label: '听力朗读', value: '700+', icon: Headphones },
                 { label: '题目数量', value: '6,000+', icon: Layers },
-                { label: '时间跨度', value: '20 年', icon: Calendar },
+                { label: '时间跨度', value: '22 年', icon: Calendar },
               ].map((s) => {
                 const Icon = s.icon
                 return (
@@ -170,7 +170,7 @@ export function HomeView() {
                         <Icon className="w-4.5 h-4.5 text-white" />
                       </div>
                       <Badge variant="outline" className="text-[10px] gap-1 font-mono-tabular">
-                        <Calendar className="w-3 h-3" /> 2024
+                        <Calendar className="w-3 h-3" /> 2026
                       </Badge>
                     </div>
                     <div className="text-[11px] text-muted-foreground font-mono-tabular mb-0.5">{meta.shortTitle}</div>
@@ -274,7 +274,7 @@ export function HomeView() {
                       <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
                         <span className="flex items-center gap-1 font-mono-tabular">
                           <Calendar className="w-3 h-3" />
-                          {cat.startYear}-2024
+                          {cat.startYear}-2026
                         </span>
                         {cat.prerequisites.length > 0 && (
                           <span className="flex items-center gap-1">
