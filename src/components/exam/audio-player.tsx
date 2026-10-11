@@ -88,6 +88,13 @@ export function AudioPlayer({
     const audio = audioRef.current
     if (!audio) return
 
+    // 切换音频时重置所有状态
+    setLoading(true)
+    setError(null)
+    setIsPlaying(false)
+    setCurrentTime(0)
+    setDuration(durationSec)
+
     const onTimeUpdate = () => setCurrentTime(audio.currentTime)
     const onLoadedMetadata = () => {
       if (isFinite(audio.duration) && audio.duration > 0) {
@@ -121,6 +128,9 @@ export function AudioPlayer({
     audio.addEventListener('error', onError)
     audio.addEventListener('durationchange', onDurationChange)
 
+    // 主动触发加载
+    audio.load()
+
     return () => {
       audio.removeEventListener('timeupdate', onTimeUpdate)
       audio.removeEventListener('loadedmetadata', onLoadedMetadata)
@@ -132,7 +142,7 @@ export function AudioPlayer({
       audio.removeEventListener('error', onError)
       audio.removeEventListener('durationchange', onDurationChange)
     }
-  }, [audioUrl])
+  }, [audioUrl, durationSec])
 
   const togglePlay = () => {
     const audio = audioRef.current

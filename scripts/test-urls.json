@@ -1,0 +1,29 @@
+// 在浏览器中批量测试所有 Nangua 真题音频是否能加载
+// 通过 agent-browser eval 执行
+
+const urls = [
+  // 2016
+  'https://nanguaenglish.top/static/cet4/cet4_2016_06_set1_news.m4a',
+  'https://nanguaenglish.top/static/cet4/cet4_2016_12_set1_passage.m4a',
+  'https://nanguaenglish.top/static/cet6/cet6_2016_06_set1_long_dialogue.m4a',
+  // 2018
+  'https://nanguaenglish.top/static/cet4/cet4_2018_06_set1_news.m4a',
+  'https://nanguaenglish.top/static/cet6/cet6_2018_12_set2_lecture.m4a',
+  // 2020
+  'https://nanguaenglish.top/static/cet4/cet4_2020_09_set1_passage.m4a',
+  'https://nanguaenglish.top/static/cet6/cet6_2020_12_set1_news.m4a',
+  // 2022
+  'https://nanguaenglish.top/static/cet4/cet4_2022_06_set2_long_dialogue.m4a',
+  'https://nanguaenglish.top/static/cet6/cet6_2022_12_set3_lecture.m4a',
+  // 2024
+  'https://nanguaenglish.top/static/cet4/cet4_2024_06_set1_news.m4a',
+  'https://nanguaenglish.top/static/cet6/cet6_2024_12_set2_passage.m4a',
+  // 2025
+  'https://nanguaenglish.top/static/cet4/cet4_2025_06_set1_news.m4a',
+  'https://nanguaenglish.top/static/cet6/cet6_2025_12_set3_lecture.m4a',
+  // 2026 (bilibilitoy CDN)
+  'https://www.bilibilitoy.com/toy/NanguaEnglish/40626540251136-v23287/audio/cet4-passage-202606-s1.m4a',
+  'https://www.bilibilitoy.com/toy/NanguaEnglish/40626540251136-v23287/audio/cet6-conversation-202606-s2.m4a',
+];
+
+console.log(JSON.stringify(urls));
