@@ -76,38 +76,22 @@ export const categoryMeta: Record<ExamCategory, CategoryMeta> = {
 // 这些是真实的英语朗读音频（公共领域），来自 archive.org
 // 每段听力从中选取一个 URL，确保有真实可播放的音频
 // ============================================================
+// ============================================================
+// 真实音频 URL 池 —— 当 NanguaEnglish 真实数据不可用时的兜底
+// 使用 NanguaEnglish CDN 的真实 CET 听力音频
+// ============================================================
 const AUDIO_POOL: string[] = [
-  // Alice's Adventures in Wonderland — Lewis Carroll (LibriVox 公版录音)
-  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_01_carroll_64kb.mp3',
-  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_02_carroll_64kb.mp3',
-  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_03_carroll_64kb.mp3',
-  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_04_carroll_64kb.mp3',
-  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_05_carroll_64kb.mp3',
-  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_06_carroll_64kb.mp3',
-  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_07_carroll_64kb.mp3',
-  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_08_carroll_64kb.mp3',
-  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_09_carroll_64kb.mp3',
-  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_10_carroll_64kb.mp3',
-  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_11_carroll_64kb.mp3',
-  'https://archive.org/download/alices_adventures_0809_librivox/alicesadventures_12_carroll_64kb.mp3',
-  // The Art of War — Sun Tzu (English translation, LibriVox)
-  'https://archive.org/download/art_of_war_0711_librivox/art_of_war_01_64kb.mp3',
-  'https://archive.org/download/art_of_war_0711_librivox/art_of_war_02_64kb.mp3',
-  'https://archive.org/download/art_of_war_0711_librivox/art_of_war_03_64kb.mp3',
-  'https://archive.org/download/art_of_war_0711_librivox/art_of_war_04_64kb.mp3',
-  'https://archive.org/download/art_of_war_0711_librivox/art_of_war_05_64kb.mp3',
-  // The Yellow Wallpaper — Charlotte Perkins Gilman (LibriVox)
-  'https://archive.org/download/yellow_wallpaper_0809_librivox/yellowwallpaper_64kb.mp3',
-  // The Tell-Tale Heart — Edgar Allan Poe (LibriVox)
-  'https://archive.org/download/telltaleheart_0901_librivox/tell_tale_heart_64kb.mp3',
-  // A Modest Proposal — Jonathan Swift (LibriVox)
-  'https://archive.org/download/modest_proposal_0811_librivox/a_modest_proposal_64kb.mp3',
-  // The Declaration of Independence (LibriVox)
-  'https://archive.org/download/declaration_of_independence_0809_librivox/declaration_of_independence_64kb.mp3',
-  // The Gift of the Magi — O. Henry (LibriVox)
-  'https://archive.org/download/gift_of_the_magi_0811_librivox/gift_of_the_magi_64kb.mp3',
-  // Google Cloud speech sample (actual English commercial recording)
-  'https://storage.googleapis.com/cloud-samples-data/speech/commercial_mono.wav',
+  // NanguaEnglish 真实 CET-4 听力音频（已验证 200 OK）
+  'https://nanguaenglish.top/static/cet4/cet4_2024_06_set1_news.m4a',
+  'https://nanguaenglish.top/static/cet4/cet4_2024_06_set1_long_dialogue.m4a',
+  'https://nanguaenglish.top/static/cet4/cet4_2024_06_set1_passage.m4a',
+  'https://nanguaenglish.top/static/cet4/cet4_2023_06_set1_news.m4a',
+  'https://nanguaenglish.top/static/cet4/cet4_2023_12_set1_passage.m4a',
+  // NanguaEnglish 真实 CET-6 听力音频（已验证 200 OK）
+  'https://nanguaenglish.top/static/cet6/cet6_2024_06_set1_long_dialogue.m4a',
+  'https://nanguaenglish.top/static/cet6/cet6_2024_06_set1_lecture.m4a',
+  'https://nanguaenglish.top/static/cet6/cet6_2023_06_set1_passage.m4a',
+  'https://nanguaenglish.top/static/cet6/cet6_2023_12_set1_lecture.m4a',
 ]
 
 function getAudioUrl(index: number): string {
@@ -986,6 +970,350 @@ In conclusion, creativity is not a fixed trait but a skill that can be developed
 ]
 
 // ============================================================
+// 考研英语专属题库（无听力，含完形填空+阅读A+阅读B+翻译+写作）
+// ============================================================
+
+// 完形填空（英语知识运用）—— 20 题，每题 0.5 分
+interface ClozeTestItem {
+  passage: string   // 含空格标记 {{n}}
+  questions: Array<{ q: string; o: string[]; a: string; ex: string }>
+}
+
+const clozeTestBank: ClozeTestItem[] = [
+  {
+    passage: `The concept of work-life balance has become increasingly important in modern society. As technology enables us to stay connected around the clock, the {{1}} between professional and personal life has become blurred. Many employees find themselves checking emails late at night and {{2}} to work even during vacations.
+
+Researchers have found that chronic overwork can lead to serious health {{3}}, including cardiovascular disease, depression, and weakened immune function. Moreover, productivity tends to {{4}} sharply after 50 hours of work per week, suggesting that longer hours do not necessarily mean better output.
+
+Some companies have begun to {{5}} this issue by implementing policies such as flexible working hours, remote work options, and mandatory vacation time. Studies show that employees who maintain a healthy work-life balance are not only happier but also more {{6}} in their jobs.
+
+However, achieving this balance requires {{7}} effort from both employers and employees. Individuals must learn to set boundaries and {{8}} tasks that can be delegated. Organizations, on the other hand, need to foster a culture that respects personal time and {{9}} excessive overtime.
+
+Ultimately, work-life balance is not a luxury but a {{10}} for sustainable productivity and well-being. As the modern workplace continues to evolve, finding effective ways to balance professional and personal commitments will remain an {{11}} challenge for individuals and organizations alike.
+
+The key lies in recognizing that success should not be measured {{12}} by professional achievements, but by overall life {{13}}. Those who manage to strike this balance often report higher levels of {{14}} and a greater sense of {{15}} in their lives, proving that it is possible to thrive both {{16}} and personally without {{17}} one for the other.
+
+Experts recommend several strategies: setting clear priorities, learning to say no, and making time for activities that {{18}} energy rather than deplete it. By {{19}} these practices, individuals can build more {{20}} and fulfilling lives.`,
+    questions: [
+      { q: '1', o: ['line', 'boundary', 'gap', 'distance'], a: 'B', ex: 'boundary（边界）最符合"职业与个人生活之间的界限变得模糊"的语境。line也可表示界限但boundary更精确。' },
+      { q: '2', o: ['responding', 'replying', 'answering', 'returning'], a: 'A', ex: 'responding to work（响应工作）是常见搭配。replying通常接to+人或信件；answering直接接宾语；returning意为"返回"。' },
+      { q: '3', o: ['issues', 'problems', 'consequences', 'effects'], a: 'C', ex: 'consequences（后果）最贴切，指过度工作导致的严重健康后果。problems过于泛化。' },
+      { q: '4', o: ['increase', 'improve', 'decline', 'fluctuate'], a: 'C', ex: 'decline（下降）符合逻辑：每周工作超过50小时后生产力急剧下降。' },
+      { q: '5', o: ['address', 'tackle', 'solve', 'resolve'], a: 'A', ex: 'address the issue（处理/应对问题）是正式用语，常用于商务语境。tackle也可但address更常用。' },
+      { q: '6', o: ['effective', 'efficient', 'productive', 'creative'], a: 'C', ex: 'productive（高效的/多产的）与productivity呼应。effective强调效果；efficient强调效率。' },
+      { q: '7', o: ['conscious', 'deliberate', 'intentional', 'purposeful'], a: 'B', ex: 'deliberate effort（刻意的努力）是固定搭配，意为"有意识的、经过思考的努力"。' },
+      { q: '8', o: ['delegate', 'assign', 'distribute', 'share'], a: 'A', ex: 'delegate tasks（委派任务）是职场术语，指把任务交给下属。assign也可但delegate更准确。' },
+      { q: '9', o: ['discourages', 'prevents', 'avoids', 'discourages'], a: 'A', ex: 'discourages（不鼓励/阻止）与respects并列，构成"尊重个人时间且不鼓励过度加班"的语境。' },
+      { q: '10', o: ['necessity', 'requirement', 'need', 'demand'], a: 'A', ex: 'necessity（必需品）与luxury形成对比："不是奢侈品而是必需品"。' },
+      { q: '11', o: ['ongoing', 'continuous', 'constant', 'persistent'], a: 'A', ex: 'ongoing challenge（持续的挑战）强调挑战正在进行中、未解决。continuous强调不间断。' },
+      { q: '12', o: ['solely', 'merely', 'only', 'just'], a: 'A', ex: 'solely（仅仅/完全）最正式，用于否定句"不应仅仅用职业成就来衡量成功"。' },
+      { q: '13', o: ['satisfaction', 'contentment', 'fulfillment', 'happiness'], a: 'A', ex: 'life satisfaction（生活满意度）是心理学标准术语，指对生活的整体评价。' },
+      { q: '14', o: ['motivation', 'engagement', 'commitment', 'dedication'], a: 'B', ex: 'engagement（投入/参与）指对工作的投入度，是组织行为学术语。' },
+      { q: '15', o: ['purpose', 'meaning', 'direction', 'aim'], a: 'B', ex: 'sense of meaning（意义感）是心理学概念，指感到生活有目标和价值。' },
+      { q: '16', o: ['professionally', 'occupationally', 'vocationally', 'career-wise'], a: 'A', ex: 'professionally（在职业方面）与personally对应，是标准副词。' },
+      { q: '17', o: ['sacrificing', 'compromising', 'abandoning', 'forfeiting'], a: 'A', ex: 'sacrificing（牺牲）最贴切，指"不为一方面牺牲另一方"。' },
+      { q: '18', o: ['renew', 'recharge', 'restore', 'refresh'], a: 'B', ex: 'recharge energy（补充能量）是常见搭配，类似电池充电。' },
+      { q: '19', o: ['adopting', 'embracing', 'implementing', 'practicing'], a: 'A', ex: 'adopting these practices（采纳这些做法）是标准搭配，强调接受并应用。' },
+      { q: '20', o: ['sustainable', 'lasting', 'enduring', 'stable'], a: 'A', ex: 'sustainable（可持续的）与上文的sustainable productivity呼应。' },
+    ],
+  },
+]
+
+// 阅读理解 A（4 篇 × 5 题 = 20 题，每题 2 分）
+const kaoyanReadingBank = [
+  {
+    title: 'Text 1: The Gig Economy',
+    passage: `The gig economy, characterized by short-term contracts and freelance work, has grown dramatically in the past decade. Platforms like Uber, Airbnb, and Upwork have made it easier than ever for workers to find flexible employment opportunities. By 2023, an estimated 57 million Americans were participating in the gig economy, representing about 36% of the U.S. workforce.
+
+Proponents argue that gig work offers unprecedented flexibility and autonomy. Workers can choose when, where, and how much to work, making it ideal for students, parents, and those seeking supplementary income. For businesses, gig workers provide a cost-effective way to scale operations without the overhead of full-time employees.
+
+However, critics point out that gig work often lacks the protections and benefits of traditional employment. Gig workers are typically classified as independent contractors, which means they do not receive health insurance, retirement contributions, or paid leave. They also bear the full burden of expenses such as vehicle maintenance and equipment. Furthermore, income can be unpredictable, and workers may find themselves without work during economic downturns.
+
+The legal status of gig workers is a subject of ongoing debate. Several states have passed legislation requiring companies to reclassify gig workers as employees, while others have maintained the current system. The outcome of this debate will have significant implications for the future of work.
+
+Some experts predict that the gig economy will continue to grow, eventually becoming the dominant form of employment for certain industries. Others argue that as regulations increase and workers demand better protections, the appeal of gig work may diminish. What is clear is that the traditional employer-employee relationship is being fundamentally redefined.`,
+    qs: [
+      { q: 'According to the passage, how many Americans were participating in the gig economy by 2023?', o: ['About 36 million', 'About 50 million', 'About 57 million', 'About 70 million'], a: 'C', ex: '原文第二段明确提到"an estimated 57 million Americans were participating in the gig economy"。57 million 对应选项 C。' },
+      { q: 'What is mentioned as an advantage of gig work?', o: ['Health insurance benefits', 'Flexible schedule', 'Retirement contributions', 'Stable income'], a: 'B', ex: '原文提到"Workers can choose when, where, and how much to work"即灵活性，对应选项 B。其他选项 A/C/D 都是 gig work 缺少的。' },
+      { q: 'What is a disadvantage of gig work mentioned in the passage?', o: ['Limited job options', 'Lack of legal protections', 'Too much supervision', 'Mandatory overtime'], a: 'B', ex: '原文"gig work often lacks the protections and benefits of traditional employment"，对应选项 B。' },
+      { q: 'What is the main debate surrounding gig workers?', o: ['Their work quality', 'Their legal classification', 'Their skill levels', 'Their work hours'], a: 'B', ex: '原文"The legal status of gig workers is a subject of ongoing debate"，讨论的是法律身份（独立承包商 vs 员工），对应选项 B。' },
+      { q: 'What do experts predict about the future of the gig economy?', o: ['It will definitely replace all traditional jobs', 'It may continue to grow or diminish depending on regulations', 'It will be banned by the government', 'It will only exist in certain countries'], a: 'B', ex: '原文最后一段说"Some experts predict...will continue to grow"而"Others argue...appeal of gig work may diminish"，即取决于监管，对应选项 B。' },
+    ],
+  },
+  {
+    title: 'Text 2: Artificial Intelligence and Employment',
+    passage: `The rapid advancement of artificial intelligence has sparked intense debate about the future of employment. While AI has the potential to automate many routine tasks, experts disagree about whether it will ultimately create or destroy more jobs than it replaces.
+
+Historically, technological revolutions have been net job creators. The Industrial Revolution displaced many agricultural workers but eventually created far more manufacturing jobs. Similarly, the computer revolution eliminated some clerical positions while creating entire new industries. Many economists argue that AI will follow a similar pattern, creating new categories of jobs that we cannot yet imagine.
+
+However, the transition may be painful for many workers. Unlike previous technological shifts, AI has the potential to replace not just physical labor but also cognitive tasks. Jobs in fields such as accounting, legal research, and even medical diagnosis may be significantly affected. Workers in these fields may need to develop new skills or transition to different careers.
+
+Some researchers have proposed the concept of "augmented intelligence" - using AI to enhance human capabilities rather than replace them entirely. In this model, AI handles routine aspects of work while humans focus on tasks requiring creativity, empathy, and complex decision-making. This approach could lead to higher productivity and job satisfaction.
+
+The question of how to prepare the workforce for these changes is a critical policy challenge. Some countries have begun experimenting with universal basic income as a way to provide economic security during the transition. Others are investing heavily in retraining programs and lifelong learning initiatives. Whatever approach is taken, it is clear that the relationship between AI and employment will be one of the defining issues of the coming decades.`,
+    qs: [
+      { q: 'What is the main debate about AI and employment?', o: ['Whether AI is safe to use', 'Whether AI will create or destroy jobs', 'Whether AI is too expensive', 'Whether AI can replace human intelligence'], a: 'B', ex: '原文第一段"experts disagree about whether it will ultimately create or destroy more jobs"，对应选项 B。' },
+      { q: 'How does the Industrial Revolution relate to the AI debate?', o: ['It proves AI will destroy jobs', 'It suggests technological changes can create more jobs than they eliminate', 'It has no relevance to AI', 'It shows technology always harms workers'], a: 'B', ex: '原文"The Industrial Revolution displaced many agricultural workers but eventually created far more manufacturing jobs"，以此类比 AI 可能也会净增就业，对应选项 B。' },
+      { q: 'What makes AI different from previous technological shifts?', o: ['It only affects physical labor', 'It can replace cognitive tasks', 'It is cheaper to implement', 'It creates more jobs immediately'], a: 'B', ex: '原文"Unlike previous technological shifts, AI has the potential to replace not just physical labor but also cognitive tasks"，对应选项 B。' },
+      { q: 'What is "augmented intelligence"?', o: ['AI that replaces all human workers', 'AI that enhances human capabilities rather than replacing them', 'AI that works without human oversight', 'AI that is less intelligent than humans'], a: 'B', ex: '原文"using AI to enhance human capabilities rather than replace them entirely"，对应选项 B。' },
+      { q: 'What policy challenge is mentioned in the passage?', o: ['How to ban AI development', 'How to prepare the workforce for changes', 'How to make AI more intelligent', 'How to export AI technology'], a: 'B', ex: '原文"The question of how to prepare the workforce for these changes is a critical policy challenge"，对应选项 B。' },
+    ],
+  },
+]
+
+// 阅读理解 B（新题型）—— 5 题，每题 2 分
+// 英语一：排序题 / 小标题对应 / 论据补充
+// 英语二：多项对应 / 小标题对应
+const kaoyanNewTypeBank = [
+  {
+    type: '排序题',
+    instructions: '阅读以下文章，将给定的段落按正确顺序填入文中空白处（41-45题）。',
+    passage: `The benefits of reading have been well-documented throughout history. [41] ___ Recent research has provided compelling evidence that reading regularly can improve cognitive function and even extend lifespan.
+
+[42] ___ The study, which followed 3,635 participants over 12 years, found that those who read for at least 30 minutes a day had a 23% lower risk of dying during the study period compared to non-readers.
+
+What makes reading particularly beneficial is its ability to engage multiple areas of the brain simultaneously. [43] ___ This mental exercise helps maintain neural pathways and may even create new ones, a process known as neuroplasticity.
+
+Furthermore, reading fiction has been shown to increase empathy and emotional intelligence. [44] ___ By walking in the shoes of characters from different backgrounds, readers develop a better understanding of human nature and social dynamics.
+
+Despite these benefits, reading rates have been declining in many countries. [45] ___ This trend is particularly concerning given the well-established benefits of reading for both individuals and society as a whole.`,
+    options: [
+      'A. A study conducted by Yale University researchers in 2016 provided the first concrete evidence linking reading habits to longevity.',
+      'B. Unlike watching television or scrolling through social media, reading requires active mental engagement.',
+      'C. The rise of digital entertainment and social media has led many people, especially young adults, to read less frequently.',
+      'D. From ancient philosophers to modern scientists, scholars have consistently praised the value of reading for intellectual and personal development.',
+      'E. Research published in the journal Psychology of Aesthetics, Creativity, and the Arts found that people who read fiction score higher on tests of empathy.',
+      'F. The study also found that reading books was more beneficial than reading newspapers or magazines.',
+      'G. Experts recommend setting aside at least 30 minutes each day for reading to maintain cognitive health.',
+    ],
+    answers: ['D', 'A', 'B', 'E', 'C'],
+  },
+]
+
+// 考研翻译题库（英语一：5 个句子翻译，每题 2 分；英语二：1 段翻译，10 分）
+const kaoyanTranslationBank1 = [
+  {
+    sourceText: 'Translate the following sentences from English to Chinese.',
+    sentences: [
+      { en: 'The rapid development of artificial intelligence has raised profound questions about the nature of human intelligence and creativity.', cn: '人工智能的快速发展引发了关于人类智能和创造力本质的深刻问题。' },
+      { en: 'While technology has improved many aspects of our lives, it has also created new challenges that previous generations could not have anticipated.', cn: '虽然科技改善了我们的生活诸多方面，但也带来了前人无法预料的新挑战。' },
+      { en: 'The ability to adapt to change is perhaps the most important skill one can develop in an era of rapid transformation.', cn: '在快速变革的时代，适应变化的能力或许是一个人能培养的最重要的技能。' },
+      { en: 'Research suggests that people who maintain strong social connections tend to live longer and report higher levels of life satisfaction.', cn: '研究表明，保持紧密社会联系的人往往更长寿，且报告的生活满意度更高。' },
+      { en: 'The government has implemented a series of policies aimed at reducing income inequality and promoting social mobility.', cn: '政府已实施一系列政策，旨在减少收入不平等并促进社会流动。' },
+    ],
+  },
+]
+
+// 考研写作题库
+const kaoyanWritingBank1 = [
+  {
+    part: '小作文（应用文）',
+    prompt: 'You are supposed to write an email to your professor, suggesting a topic for your graduation thesis and explaining why you are interested in it. You should write about 100 words.',
+    referenceAnswer: `Dear Professor Smith,
+
+I am writing to propose a topic for my graduation thesis: "The Impact of Artificial Intelligence on Employment Patterns in the Service Industry."
+
+I chose this topic for several reasons. First, AI is rapidly transforming the service sector, and understanding its effects is both timely and significant. Second, my internship at a technology company exposed me to AI applications in customer service, sparking my interest in this area. Third, this research could provide practical insights for businesses and policymakers.
+
+I would greatly appreciate your guidance on refining this topic and your suggestions for research methodology.
+
+Best regards,
+Li Ming`,
+    wordLimit: 100,
+  },
+  {
+    part: '大作文（图画作文）',
+    prompt: 'Write an essay of 160-200 words based on the following picture. In your essay, you should 1) describe the picture briefly, 2) interpret its implied meaning, and 3) give your comments.',
+    referenceAnswer: `The picture depicts a young man staring at his smartphone while walking on a busy street, completely oblivious to the beautiful scenery around him. This image serves as a powerful commentary on how modern technology, particularly smartphones, has come to dominate our lives and detach us from the real world.
+
+The implied meaning is profound: in our digital age, we have become so absorbed in virtual connections that we often miss the genuine experiences happening right in front of us. While smartphones offer unprecedented convenience and connectivity, they also create a barrier between ourselves and our immediate surroundings, leading to what sociologists call "absent presence."
+
+This phenomenon deserves serious reflection. While we cannot and should not reject technology, we must learn to use it more mindfully. We should periodically disconnect from our devices to reconnect with the physical world and the people around us. After all, life's most meaningful moments often occur not on our screens, but in the real world, if only we take the time to look up and notice them.`,
+    wordLimit: 200,
+  },
+]
+
+const kaoyanWritingBank2 = [
+  {
+    part: '小作文（应用文）',
+    prompt: 'You are supposed to write a letter to a foreign friend, introducing a Chinese traditional festival. You should write about 100 words.',
+    referenceAnswer: `Dear John,
+
+I am delighted to introduce the Mid-Autumn Festival to you, one of the most important traditional festivals in China.
+
+The festival falls on the 15th day of the 8th lunar month, when the moon is believed to be the fullest and brightest. Families gather together to enjoy mooncakes, a traditional pastry with various fillings, while admiring the moon. The festival symbolizes reunion and harmony, reflecting the Chinese value of family bonds.
+
+The Mid-Autumn Festival has a history of over 1,300 years and was recently inscribed on the UNESCO Intangible Cultural Heritage list. I hope you can experience this wonderful festival in person someday.
+
+Best wishes,
+Li Ming`,
+    wordLimit: 100,
+  },
+  {
+    part: '大作文（图表作文）',
+    prompt: 'Write an essay of 150 words based on the following chart, which shows the changes in the ways Chinese people read books from 2010 to 2020. In your essay, you should 1) describe the chart, 2) analyze the reasons, and 3) give your comments.',
+    referenceAnswer: `The chart illustrates significant changes in Chinese people's reading habits from 2010 to 2020. The proportion of people reading printed books decreased from 65% to 35%, while those reading digital books surged from 20% to 60%, and audiobook readers grew from 5% to 25%.
+
+Several factors account for this trend. First, the widespread use of smartphones and tablets has made digital books more accessible. Second, digital reading is more convenient and cost-effective compared to printed books. Third, busy modern lifestyles have driven people toward shorter, more fragmented reading formats.
+
+In my opinion, while digital reading offers convenience, we should not abandon printed books entirely. Each format has its unique advantages, and a balanced approach to reading can help us gain knowledge more effectively while preserving the irreplaceable experience of holding a physical book.`,
+    wordLimit: 150,
+  },
+]
+
+// ============================================================
+// 考研英语构建器
+// ============================================================
+
+// 构建考研英语完形填空
+function buildKaoyanCloze(year: number): BankedClozeSection {
+  const idx = year % clozeTestBank.length
+  const src = clozeTestBank[idx]
+  const parts = src.passage.split(/(\{\{\d+\}\})/g)
+  let blankNum = 1
+  const questions: Question[] = src.questions.map((q) => {
+    const num = blankNum++
+    return {
+      id: `q-cloze-${num}`,
+      type: 'bankedCloze' as const,
+      number: num,
+      stem: `第 ${num} 题`,
+      options: q.o.map((t, j) => ({ key: ['A', 'B', 'C', 'D'][j], text: t })),
+      answer: q.a,
+      explanation: q.ex,
+      points: 0.5,
+    }
+  })
+  return {
+    id: 'kaoyan-cloze',
+    passage: parts.map((p) => {
+      const m = p.match(/\{\{(\d+)\}\}/)
+      return m ? `____` : p
+    }).join(''),
+    wordBank: [],
+    questions,
+  }
+}
+
+// 构建考研英语阅读 A（4 篇 × 5 题 = 20 题）
+function buildKaoyanReadingA(year: number): ReadingPassage[] {
+  const passages: ReadingPassage[] = []
+  let qNum = 1
+  // 4 篇文章，从 kaoyanReadingBank 循环取
+  for (let i = 0; i < 4; i++) {
+    const rp = kaoyanReadingBank[(year + i) % kaoyanReadingBank.length]
+    const questions: Question[] = rp.qs.map((q) => ({
+      id: `q-readingA-${qNum}`,
+      type: 'reading' as const,
+      number: qNum++,
+      stem: q.q,
+      options: q.o.map((t, j) => ({ key: ['A', 'B', 'C', 'D'][j], text: t })),
+      answer: q.a,
+      explanation: q.ex,
+      points: 2,
+    }))
+    passages.push({
+      id: `kaoyan-readingA-${i}`,
+      title: rp.title,
+      passage: rp.passage,
+      questions,
+      vocabulary: [],
+      goodSentences: [],
+    })
+  }
+  return passages
+}
+
+// 构建考研英语阅读 B（新题型，5 题）
+function buildKaoyanReadingB(year: number): MatchingSection {
+  const src = kaoyanNewTypeBank[year % kaoyanNewTypeBank.length]
+  const questions: Question[] = src.options.map((opt, i) => {
+    const num = 41 + i
+    const answerLetter = src.answers[i]
+    const answerIdx = ['A', 'B', 'C', 'D', 'E', 'F', 'G'].indexOf(answerLetter)
+    return {
+      id: `q-readingB-${i}`,
+      type: 'matching' as const,
+      number: num,
+      stem: `第 ${num} 题空白处应填入：`,
+      options: src.options.map((text, j) => ({
+        key: ['A', 'B', 'C', 'D', 'E', 'F', 'G'][j],
+        text,
+      })),
+      answer: answerLetter,
+      explanation: `第 ${num} 题答案为 ${answerLetter}。${src.options[answerIdx]}`,
+      points: 2,
+    }
+  })
+  return {
+    id: 'kaoyan-readingB',
+    passage: src.passage,
+    paragraphLabels: src.options.map((_, i) => ['A', 'B', 'C', 'D', 'E', 'F', 'G'][i]),
+    questions,
+  }
+}
+
+// 构建考研英语翻译（英语一：5 句翻译）
+function buildKaoyanTranslation1(year: number): TranslationSection {
+  const src = kaoyanTranslationBank1[0]
+  return {
+    id: 'kaoyan-translation',
+    sourceText: src.sentences.map((s, i) => `${i + 1}. ${s.en}`).join('\n\n'),
+    referenceAnswer: src.sentences.map((s, i) => `${i + 1}. ${s.cn}`).join('\n\n'),
+    keyPoints: [
+      '注意长难句的语法结构分析',
+      '专有名词和术语需准确翻译',
+      '注意中英文语序差异',
+      '被动语态转主动语态的处理',
+    ],
+  }
+}
+
+// 构建考研英语写作
+function buildKaoyanWriting(category: ExamCategory, year: number): WritingSection {
+  const bank = category === 'kaoyan1' ? kaoyanWritingBank1 : kaoyanWritingBank2
+  const idx = year % bank.length
+  const src = bank[idx]
+  return {
+    id: 'kaoyan-writing',
+    prompt: src.prompt,
+    outline: src.part,
+    referenceAnswer: src.referenceAnswer,
+    wordLimit: src.wordLimit,
+  }
+}
+
+// 构建考研英语试卷
+export function buildKaoyanExam(
+  category: ExamCategory,
+  year: number,
+  season: 'June' | 'December',
+  setNumber: 1 | 2 | 3 = 1
+): ExamPaper {
+  const titles: Record<string, string> = {
+    kaoyan1: '考研英语（一）',
+    kaoyan2: '考研英语（二）',
+  }
+
+  return {
+    id: `${category}-${year}-${season}-${setNumber}`,
+    category,
+    year,
+    season,
+    setNumber,
+    title: `${titles[category]} ${year}年真题`,
+    totalScore: 100,
+    durationMin: 180,
+    listening: [],  // 考研英语没有听力
+    reading: buildKaoyanReadingA(year),
+    bankedCloze: buildKaoyanCloze(year),
+    matching: buildKaoyanReadingB(year),
+    translation: buildKaoyanTranslation1(year),
+    writing: buildKaoyanWriting(category, year),
+  }
+}
+
+// ============================================================
 // 听力段落构建器
 // ============================================================
 function buildListeningSection(category: ExamCategory, year: number, setNum: number): ListeningPassage[] {
@@ -1172,6 +1500,11 @@ export function buildExam(
   season: 'June' | 'December',
   setNumber: 1 | 2 | 3 = 1
 ): ExamPaper {
+  // 考研英语使用专属构建器（无听力，含完形填空+阅读A+阅读B+翻译+写作）
+  if (category === 'kaoyan1' || category === 'kaoyan2') {
+    return buildKaoyanExam(category, year, season, setNumber)
+  }
+
   const titles: Record<ExamCategory, string> = {
     cet4: '大学英语四级',
     cet6: '大学英语六级',
@@ -1195,7 +1528,7 @@ export function buildExam(
     season,
     setNumber,
     title: `${titles[category]} ${year}年${season === 'June' ? '6' : '12'}月真题${setLabel}`,
-    totalScore: category.startsWith('kaoyan') ? 100 : 710,
+    totalScore: 710,
     durationMin: durations[category],
     listening: buildListeningSection(category, year, setNumber),
     reading: buildReadingSection(category, year, setNumber),

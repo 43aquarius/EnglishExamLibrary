@@ -9,6 +9,7 @@ import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { NotePanel } from './note-panel'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -114,14 +115,59 @@ export function ExamView() {
 
   const sections = useMemo(() => {
     if (!currentExam) return []
-    return [
-      { key: 'listening' as SectionKey, label: '听力', en: 'Listening', icon: Headphones, count: currentExam.listening.reduce((s, p) => s + p.questions.length, 0) },
-      { key: 'cloze' as SectionKey, label: '选词填空', en: 'Banked Cloze', icon: Type, count: currentExam.bankedCloze?.questions.length || 0 },
-      { key: 'matching' as SectionKey, label: '长篇阅读', en: 'Matching', icon: ListChecks, count: currentExam.matching?.questions.length || 0 },
-      { key: 'reading' as SectionKey, label: '仔细阅读', en: 'Reading', icon: BookOpen, count: currentExam.reading.reduce((s, p) => s + p.questions.length, 0) },
-      { key: 'translation' as SectionKey, label: '翻译', en: 'Translation', icon: Languages, count: 1 },
-      { key: 'writing' as SectionKey, label: '写作', en: 'Writing', icon: PenLine, count: 1 },
-    ]
+    const isKaoyan = currentExam.category === 'kaoyan1' || currentExam.category === 'kaoyan2'
+    const list: Array<{ key: SectionKey; label: string; en: string; icon: typeof Headphones; count: number }> = []
+    // 听力（仅四六级）
+    if (!isKaoyan) {
+      list.push({
+        key: 'listening',
+        label: '听力',
+        en: 'Listening',
+        icon: Headphones,
+        count: currentExam.listening.reduce((s, p) => s + p.questions.length, 0),
+      })
+    }
+    // 完形填空/选词填空
+    list.push({
+      key: 'cloze',
+      label: isKaoyan ? '英语知识运用' : '选词填空',
+      en: isKaoyan ? 'Use of English' : 'Banked Cloze',
+      icon: Type,
+      count: currentExam.bankedCloze?.questions.length || 0,
+    })
+    // 阅读B/长篇阅读匹配
+    list.push({
+      key: 'matching',
+      label: isKaoyan ? '阅读新题型' : '长篇阅读',
+      en: isKaoyan ? 'Reading Part B' : 'Matching',
+      icon: ListChecks,
+      count: currentExam.matching?.questions.length || 0,
+    })
+    // 阅读A/仔细阅读
+    list.push({
+      key: 'reading',
+      label: isKaoyan ? '阅读理解' : '仔细阅读',
+      en: isKaoyan ? 'Reading Comprehension' : 'Reading',
+      icon: BookOpen,
+      count: currentExam.reading.reduce((s, p) => s + p.questions.length, 0),
+    })
+    // 翻译
+    list.push({
+      key: 'translation',
+      label: '翻译',
+      en: 'Translation',
+      icon: Languages,
+      count: 1,
+    })
+    // 写作
+    list.push({
+      key: 'writing',
+      label: '写作',
+      en: 'Writing',
+      icon: PenLine,
+      count: 1,
+    })
+    return list
   }, [currentExam])
 
   if (!currentExam) {
@@ -169,6 +215,9 @@ export function ExamView() {
               }`}>
                 <Clock className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${isLowTime ? 'animate-pulse' : ''}`} />
                 {formatDuration(remaining)}
+              </div>
+              <div className="hidden sm:block">
+                <NotePanel noteKey={`${currentExam.id}-note`} />
               </div>
               <div className="hidden sm:block">
                 <ThemeToggle />
@@ -352,14 +401,16 @@ export function ExamView() {
         </div>
       </div>
 
-      {/* 移动端底部交卷按钮 */}
+      {/* 移动端底部交卷按钮 + 笔记按钮 */}
       <div className="lg:hidden shrink-0 bg-background/95 backdrop-blur border-t border-border/60 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button className="w-full gap-1.5" size="sm">
-              <Send className="w-4 h-4" /> 交卷（{answeredCount}/{totalObjective}）
-            </Button>
-          </AlertDialogTrigger>
+        <div className="flex gap-2">
+          <NotePanel noteKey={`${currentExam.id}-note`} />
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button className="flex-1 gap-1.5" size="sm">
+                <Send className="w-4 h-4" /> 交卷（{answeredCount}/{totalObjective}）
+              </Button>
+            </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>确认交卷？</AlertDialogTitle>
@@ -378,6 +429,7 @@ export function ExamView() {
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
+        </div>
       </div>
     </div>
   )
@@ -437,13 +489,18 @@ function ReadingSection() {
   const { currentExam } = useExamStore()
   if (!currentExam) return null
 
+  const isKaoyan = currentExam.category === 'kaoyan1' || currentExam.category === 'kaoyan2'
+  const passageCount = currentExam.reading.length
+
   return (
     <div className="space-y-5 sm:space-y-6">
       <SectionHeader
         icon={BookOpen}
-        title="仔细阅读"
-        subtitle="SECTION C · READING IN DEPTH"
-        description="本部分包含 2 篇阅读文章，每篇 5 道选择题。请阅读文章后作答。"
+        title={isKaoyan ? '阅读理解' : '仔细阅读'}
+        subtitle={isKaoyan ? 'PART C · READING COMPREHENSION' : 'SECTION C · READING IN DEPTH'}
+        description={isKaoyan
+          ? `本部分包含 ${passageCount} 篇阅读文章，每篇 5 道选择题，共 ${passageCount * 5} 题。请阅读文章后作答。`
+          : '本部分包含 2 篇阅读文章，每篇 5 道选择题。请阅读文章后作答。'}
       />
 
       {currentExam.reading.map((passage, idx) => (
@@ -488,58 +545,82 @@ function ClozeSection() {
   if (!currentExam?.bankedCloze) return null
   const cloze = currentExam.bankedCloze
   const parts = cloze.passage.split(/(\{\{\d+\}\})/g)
+  const isKaoyan = currentExam.category === 'kaoyan1' || currentExam.category === 'kaoyan2'
 
   return (
     <div className="space-y-5 sm:space-y-6">
       <SectionHeader
         icon={Type}
-        title="选词填空"
-        subtitle="SECTION A · BANKED CLOZE"
-        description="从下列词汇中选择最合适的填入文中空白处。每个词只能使用一次。"
+        title={isKaoyan ? '英语知识运用' : '选词填空'}
+        subtitle={isKaoyan ? 'PART A · USE OF ENGLISH' : 'SECTION A · BANKED CLOZE'}
+        description={isKaoyan
+          ? `本部分为完形填空，共 ${cloze.questions.length} 题，每题 0.5 分。阅读文章，从每题所给的 4 个选项中选出最佳答案。`
+          : '从下列词汇中选择最合适的填入文中空白处。每个词只能使用一次。'}
       />
 
-      <Card className="p-4 bg-amber-50/50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900">
-        <div className="text-xs font-semibold text-amber-700 dark:text-amber-400 mb-2 font-mono-tabular">
-          WORD BANK · 词库
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {cloze.wordBank.map((w, i) => (
-            <Badge key={i} variant="outline" className="text-sm py-1 px-2.5 bg-background font-mono-tabular">
-              <span className="text-xs text-muted-foreground mr-1">{String.fromCharCode(65 + i)}.</span>
-              {w}
-            </Badge>
-          ))}
-        </div>
-      </Card>
+      {isKaoyan ? (
+        // 考研英语完形填空：每题独立 4 选项，先显示文章再显示题目
+        <>
+          <Card className="p-4 sm:p-6 bg-muted/30 border-l-4 border-l-amber-500/40">
+            <div className="prose-reader font-prose text-sm sm:text-base text-foreground/90">
+              {cloze.passage.split('\n\n').map((para, i) => (
+                <p key={i}>{para}</p>
+              ))}
+            </div>
+          </Card>
+          <div className="space-y-3">
+            {cloze.questions.map((q) => (
+              <QuestionCard key={q.id} question={q} />
+            ))}
+          </div>
+        </>
+      ) : (
+        // 四级选词填空：词库 + 文中填空
+        <>
+          <Card className="p-4 bg-amber-50/50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900">
+            <div className="text-xs font-semibold text-amber-700 dark:text-amber-400 mb-2 font-mono-tabular">
+              WORD BANK · 词库
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {cloze.wordBank.map((w, i) => (
+                <Badge key={i} variant="outline" className="text-sm py-1 px-2.5 bg-background font-mono-tabular">
+                  <span className="text-xs text-muted-foreground mr-1">{String.fromCharCode(65 + i)}.</span>
+                  {w}
+                </Badge>
+              ))}
+            </div>
+          </Card>
 
-      <Card className="p-4 sm:p-6">
-        <div className="font-prose text-sm sm:text-base leading-loose prose-reader">
-          {parts.map((part, i) => {
-            const match = part.match(/\{\{(\d+)\}\}/)
-            if (match) {
-              const blankNum = parseInt(match[1])
-              const q = cloze.questions[blankNum - 1]
-              return (
-                <span key={i} className="inline-block mx-1 align-middle">
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border-2 border-dashed border-amber-400 bg-amber-50 dark:bg-amber-950/30">
-                    <span className="text-xs text-amber-700 dark:text-amber-400 font-mono-tabular font-semibold">
-                      {q.number}
+          <Card className="p-4 sm:p-6">
+            <div className="font-prose text-sm sm:text-base leading-loose prose-reader">
+              {parts.map((part, i) => {
+                const match = part.match(/\{\{(\d+)\}\}/)
+                if (match) {
+                  const blankNum = parseInt(match[1])
+                  const q = cloze.questions[blankNum - 1]
+                  return (
+                    <span key={i} className="inline-block mx-1 align-middle">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border-2 border-dashed border-amber-400 bg-amber-50 dark:bg-amber-950/30">
+                        <span className="text-xs text-amber-700 dark:text-amber-400 font-mono-tabular font-semibold">
+                          {q.number}
+                        </span>
+                        <BlankAnswer question={q} />
+                      </span>
                     </span>
-                    <BlankAnswer question={q} />
-                  </span>
-                </span>
-              )
-            }
-            return <span key={i}>{part}</span>
-          })}
-        </div>
-      </Card>
+                  )
+                }
+                return <span key={i}>{part}</span>
+              })}
+            </div>
+          </Card>
 
-      <div className="space-y-3">
-        {cloze.questions.map((q) => (
-          <QuestionCard key={q.id} question={q} />
-        ))}
-      </div>
+          <div className="space-y-3">
+            {cloze.questions.map((q) => (
+              <QuestionCard key={q.id} question={q} />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   )
 }
@@ -569,14 +650,17 @@ function MatchingSection() {
   const { currentExam } = useExamStore()
   if (!currentExam?.matching) return null
   const matching = currentExam.matching
+  const isKaoyan = currentExam.category === 'kaoyan1' || currentExam.category === 'kaoyan2'
 
   return (
     <div className="space-y-5 sm:space-y-6">
       <SectionHeader
         icon={ListChecks}
-        title="长篇阅读"
-        subtitle="SECTION B · MATCHING"
-        description="阅读以下长篇文章，将题目中的句子与对应段落（A-H）匹配。每个段落可能对应多个句子，也可能不对应任何句子。"
+        title={isKaoyan ? '阅读新题型' : '长篇阅读'}
+        subtitle={isKaoyan ? 'PART B · NEW TYPE READING' : 'SECTION B · MATCHING'}
+        description={isKaoyan
+          ? `本部分为阅读新题型（排序/匹配/小标题），共 ${matching.questions.length} 题，每题 2 分。根据文章内容，从给定选项中选择最佳答案填入空白处。`
+          : '阅读以下长篇文章，将题目中的句子与对应段落（A-H）匹配。每个段落可能对应多个句子，也可能不对应任何句子。'}
       />
 
       <Card className="p-3 bg-blue-50/50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900">

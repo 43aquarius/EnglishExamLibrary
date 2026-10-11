@@ -75,6 +75,8 @@ export const useExamStore = create<ExamState>((set, get) => ({
   selectCategory: (cat) => set({ view: 'yearList', selectedCategory: cat }),
 
   selectExam: async (cat, year, season, setNum) => {
+    // 考研英语无听力，初始 section 为 cloze
+    const isKaoyan = cat === 'kaoyan1' || cat === 'kaoyan2'
     // 先设置为加载中状态
     set({
       view: 'exam',
@@ -88,7 +90,7 @@ export const useExamStore = create<ExamState>((set, get) => ({
       translationAnswer: '',
       startTime: Date.now(),
       submitted: false,
-      activeSection: 'listening',
+      activeSection: isKaoyan ? 'cloze' : 'listening',
       showTranscript: {},
       completedSections: new Set(),
     })

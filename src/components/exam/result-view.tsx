@@ -146,17 +146,19 @@ export function ResultView() {
                 <span className="text-xs text-muted-foreground font-mono-tabular ml-1">SCORE BREAKDOWN</span>
               </h3>
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <ScoreCard
-                  icon={Headphones}
-                  label="听力"
-                  en="Listening"
-                  score={score.listeningScore}
-                  total={currentExam.listening.reduce((s, p) => s + p.questions.reduce((a, q) => a + q.points, 0), 0)}
-                  color="emerald"
-                />
+                {currentExam.listening.length > 0 && (
+                  <ScoreCard
+                    icon={Headphones}
+                    label="听力"
+                    en="Listening"
+                    score={score.listeningScore}
+                    total={currentExam.listening.reduce((s, p) => s + p.questions.reduce((a, q) => a + q.points, 0), 0)}
+                    color="emerald"
+                  />
+                )}
                 <ScoreCard
                   icon={BookOpen}
-                  label="仔细阅读"
+                  label={currentExam.category === 'kaoyan1' || currentExam.category === 'kaoyan2' ? '阅读理解' : '仔细阅读'}
                   en="Reading"
                   score={score.readingScore}
                   total={currentExam.reading.reduce((s, p) => s + p.questions.reduce((a, q) => a + q.points, 0), 0)}
@@ -164,7 +166,7 @@ export function ResultView() {
                 />
                 <ScoreCard
                   icon={Type}
-                  label="选词填空"
+                  label={currentExam.category === 'kaoyan1' || currentExam.category === 'kaoyan2' ? '英语知识运用' : '选词填空'}
                   en="Cloze"
                   score={score.clozeScore}
                   total={currentExam.bankedCloze?.questions.reduce((a, q) => a + q.points, 0) || 0}
@@ -251,22 +253,26 @@ export function ResultView() {
               </h3>
 
               <div className="space-y-4">
-                <div className="text-sm font-semibold text-muted-foreground flex items-center gap-2 font-mono-tabular">
-                  <Headphones className="w-4 h-4" /> LISTENING · 听力理解
-                </div>
-                {currentExam.listening.map((p) => (
-                  <div key={p.id} className="space-y-2">
-                    <div className="text-xs font-medium text-muted-foreground px-1 font-mono-tabular">{p.title}</div>
-                    {p.questions.map((q) => (
-                      <QuestionCard key={q.id} question={q} showResult />
+                {currentExam.listening.length > 0 && (
+                  <>
+                    <div className="text-sm font-semibold text-muted-foreground flex items-center gap-2 font-mono-tabular">
+                      <Headphones className="w-4 h-4" /> LISTENING · 听力理解
+                    </div>
+                    {currentExam.listening.map((p) => (
+                      <div key={p.id} className="space-y-2">
+                        <div className="text-xs font-medium text-muted-foreground px-1 font-mono-tabular">{p.title}</div>
+                        {p.questions.map((q) => (
+                          <QuestionCard key={q.id} question={q} showResult />
+                        ))}
+                      </div>
                     ))}
-                  </div>
-                ))}
+                  </>
+                )}
               </div>
 
               <div className="mt-6 space-y-4">
                 <div className="text-sm font-semibold text-muted-foreground flex items-center gap-2 font-mono-tabular">
-                  <Type className="w-4 h-4" /> CLOZE · 选词填空
+                  <Type className="w-4 h-4" /> {currentExam.category === 'kaoyan1' || currentExam.category === 'kaoyan2' ? 'CLOZE · 英语知识运用' : 'CLOZE · 选词填空'}
                 </div>
                 {currentExam.bankedCloze?.questions.map((q) => (
                   <QuestionCard key={q.id} question={q} showResult />

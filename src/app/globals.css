@@ -177,6 +177,39 @@
   border-radius: 3px;
 }
 
+/* ============================================================
+   平板/触控笔适配
+   ============================================================ */
+
+/* 触控设备：增大触摸目标 */
+@media (pointer: coarse) {
+  button,
+  [role="button"],
+  a {
+    min-height: 36px;
+  }
+}
+
+/* 平板横屏优化（768-1280px） */
+@media (min-width: 768px) and (max-width: 1280px) {
+  /* 让侧边栏更紧凑 */
+  .lg\:w-64 {
+    width: 14rem;
+  }
+}
+
+/* Apple Pencil / 触控笔：禁用默认触摸滚动，让 PointerEvent 处理 */
+.touch-none {
+  touch-action: none;
+}
+
+/* 防止 iOS 双指缩放干扰笔迹绘制 */
+.canvas-area {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;

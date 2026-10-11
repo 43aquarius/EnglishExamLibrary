@@ -274,7 +274,7 @@ function ChapterCard({
             <h4 className="font-semibold text-sm sm:text-base truncate">{title}</h4>
             <div className="flex items-center gap-2 mt-1 flex-wrap">
               <Badge variant="outline" className="text-[10px] gap-1 font-mono-tabular py-0">
-                <Clock className="w-2.5 h-2.5" /> 130min
+                <Clock className="w-2.5 h-2.5" /> {meta.id.startsWith('kaoyan') ? '180min' : '130min'}
               </Badge>
               <Badge variant="outline" className="text-[10px] font-mono-tabular py-0">
                 {season === 'June' ? '6月' : '12月'}

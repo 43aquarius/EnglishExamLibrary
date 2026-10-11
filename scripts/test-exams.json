@@ -1,0 +1,16 @@
+// 系统性检查所有考试类型的题目结构完整性
+// 在浏览器中执行
+
+const exams = [
+  { cat: 'cet4', year: 2026, season: 'June', set: 1, desc: 'CET-4 2026年6月第1套' },
+  { cat: 'cet4', year: 2020, season: 'December', set: 2, desc: 'CET-4 2020年12月第2套' },
+  { cat: 'cet4', year: 2015, season: 'June', set: 1, desc: 'CET-4 2015年6月第1套 (GitHub)' },
+  { cat: 'cet6', year: 2024, season: 'June', set: 1, desc: 'CET-6 2024年6月第1套' },
+  { cat: 'cet6', year: 2018, season: 'December', set: 1, desc: 'CET-6 2018年12月第1套' },
+  { cat: 'kaoyan1', year: 2026, season: 'December', set: 1, desc: '考研英语一 2026' },
+  { cat: 'kaoyan1', year: 2020, season: 'December', set: 1, desc: '考研英语一 2020' },
+  { cat: 'kaoyan2', year: 2026, season: 'December', set: 1, desc: '考研英语二 2026' },
+];
+
+// 输出 JSON 供 agent-browser eval 使用
+console.log(JSON.stringify(exams));
