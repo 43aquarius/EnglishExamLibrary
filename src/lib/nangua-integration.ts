@@ -13,8 +13,22 @@ import type {
 import { categoryMeta, buildExam } from './exam-data'
 import { findGitHubAudio, parseLRC } from './github-audio-pool'
 
-// 真实音频 CDN 基地址（Bilibili Toy 托管）
-const AUDIO_BASE = 'https://www.bilibilitoy.com/toy/NanguaEnglish/40626540251136-v23287'
+// 真实音频 CDN 基地址
+// 2026 年真题音频在 bilibilitoy CDN（相对路径 audio/...）
+// 2016-2025 年真题音频在 nanguaenglish.top（绝对路径 /static/...）
+const AUDIO_BASE_BILIBILI = 'https://www.bilibilitoy.com/toy/NanguaEnglish/40626540251136-v23287'
+const AUDIO_BASE_NANGUA = 'https://nanguaenglish.top'
+
+// 根据 audioPath 格式返回完整 URL
+function resolveAudioUrl(audioPath: string): string {
+  if (!audioPath) return ''
+  // 已经是完整 URL
+  if (/^https?:\/\//.test(audioPath)) return audioPath
+  // 绝对路径 /static/cet4/... → nanguaenglish.top
+  if (audioPath.startsWith('/static/')) return `${AUDIO_BASE_NANGUA}${audioPath}`
+  // 相对路径 audio/... → bilibilitoy CDN（2026 年真题）
+  return `${AUDIO_BASE_BILIBILI}/${audioPath}`
+}
 
 interface NanguaQuestion {
   num: number
@@ -132,7 +146,7 @@ function convertPaper(paper: NanguaPaper): ListeningPassage {
   return {
     id: paper.id,
     title: `${CATEGORY_TITLES[paper.category] || paper.categoryName}: ${paper.title}`,
-    audioUrl: `${AUDIO_BASE}/${paper.audioPath}`,
+    audioUrl: resolveAudioUrl(paper.audioPath),
     transcript,
     durationSec: Math.round(paper.duration || 300),
     questions,
