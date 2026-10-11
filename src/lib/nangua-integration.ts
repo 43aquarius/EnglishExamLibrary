@@ -11,6 +11,7 @@ import type {
   GoodSentence,
 } from './types'
 import { categoryMeta, buildExam } from './exam-data'
+import { findGitHubAudio, parseLRC } from './github-audio-pool'
 
 // 真实音频 CDN 基地址（Bilibili Toy 托管）
 const AUDIO_BASE = 'https://www.bilibilitoy.com/toy/NanguaEnglish/40626540251136-v23287'
@@ -191,7 +192,10 @@ export async function buildExamWithRealListening(
     }
   }
 
-  if (!papers || papers.length === 0) return null
+  if (!papers || papers.length === 0) {
+    // Nangua 数据不可用，尝试 GitHub 音频资源（2014-2015 早期年份）
+    return buildExamWithGitHubAudio(category, year, season, setNumber)
+  }
 
   // 按 category 排序
   const sortedPapers = [...papers].sort((a, b) => {
@@ -217,6 +221,60 @@ export async function buildExamWithRealListening(
     id: `${category}-${year}-${season}-${setNumber}-real`,
     title: `${categoryMeta[category].title} ${year}年${season === 'June' ? '6' : '12'}月真题（第${setNumber}套）· 真实听力`,
     listening: listeningPassages,
+  }
+}
+
+// 使用 GitHub 音频资源构建真题（2014-2015 早期年份回退方案）
+async function buildExamWithGitHubAudio(
+  category: ExamCategory,
+  year: number,
+  season: 'June' | 'December',
+  setNumber: 1 | 2 | 3
+): Promise<ExamPaper | null> {
+  if (category === 'kaoyan1' || category === 'kaoyan2') return null
+
+  const examKey = category as 'cet4' | 'cet6'
+  const ghResource = findGitHubAudio(examKey, year, season, setNumber)
+  if (!ghResource) return null
+
+  // 获取模板真题（用于阅读/选词/翻译/写作等部分）
+  const templateExam = buildExam(category, year, season, setNumber)
+
+  // 尝试加载 LRC 原文（如果有）
+  let transcript = '（听力原文加载中...）'
+  if (ghResource.lrcUrl) {
+    try {
+      const res = await fetch(ghResource.lrcUrl)
+      if (res.ok) {
+        const lrc = await res.text()
+        transcript = parseLRC(lrc)
+      }
+    } catch {
+      transcript = '（听力原文暂不可用，请直接收听音频）'
+    }
+  } else {
+    transcript = '（本套真题为早期年份，听力原文暂不可用，请直接收听音频练习）'
+  }
+
+  // 把整卷音频作为一个 listening passage
+  // 题目用模板中听力部分的第一段题目（简化处理）
+  const templateListening = templateExam.listening[0]
+  const listeningPassage: ListeningPassage = {
+    id: `gh-${examKey}-${year}-${season}-s${setNumber}`,
+    title: `${categoryMeta[category].shortTitle} ${year}年${season === 'June' ? '6' : '12'}月 真题听力（完整版）`,
+    audioUrl: ghResource.audioUrl,
+    transcript,
+    durationSec: 1800, // 整卷听力约 30 分钟
+    questions: templateListening?.questions || [],
+    vocabulary: templateListening?.vocabulary || [],
+    goodSentences: templateListening?.goodSentences || [],
+  }
+
+  return {
+    ...templateExam,
+    id: `${category}-${year}-${season}-${setNumber}-github`,
+    title: `${categoryMeta[category].title} ${year}年${season === 'June' ? '6' : '12'}月真题（第${setNumber}套）· GitHub 真实音频`,
+    listening: [listeningPassage],
   }
 }
 
