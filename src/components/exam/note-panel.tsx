@@ -3,20 +3,25 @@
 import { useState, useEffect } from 'react'
 import { InkCanvas } from './ink-canvas'
 import { Button } from '@/components/ui/button'
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { Pen, ChevronLeft, ChevronRight, X, Maximize2 } from 'lucide-react'
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet'
+import { Pen, X, Maximize2, Minimize2 } from 'lucide-react'
 
 interface NotePanelProps {
   noteKey: string
-  // 触发按钮的 label
   triggerLabel?: string
 }
 
 export function NotePanel({ noteKey, triggerLabel = '笔记' }: NotePanelProps) {
   const [open, setOpen] = useState(false)
+  const [fullScreen, setFullScreen] = useState(false)
   const [isTablet, setIsTablet] = useState(false)
 
-  // 检测是否是平板（触摸设备 + 较大屏幕）
+  // 检测平板（触摸 + 较大屏幕）
   useEffect(() => {
     const check = () => {
       const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0
@@ -30,7 +35,6 @@ export function NotePanel({ noteKey, triggerLabel = '笔记' }: NotePanelProps) 
 
   return (
     <>
-      {/* 触发按钮 */}
       <Button
         variant="outline"
         size="sm"
@@ -41,21 +45,41 @@ export function NotePanel({ noteKey, triggerLabel = '笔记' }: NotePanelProps) 
         <span className="hidden sm:inline">{triggerLabel}</span>
       </Button>
 
-      {/* 桌面/平板：侧边抽屉式笔记面板 */}
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent
           side="right"
-          className="w-full sm:w-[500px] lg:w-[600px] p-0 flex flex-col"
+          className={`p-0 flex flex-col ${fullScreen ? 'w-full sm:w-full' : 'w-full sm:w-[500px] lg:w-[600px]'}`}
         >
-          <SheetHeader className="shrink-0 p-3 border-b bg-muted/30">
+          <SheetHeader className="shrink-0 p-2 border-b bg-muted/30">
             <div className="flex items-center justify-between">
               <SheetTitle className="flex items-center gap-1.5 text-sm">
                 <Pen className="w-4 h-4" />
                 手写笔记
+                {isTablet && (
+                  <span className="text-[10px] text-emerald-600 dark:text-emerald-400 ml-1">
+                    · 触控笔已就绪
+                  </span>
+                )}
               </SheetTitle>
-              <Button variant="ghost" size="sm" onClick={() => setOpen(false)} className="h-7 w-7 p-0">
-                <X className="w-4 h-4" />
-              </Button>
+              <div className="flex items-center gap-1">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setFullScreen(!fullScreen)}
+                  className="h-7 w-7 p-0"
+                  title={fullScreen ? '退出全屏' : '全屏'}
+                >
+                  {fullScreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setOpen(false)}
+                  className="h-7 w-7 p-0"
+                >
+                  <X className="w-4 h-4" />
+                </Button>
+              </div>
             </div>
           </SheetHeader>
           <div className="flex-1 overflow-hidden">
@@ -64,25 +88,5 @@ export function NotePanel({ noteKey, triggerLabel = '笔记' }: NotePanelProps) 
         </SheetContent>
       </Sheet>
     </>
-  )
-}
-
-// 全屏笔记模式（用于平板横屏）
-export function FullScreenNote({ noteKey, onClose }: { noteKey: string; onClose: () => void }) {
-  return (
-    <div className="fixed inset-0 z-50 bg-background flex flex-col">
-      <div className="shrink-0 p-3 border-b bg-muted/30 flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-sm font-semibold">
-          <Pen className="w-4 h-4" />
-          手写笔记（全屏模式）
-        </div>
-        <Button variant="ghost" size="sm" onClick={onClose} className="gap-1">
-          <X className="w-4 h-4" /> 关闭
-        </Button>
-      </div>
-      <div className="flex-1 overflow-hidden">
-        <InkCanvas noteKey={noteKey} />
-      </div>
-    </div>
   )
 }

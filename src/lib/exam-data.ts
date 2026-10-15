@@ -80,22 +80,27 @@ export const categoryMeta: Record<ExamCategory, CategoryMeta> = {
 // 真实音频 URL 池 —— 当 NanguaEnglish 真实数据不可用时的兜底
 // 使用 NanguaEnglish CDN 的真实 CET 听力音频
 // ============================================================
-const AUDIO_POOL: string[] = [
-  // NanguaEnglish 真实 CET-4 听力音频（已验证 200 OK）
+// 真实音频 URL 池已按 CET-4/CET-6 分开，见下方 AUDIO_POOL_CET4/CET6
+
+// CET-4 和 CET-6 分开音频池，避免 CET-6 用了 CET-4 的音频
+const AUDIO_POOL_CET4: string[] = [
   'https://nanguaenglish.top/static/cet4/cet4_2024_06_set1_news.m4a',
   'https://nanguaenglish.top/static/cet4/cet4_2024_06_set1_long_dialogue.m4a',
   'https://nanguaenglish.top/static/cet4/cet4_2024_06_set1_passage.m4a',
   'https://nanguaenglish.top/static/cet4/cet4_2023_06_set1_news.m4a',
   'https://nanguaenglish.top/static/cet4/cet4_2023_12_set1_passage.m4a',
-  // NanguaEnglish 真实 CET-6 听力音频（已验证 200 OK）
+]
+
+const AUDIO_POOL_CET6: string[] = [
   'https://nanguaenglish.top/static/cet6/cet6_2024_06_set1_long_dialogue.m4a',
   'https://nanguaenglish.top/static/cet6/cet6_2024_06_set1_lecture.m4a',
   'https://nanguaenglish.top/static/cet6/cet6_2023_06_set1_passage.m4a',
   'https://nanguaenglish.top/static/cet6/cet6_2023_12_set1_lecture.m4a',
 ]
 
-function getAudioUrl(index: number): string {
-  return AUDIO_POOL[index % AUDIO_POOL.length]
+function getAudioUrl(category: ExamCategory, index: number): string {
+  const pool = category === 'cet6' ? AUDIO_POOL_CET6 : AUDIO_POOL_CET4
+  return pool[index % pool.length]
 }
 
 // ============================================================
@@ -1330,7 +1335,7 @@ function buildListeningSection(category: ExamCategory, year: number, setNum: num
     passages.push({
       id: `l-news-${i}`,
       title: news.title,
-      audioUrl: getAudioUrl(setNum * 3 + i),
+      audioUrl: getAudioUrl(category, setNum * 3 + i),
       transcript: news.transcript,
       durationSec: 90,
       questions: news.qs.map((q, qi) => ({
@@ -1356,7 +1361,7 @@ function buildListeningSection(category: ExamCategory, year: number, setNum: num
     passages.push({
       id: `l-conv-${i}`,
       title: conv.title,
-      audioUrl: getAudioUrl(setNum * 2 + i + 12),
+      audioUrl: getAudioUrl(category, setNum * 2 + i + 12),
       transcript: conv.transcript,
       durationSec: 180,
       questions: conv.qs.map((q, qi) => ({
@@ -1381,7 +1386,7 @@ function buildListeningSection(category: ExamCategory, year: number, setNum: num
   passages.push({
     id: 'l-passage-0',
     title: passage.title,
-    audioUrl: getAudioUrl(setNum + 18),
+    audioUrl: getAudioUrl(category, setNum + 18),
     transcript: passage.transcript,
     durationSec: 240,
     questions: passage.qs.map((q, qi) => ({

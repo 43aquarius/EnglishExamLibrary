@@ -230,9 +230,9 @@ export function ExamView() {
       {/* 主内容区 */}
       <div className="flex-1 overflow-hidden">
         <div className="container mx-auto px-3 sm:px-6 lg:px-8 h-full">
-          <div className="flex gap-6 h-full py-4">
-            {/* 桌面端 - Sticky TOC + 进度清单 */}
-            <aside className="hidden lg:flex flex-col w-64 shrink-0">
+          <div className="flex gap-4 lg:gap-6 h-full py-4">
+            {/* 桌面端/平板横屏 - Sticky TOC + 进度清单 */}
+            <aside className="hidden md:flex flex-col w-48 lg:w-64 shrink-0">
               <div className="sticky top-4 space-y-3" style={{ position: 'sticky', top: '4rem' }}>
                 {/* 章节进度 */}
                 <Card className="p-3">
@@ -334,9 +334,9 @@ export function ExamView() {
             </aside>
 
             {/* 主答题区 - 可滚动 */}
-            <main ref={contentRef} className="flex-1 min-w-0 overflow-y-auto custom-scrollbar pb-24 lg:pb-4 pr-1">
+            <main ref={contentRef} className="flex-1 min-w-0 overflow-y-auto custom-scrollbar pb-24 md:pb-4 pr-1">
               {/* 移动端题型切换条 */}
-              <div className="lg:hidden -mx-3 sm:-mx-6 px-3 sm:px-6 mb-4 sticky top-0 bg-background/95 backdrop-blur py-2 border-b border-border/60 z-20">
+              <div className="md:hidden -mx-3 sm:-mx-6 px-3 sm:px-6 mb-4 sticky top-0 bg-background/95 backdrop-blur py-2 border-b border-border/60 z-20">
                 <div className="flex gap-1.5 overflow-x-auto scrollbar-none pb-1">
                   {sections.map((s) => {
                     const Icon = s.icon
@@ -368,8 +368,8 @@ export function ExamView() {
               {activeSection === 'translation' && <TranslationSection />}
               {activeSection === 'writing' && <WritingSection />}
 
-              {/* 桌面端底部分页 */}
-              <div className="hidden lg:flex items-center justify-between mt-8 pt-4 border-t border-border/60">
+              {/* 桌面端/平板底部分页 */}
+              <div className="hidden md:flex items-center justify-between mt-8 pt-4 border-t border-border/60">
                 <Button
                   variant="outline"
                   onClick={() => {
@@ -402,7 +402,7 @@ export function ExamView() {
       </div>
 
       {/* 移动端底部交卷按钮 + 笔记按钮 */}
-      <div className="lg:hidden shrink-0 bg-background/95 backdrop-blur border-t border-border/60 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="md:hidden shrink-0 bg-background/95 backdrop-blur border-t border-border/60 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="flex gap-2">
           <NotePanel noteKey={`${currentExam.id}-note`} />
           <AlertDialog>
