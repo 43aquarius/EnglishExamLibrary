@@ -93,7 +93,6 @@ export function HomeView() {
 
             <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-prose max-w-2xl mb-6 sm:mb-8">
               四六级、考研英语一 / 二，近 22 年完整真题按"系列 / 章节"结构组织。
-              四六级听力使用 B 站"听力上分"+ GitHub 开源项目共 272 段真实考题音频（2014-2026）。
               支持触控笔手写笔记、荧光笔标记，平板横屏体验媲美 GoodNotes。
               像阅读一本结构清晰的学习手册一样，系统化备考。
             </p>
