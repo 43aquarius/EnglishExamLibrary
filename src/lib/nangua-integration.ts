@@ -76,20 +76,33 @@ const CATEGORY_TITLES: Record<string, string> = {
 
 // 把 NanguaPaper 转换为我们的 ListeningPassage
 function convertPaper(paper: NanguaPaper): ListeningPassage {
-  const questions: Question[] = paper.questions.map((q) => ({
-    id: `q-${q.num}`,
-    type: 'listening' as const,
-    number: q.num,
-    stem: q.stemZh ? `${q.stem}\n【中文】${q.stemZh}` : q.stem,
-    options: q.options.map((text, j) => ({
-      key: String.fromCharCode(65 + j),
-      text: q.optionsZh && q.optionsZh[j] ? `${text}\n${q.optionsZh[j]}` : text,
-    })),
-    answer: q.answer,
-    explanation: q.analysis || `【答案】${q.answer}。根据听力原文可以判断答案。`,
-    keywords: [],
-    points: 7.1,
-  }))
+  const questions: Question[] = paper.questions.map((q) => {
+    // 中文翻译拼入解析（仅交卷后解析模式可见）
+    const zhParts: string[] = []
+    if (q.stemZh) zhParts.push(`题干译文：${q.stemZh}`)
+    if (q.optionsZh && q.optionsZh.length > 0) {
+      zhParts.push('选项译文：' + q.optionsZh.map((t, j) => `${String.fromCharCode(65 + j)}. ${t}`).join('  '))
+    }
+    const baseAnalysis = q.analysis || `【答案】${q.answer}。根据听力原文可以判断答案。`
+    const explanation = zhParts.length > 0
+      ? `${baseAnalysis}\n\n【中文翻译】\n${zhParts.join('\n')}`
+      : baseAnalysis
+
+    return {
+      id: `q-${q.num}`,
+      type: 'listening' as const,
+      number: q.num,
+      stem: q.stem,  // 题干不附加中文
+      options: q.options.map((text, j) => ({
+        key: String.fromCharCode(65 + j),
+        text,  // 选项不附加中文
+      })),
+      answer: q.answer,
+      explanation,
+      keywords: [],
+      points: 7.1,
+    }
+  })
 
   // 规范化 sentences 为字符串数组（处理对象和字符串两种格式）
   const sentenceList: string[] = (paper.sentences || []).map((s) =>

@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { NotePanel } from './note-panel'
+import { AnnotationOverlay } from './annotation-overlay'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -28,6 +29,7 @@ import {
   ListChecks,
   Languages,
   PenLine,
+  Pen,
   ArrowLeft,
   Clock,
   Send,
@@ -67,6 +69,8 @@ export function ExamView() {
     completedSections,
     markSectionComplete,
   } = useExamStore()
+
+  const [annotationMode, setAnnotationMode] = useState(false)
 
   const [remaining, setRemaining] = useState(0)
   const contentRef = useRef<HTMLDivElement>(null)
@@ -217,6 +221,17 @@ export function ExamView() {
                 {formatDuration(remaining)}
               </div>
               <div className="hidden sm:block">
+                <Button
+                  variant={annotationMode ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setAnnotationMode(!annotationMode)}
+                  className="gap-1.5"
+                >
+                  <Pen className="w-3.5 h-3.5" />
+                  <span className="hidden lg:inline">{annotationMode ? '退出标注' : '标注'}</span>
+                </Button>
+              </div>
+              <div className="hidden sm:block">
                 <NotePanel noteKey={`${currentExam.id}-note`} />
               </div>
               <div className="hidden sm:block">
@@ -334,7 +349,13 @@ export function ExamView() {
             </aside>
 
             {/* 主答题区 - 可滚动 */}
-            <main ref={contentRef} className="flex-1 min-w-0 overflow-y-auto custom-scrollbar pb-24 md:pb-4 pr-1">
+            <main ref={contentRef} className="flex-1 min-w-0 overflow-y-auto custom-scrollbar pb-24 md:pb-4 pr-1 relative">
+              {/* 标注覆盖层 - 开启时可在题目上直接手写 */}
+              <AnnotationOverlay
+                active={annotationMode}
+                noteKey={`${currentExam.id}-${activeSection}-annotation`}
+                onClose={() => setAnnotationMode(false)}
+              />
               {/* 移动端题型切换条 */}
               <div className="md:hidden -mx-3 sm:-mx-6 px-3 sm:px-6 mb-4 sticky top-0 bg-background/95 backdrop-blur py-2 border-b border-border/60 z-20">
                 <div className="flex gap-1.5 overflow-x-auto scrollbar-none pb-1">
@@ -401,9 +422,17 @@ export function ExamView() {
         </div>
       </div>
 
-      {/* 移动端底部交卷按钮 + 笔记按钮 */}
+      {/* 移动端底部交卷按钮 + 标注按钮 + 笔记按钮 */}
       <div className="md:hidden shrink-0 bg-background/95 backdrop-blur border-t border-border/60 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <div className="flex gap-2">
+          <Button
+            variant={annotationMode ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => setAnnotationMode(!annotationMode)}
+            className="gap-1.5"
+          >
+            <Pen className="w-4 h-4" />
+          </Button>
           <NotePanel noteKey={`${currentExam.id}-note`} />
           <AlertDialog>
             <AlertDialogTrigger asChild>
