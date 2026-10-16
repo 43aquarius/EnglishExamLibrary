@@ -22,6 +22,7 @@ import {
   TrendingUp,
   CheckCircle2,
   ChevronRight,
+  Github,
 } from 'lucide-react'
 
 const iconMap: Record<ExamCategory, typeof BookOpen> = {
@@ -66,36 +67,56 @@ export function HomeView() {
             <a href="#new-this-week" className="hidden sm:block">
               <Button variant="ghost" size="sm">本周新增</Button>
             </a>
+            <a
+              href="https://github.com/43aquarius/EnglishExamLibrary"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex"
+            >
+              <Button variant="ghost" size="icon" className="h-9 w-9" title="GitHub 仓库">
+                <Github className="w-4 h-4" />
+              </Button>
+            </a>
             <ThemeToggle />
           </div>
         </div>
       </header>
 
-      {/* Hero Section */}
+      {/* Hero Section - 带封面图 */}
       <section className="relative border-b border-border/60 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/50 via-background to-teal-50/40 dark:from-emerald-950/20 dark:via-background dark:to-teal-950/20" />
+        {/* 封面背景图 */}
+        <div className="absolute inset-0">
+          <img
+            src="/cover.png"
+            alt="英语真题通封面"
+            className="w-full h-full object-cover opacity-30 dark:opacity-20"
+          />
+          <div className="absolute inset-0 bg-gradient-to-br from-emerald-50/60 via-background/80 to-teal-50/60 dark:from-emerald-950/40 dark:via-background/80 dark:to-teal-950/40" />
+        </div>
         <div className="absolute -top-32 -right-32 w-96 h-96 bg-emerald-300/20 dark:bg-emerald-800/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="container relative mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <div className="max-w-3xl">
-            <Badge variant="outline" className="mb-4 gap-1.5 py-1.5 font-mono-tabular text-xs">
-              <Sparkles className="w-3 h-3 text-emerald-600" />
-              <span>v2.0 · 教程系列式刷题体验</span>
-            </Badge>
+          <div className="grid lg:grid-cols-2 gap-8 items-center">
+            {/* 左侧：标题+描述+按钮 */}
+            <div className="max-w-2xl">
+              <Badge variant="outline" className="mb-4 gap-1.5 py-1.5 font-mono-tabular text-xs">
+                <Sparkles className="w-3 h-3 text-emerald-600" />
+                <span>v2.0 · 教程系列式刷题体验</span>
+              </Badge>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 sm:mb-6 leading-tight">
-              从真题开始，
-              <br />
-              <span className="bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-teal-400 bg-clip-text text-transparent">
-                通关英语考试
-              </span>
-            </h1>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 sm:mb-6 leading-tight">
+                从真题开始，
+                <br />
+                <span className="bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-teal-400 bg-clip-text text-transparent">
+                  通关英语考试
+                </span>
+              </h1>
 
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-prose max-w-2xl mb-6 sm:mb-8">
-              四六级、考研英语一 / 二，近 22 年完整真题按"系列 / 章节"结构组织。
-              支持触控笔手写笔记、荧光笔标记，平板横屏体验媲美 GoodNotes。
-              像阅读一本结构清晰的学习手册一样，系统化备考。
-            </p>
+              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-prose max-w-2xl mb-6 sm:mb-8">
+                四六级、考研英语一 / 二，近 22 年完整真题按"系列 / 章节"结构组织。
+                支持触控笔手写笔记、荧光笔标记，平板横屏体验媲美 GoodNotes。
+                像阅读一本结构清晰的学习手册一样，系统化备考。
+              </p>
 
             <div className="flex flex-wrap items-center gap-3">
               <a href="#series-library">
@@ -131,6 +152,19 @@ export function HomeView() {
                   </div>
                 )
               })}
+            </div>
+            </div>
+
+            {/* 右侧：封面图（仅桌面显示） */}
+            <div className="hidden lg:block">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-border/40">
+                <img
+                  src="/cover.png"
+                  alt="英语真题通"
+                  className="w-full h-auto"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-emerald-900/20 to-transparent" />
+              </div>
             </div>
           </div>
         </div>
@@ -338,6 +372,15 @@ export function HomeView() {
             <p className="font-prose text-center sm:text-right">
               所有真题内容用于学习交流，结构化学习让备考更高效
             </p>
+            <a
+              href="https://github.com/43aquarius/EnglishExamLibrary"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
+            >
+              <Github className="w-4 h-4" />
+              <span className="font-mono-tabular">GitHub</span>
+            </a>
           </div>
         </div>
       </footer>

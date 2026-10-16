@@ -52,3 +52,17 @@ prompt
 server.log
 # Skills directory
 /skills/
+# 大数据文件（nangua-data 真题数据，4.9MB+）
+public/nangua-data/
+
+# 临时文件
+/tmp/
+*.log
+dev.log
+server.log
+
+# 构建产物
+.next/standalone/
+
+# 脚本临时文件
+scripts/test-*.json
