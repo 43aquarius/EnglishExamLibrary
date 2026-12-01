@@ -52,8 +52,21 @@ prompt
 server.log
 # Skills directory
 /skills/
-# 大数据文件（nangua-data 真题数据，4.9MB+）
-public/nangua-data/
+
+# 真题数据（public/nangua-data/*.json，应用运行必需，随仓库版本化）
+# 注意：此前曾忽略该目录，但 80 个 JSON 已被跟踪，新文件会被静默忽略，故不再忽略。
+
+# 原始真题 PDF（700MB+，版权材料，不入库）
+/upload/
+
+# 用户交付物（截图、导出文件）
+/download/
+
+# 工具调用日志
+/tool-results/
+
+# 夸克网盘抓取脚本（含登录 Cookie / 签名 token，禁止入库）
+scripts/quark_*
 
 # 临时文件
 /tmp/

@@ -5,8 +5,9 @@
     "year": 2026,
     "season": "June",
     "set": 2,
-    "paperCount": 2,
+    "paperCount": 3,
     "categories": [
+      "conversation",
       "passage",
       "lecture"
     ]
@@ -17,8 +18,9 @@
     "year": 2026,
     "season": "June",
     "set": 1,
-    "paperCount": 2,
+    "paperCount": 3,
     "categories": [
+      "conversation",
       "passage",
       "lecture"
     ]
@@ -146,14 +148,11 @@
     "year": 2023,
     "season": "December",
     "set": 1,
-    "paperCount": 6,
+    "paperCount": 3,
     "categories": [
-      "passage",
-      "passage",
-      "lecture",
-      "lecture",
       "conversation",
-      "conversation"
+      "passage",
+      "lecture"
     ]
   },
   {
@@ -201,14 +200,11 @@
     "year": 2022,
     "season": "December",
     "set": 1,
-    "paperCount": 6,
+    "paperCount": 3,
     "categories": [
-      "passage",
-      "passage",
-      "lecture",
-      "lecture",
       "conversation",
-      "conversation"
+      "passage",
+      "lecture"
     ]
   },
   {

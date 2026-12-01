@@ -4,11 +4,15 @@ import { useExamStore } from '@/lib/store'
 import type { Question } from '@/lib/types'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { CheckCircle2, XCircle, AlertCircle, BookOpen, Sparkles } from 'lucide-react'
+import { CheckCircle2, XCircle, AlertCircle, BookOpen, Sparkles, PlayCircle } from 'lucide-react'
+import { seekPassageAudio } from '@/lib/audio-bus'
+import { formatTime } from './audio-player'
 
 interface QuestionCardProps {
   question: Question
   showResult?: boolean
+  /** 听力题：所属 passage id（用于「听本题」音频定位） */
+  passageId?: string
 }
 
 const optionStyles = {
@@ -34,8 +38,8 @@ function getOptionStyle(
   return optionStyles.default
 }
 
-export function QuestionCard({ question, showResult = false }: QuestionCardProps) {
-  const { answers, answerQuestion } = useExamStore()
+export function QuestionCard({ question, showResult = false, passageId }: QuestionCardProps) {
+  const { answers, answerQuestion, showTranslation } = useExamStore()
   const userAnswer = answers[question.id]?.userAnswer
 
   const handleSelect = (key: string) => {
@@ -46,6 +50,8 @@ export function QuestionCard({ question, showResult = false }: QuestionCardProps
   const isCorrect = showResult && userAnswer === question.answer
   const isWrong = showResult && userAnswer !== undefined && userAnswer !== question.answer
   const isMissed = showResult && userAnswer === undefined
+
+  const canSeekAudio = !!passageId && typeof question.audioStart === 'number'
 
   return (
     <Card className="p-4 sm:p-5">
@@ -67,7 +73,22 @@ export function QuestionCard({ question, showResult = false }: QuestionCardProps
         <div className="flex-1 min-w-0">
           <p className="text-sm sm:text-base leading-relaxed font-medium">
             {question.stem}
+            {canSeekAudio && (
+              <button
+                type="button"
+                onClick={() => seekPassageAudio(passageId!, question.audioStart!)}
+                className="ml-2 inline-flex items-center gap-1 align-middle px-1.5 py-0.5 rounded text-[10px] font-mono-tabular text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors"
+                title={`从 ${formatTime(question.audioStart!)} 处播放本题`}
+              >
+                <PlayCircle className="w-3 h-3" />
+                听本题 {formatTime(question.audioStart!)}
+              </button>
+            )}
           </p>
+          {/* 题干中文翻译 */}
+          {showTranslation && question.stemZh && (
+            <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">{question.stemZh}</p>
+          )}
           {showResult && (
             <div className="mt-2 flex items-center gap-2 flex-wrap">
               {isCorrect && (
@@ -96,7 +117,7 @@ export function QuestionCard({ question, showResult = false }: QuestionCardProps
       {/* 选项 */}
       {question.options && (
         <div className="space-y-2 ml-10 sm:ml-11">
-          {question.options.map((opt) => {
+          {question.options.map((opt, j) => {
             const style = getOptionStyle(opt.key, userAnswer, question.answer, showResult)
             return (
               <button
@@ -120,7 +141,12 @@ export function QuestionCard({ question, showResult = false }: QuestionCardProps
                 >
                   {opt.key}
                 </span>
-                <span className="text-sm leading-relaxed pt-0.5">{opt.text}</span>
+                <span className="flex-1 min-w-0">
+                  <span className="block text-sm leading-relaxed pt-0.5">{opt.text}</span>
+                  {showTranslation && question.optionsZh?.[j] && (
+                    <span className="block mt-1 text-xs text-muted-foreground leading-relaxed">{question.optionsZh[j]}</span>
+                  )}
+                </span>
                 {showResult && opt.key === question.answer && (
                   <CheckCircle2 className="w-4 h-4 ml-auto text-green-600 shrink-0 mt-0.5" />
                 )}
@@ -140,7 +166,7 @@ export function QuestionCard({ question, showResult = false }: QuestionCardProps
             <BookOpen className="w-3 h-3" />
             详细解析 EXPLANATION
           </div>
-          <p className="text-sm text-foreground/80 leading-relaxed font-prose">
+          <p className="text-sm text-foreground/80 leading-relaxed font-prose whitespace-pre-line">
             {question.explanation}
           </p>
           {question.keywords && question.keywords.length > 0 && (

@@ -25,6 +25,8 @@ import {
   Home,
   Sparkles,
   PartyPopper,
+  Grid3x3,
+  Circle,
 } from 'lucide-react'
 
 export function ResultView() {
@@ -135,6 +137,69 @@ export function ResultView() {
                     </div>
                   </div>
                 </div>
+              </div>
+            </Card>
+
+            {/* 复盘答题网格（参照 NanguaEnglish result-review：5 列题号网格，点击跳转到对应解析） */}
+            <Card className="p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-2 flex-wrap mb-3.5">
+                <h3 className="text-base font-bold flex items-center gap-2">
+                  <Grid3x3 className="w-5 h-5 text-emerald-600" />
+                  答题卡复盘
+                  <span className="text-xs text-muted-foreground font-mono-tabular ml-1">REVIEW GRID</span>
+                </h3>
+                <span className="text-xs text-muted-foreground">点击题号跳转到对应解析</span>
+              </div>
+              <div className="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-10 gap-2">
+                {[
+                  ...currentExam.listening.flatMap((p) => p.questions),
+                  ...currentExam.reading.flatMap((p) => p.questions),
+                  ...(currentExam.bankedCloze?.questions || []),
+                  ...(currentExam.matching?.questions || []),
+                ].map((q) => {
+                  const ua = answers[q.id]
+                  const state = ua?.isCorrect
+                    ? 'correct'
+                    : ua?.userAnswer !== undefined && !ua.isCorrect
+                      ? 'wrong'
+                      : 'unanswered'
+                  return (
+                    <button
+                      key={q.id}
+                      onClick={() => {
+                        const el = document.getElementById(`review-q-${q.id}`)
+                        if (el) {
+                          el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                          el.classList.add('ring-2', 'ring-emerald-500', 'ring-offset-2')
+                          setTimeout(() => {
+                            el.classList.remove('ring-2', 'ring-emerald-500', 'ring-offset-2')
+                          }, 1800)
+                        }
+                      }}
+                      className={`min-h-11 rounded-lg border text-sm font-bold font-mono-tabular transition-all hover:scale-105 hover:shadow-md ${
+                        state === 'correct'
+                          ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400'
+                          : state === 'wrong'
+                            ? 'bg-red-50 dark:bg-red-950/40 border-red-300 dark:border-red-800 text-red-700 dark:text-red-400'
+                            : 'bg-muted/50 border-border text-muted-foreground'
+                      }`}
+                      title={`第 ${q.number} 题 · ${state === 'correct' ? '正确' : state === 'wrong' ? '错误' : '未作答'}`}
+                    >
+                      {q.number}
+                    </button>
+                  )
+                })}
+              </div>
+              <div className="flex flex-wrap gap-4 mt-3 text-xs text-muted-foreground">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> 正确
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-red-400" /> 错误
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <Circle className="w-2.5 h-2.5" /> 未作答
+                </span>
               </div>
             </Card>
 
@@ -262,7 +327,9 @@ export function ResultView() {
                       <div key={p.id} className="space-y-2">
                         <div className="text-xs font-medium text-muted-foreground px-1 font-mono-tabular">{p.title}</div>
                         {p.questions.map((q) => (
-                          <QuestionCard key={q.id} question={q} showResult />
+                          <div key={q.id} id={`review-q-${q.id}`} className="scroll-mt-24 rounded-xl">
+                            <QuestionCard question={q} showResult passageId={p.id} />
+                          </div>
                         ))}
                       </div>
                     ))}
@@ -275,7 +342,9 @@ export function ResultView() {
                   <Type className="w-4 h-4" /> {currentExam.category === 'kaoyan1' || currentExam.category === 'kaoyan2' ? 'CLOZE · 英语知识运用' : 'CLOZE · 选词填空'}
                 </div>
                 {currentExam.bankedCloze?.questions.map((q) => (
-                  <QuestionCard key={q.id} question={q} showResult />
+                  <div key={q.id} id={`review-q-${q.id}`} className="scroll-mt-24 rounded-xl">
+                    <QuestionCard question={q} showResult />
+                  </div>
                 ))}
               </div>
 
@@ -284,7 +353,9 @@ export function ResultView() {
                   <ListChecks className="w-4 h-4" /> MATCHING · 长篇阅读
                 </div>
                 {currentExam.matching?.questions.map((q) => (
-                  <MatchingResultCard key={q.id} question={q} />
+                  <div key={q.id} id={`review-q-${q.id}`} className="scroll-mt-24 rounded-xl">
+                    <MatchingResultCard question={q} />
+                  </div>
                 ))}
               </div>
 
@@ -296,7 +367,9 @@ export function ResultView() {
                   <div key={p.id} className="space-y-2">
                     <div className="text-xs font-medium text-muted-foreground px-1 font-mono-tabular">{p.title}</div>
                     {p.questions.map((q) => (
-                      <QuestionCard key={q.id} question={q} showResult />
+                      <div key={q.id} id={`review-q-${q.id}`} className="scroll-mt-24 rounded-xl">
+                        <QuestionCard question={q} showResult />
+                      </div>
                     ))}
                   </div>
                 ))}

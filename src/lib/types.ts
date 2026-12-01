@@ -32,6 +32,14 @@ export interface GoodSentence {
   analysis: string   // 句型/语法分析
 }
 
+// 听力逐句时间戳（精确到 0.01 秒，来自 NanguaEnglish 对齐数据）
+export interface TranscriptSentence {
+  en: string
+  cn?: string
+  start?: number
+  end?: number
+}
+
 // 单道题目
 export interface Question {
   id: string
@@ -43,6 +51,10 @@ export interface Question {
   explanation: string          // 详细解析：答案依据 + 排除其他选项 + 关键词
   keywords?: string[]          // 关键词/考点
   points: number
+  stemZh?: string              // 题干中文翻译
+  optionsZh?: string[]         // 选项中文翻译
+  audioStart?: number          // 该题在音频中出现的时间点（秒）
+  answerSentenceIndices?: number[]  // 答案句在原文句子中的索引
 }
 
 // 听力段落
@@ -50,11 +62,16 @@ export interface ListeningPassage {
   id: string
   title: string
   audioUrl: string             // 真实音频 URL
-  transcript: string           // 听力原文（含换行段落）
+  transcript: string           // 听力原文（含换行段落，兼容旧渲染）
   durationSec: number
   questions: Question[]
   vocabulary: VocabularyItem[]     // 好词
   goodSentences: GoodSentence[]    // 好句
+  sentences?: TranscriptSentence[]  // 逐句时间戳（用于同步高亮/点击跳转/逐句精听）
+  category?: 'news' | 'conversation' | 'passage' | 'lecture'   // 题型分类
+  categoryName?: string           // 题型中文名
+  paperKey?: string                // 对应 nangua-data 的 set key（转精听用）
+  paperId?: string                  // nangua 原始 paperId（转精听定位到该大题）
 }
 
 // 阅读段落
@@ -127,7 +144,32 @@ export interface UserAnswer {
 }
 
 // 视图状态
-export type View = 'home' | 'yearList' | 'exam' | 'result'
+export type View =
+  | 'home'
+  | 'yearList'
+  | 'exam'
+  | 'result'
+  | 'pdfLibrary'      // 真题资料（PDF 库）
+  | 'intensiveLibrary' // 逐句精听素材库
+  | 'intensive'        // 逐句精听练习
+  | 'rank'             // 学习双排行榜
+
+// 逐句精听素材（从 NanguaEnglish 数据转换）
+export interface IntensivePaper {
+  key: string                  // set key，如 cet4-2016-December-s1
+  paperId: string
+  exam: 'cet4' | 'cet6'
+  year: number
+  season: 'June' | 'December'
+  set: number
+  category: 'news' | 'conversation' | 'passage' | 'lecture'
+  categoryName: string
+  title: string                // 2016 年 12 月 · 第 1 套
+  duration: number
+  audioUrl: string
+  sentences: TranscriptSentence[]
+  questions: Question[]
+}
 
 // 考试分类元信息
 export interface CategoryMeta {

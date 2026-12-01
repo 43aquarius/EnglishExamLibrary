@@ -1,10 +1,18 @@
 'use client'
 
-import { useRef, useState, useEffect } from 'react'
+import { useRef, useState, useEffect, useMemo, useCallback } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Slider } from '@/components/ui/slider'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import {
   Play,
   Pause,
@@ -22,8 +30,16 @@ import {
   BookOpen,
   Sparkles,
   Quote,
+  Crosshair,
+  Highlighter,
+  Languages,
+  Search as BookSearch,
+  ExternalLink,
+  X,
 } from 'lucide-react'
-import type { VocabularyItem, GoodSentence } from '@/lib/types'
+import type { VocabularyItem, GoodSentence, TranscriptSentence, Question } from '@/lib/types'
+import { registerSeekHandler } from '@/lib/audio-bus'
+import { tickStudyActivity } from '@/lib/study-tracker'
 
 interface AudioPlayerProps {
   audioUrl: string
@@ -34,16 +50,31 @@ interface AudioPlayerProps {
   onToggleTranscript: () => void
   vocabulary?: VocabularyItem[]
   goodSentences?: GoodSentence[]
+  sentences?: TranscriptSentence[]
+  questions?: Question[]
+  passageId: string
+  showTranslation?: boolean
+  showAnswerSentences?: boolean
+  onToggleTranslation?: () => void
+  onToggleAnswerSentences?: () => void
 }
 
-function formatTime(seconds: number): string {
+export function formatTime(seconds: number): string {
   if (!isFinite(seconds) || seconds < 0) return '00:00'
   const m = Math.floor(seconds / 60)
   const s = Math.floor(seconds % 60)
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
 }
 
-// 将 transcript 按段落分割，识别说话人标签 M:/F:
+/** 精确时间戳显示：mm:ss.d（保留 0.1 秒精度） */
+function formatTimePrecise(seconds: number | undefined): string {
+  if (seconds === undefined || !isFinite(seconds) || seconds < 0) return '--:--'
+  const m = Math.floor(seconds / 60)
+  const s = seconds % 60
+  return `${String(m).padStart(2, '0')}:${s.toFixed(1).padStart(4, '0')}`
+}
+
+// 将 transcript 按段落分割，识别说话人标签 M:/F:（无逐句时间戳时的回退渲染）
 interface TranscriptParagraph {
   speaker?: 'M' | 'F'
   text: string
@@ -53,12 +84,19 @@ function parseTranscript(text: string): TranscriptParagraph[] {
   const paragraphs = text.split(/\n\n+/).filter((p) => p.trim())
   return paragraphs.map((p) => {
     const trimmed = p.trim()
-    const match = trimmed.match(/^([MF]):\s*(.*)/s)
-    if (match) {
-      return { speaker: match[1] as 'M' | 'F', text: match[2].trim() }
+    const match = trimmed.match(/^([MF]):[\s\S]*(.*)/)
+    if (match && trimmed.startsWith(`${match[1]}:`)) {
+      return { speaker: match[1] as 'M' | 'F', text: trimmed.slice(2).trim() }
     }
     return { text: trimmed }
   })
+}
+
+/** 说话人识别：句首 M:/W: 标签 */
+function splitSpeaker(en: string): { speaker?: 'M' | 'W'; text: string } {
+  const m = en.match(/^([MW]):\s*([\s\S]*)/)
+  if (m) return { speaker: m[1] as 'M' | 'W', text: m[2].trim() }
+  return { text: en }
 }
 
 export function AudioPlayer({
@@ -70,6 +108,13 @@ export function AudioPlayer({
   onToggleTranscript,
   vocabulary = [],
   goodSentences = [],
+  sentences,
+  questions = [],
+  passageId,
+  showTranslation = false,
+  showAnswerSentences = false,
+  onToggleTranslation,
+  onToggleAnswerSentences,
 }: AudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -81,8 +126,117 @@ export function AudioPlayer({
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [showAnalysis, setShowAnalysis] = useState(false)
+  const [wordLookup, setWordLookup] = useState<string | null>(null)
 
-  const paragraphs = parseTranscript(transcript)
+  // 查词模式：开启后句子中的单词可点击查词
+  const [wordMode, setWordMode] = useState(false)
+
+  const hasTimestamps = !!sentences && sentences.length > 0 && sentences.some((s) => typeof s.start === 'number')
+
+  // 答案句索引 → 关联题号（用于下划线 + 题号标签）
+  const answerSentenceMap = useMemo(() => {
+    const map = new Map<number, number[]>()
+    questions.forEach((q) => {
+      if (!q.answerSentenceIndices) return
+      q.answerSentenceIndices.forEach((idx) => {
+        const arr = map.get(idx) || []
+        arr.push(q.number)
+        map.set(idx, arr)
+      })
+    })
+    return map
+  }, [questions])
+
+  // 当前播放到的句子索引（二分查找）
+  const currentSentenceIdx = useMemo(() => {
+    if (!hasTimestamps || !sentences) return -1
+    let lo = 0
+    let hi = sentences.length - 1
+    let result = -1
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1
+      const s = sentences[mid]
+      if (s.start === undefined) {
+        lo = mid + 1
+        continue
+      }
+      if (s.start <= currentTime) {
+        result = mid
+        lo = mid + 1
+      } else {
+        hi = mid - 1
+      }
+    }
+    return result
+  }, [currentTime, sentences, hasTimestamps])
+
+  // rAF 精确刷新当前时间（timeupdate 事件约 4次/秒，rAF 60fps 更平滑）
+  useEffect(() => {
+    if (!isPlaying) return
+    let raf = 0
+    const loop = () => {
+      const audio = audioRef.current
+      if (audio && !audio.paused) {
+        setCurrentTime(audio.currentTime)
+        tickStudyActivity() // 播放中记为有效学习
+      }
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
+    return () => cancelAnimationFrame(raf)
+  }, [isPlaying])
+
+  // 当前句自动滚动（仅播放中且用户未手动滚动时）
+  const sentenceListRef = useRef<HTMLDivElement>(null)
+  const userScrollingRef = useRef(false)
+  const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const handleSentenceListScroll = useCallback(() => {
+    userScrollingRef.current = true
+    if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current)
+    scrollTimerRef.current = setTimeout(() => {
+      userScrollingRef.current = false
+    }, 4000)
+  }, [])
+
+  useEffect(() => {
+    if (!hasTimestamps || currentSentenceIdx < 0 || !isPlaying || userScrollingRef.current) return
+    const el = sentenceListRef.current?.querySelector<HTMLElement>(`[data-sentence-idx="${currentSentenceIdx}"]`)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    }
+  }, [currentSentenceIdx, hasTimestamps, isPlaying])
+
+  // 回到当前句
+  const locateCurrentSentence = () => {
+    if (currentSentenceIdx < 0) return
+    const el = sentenceListRef.current?.querySelector<HTMLElement>(`[data-sentence-idx="${currentSentenceIdx}"]`)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      el.classList.add('animate-pulse')
+      setTimeout(() => el.classList.remove('animate-pulse'), 1000)
+    }
+  }
+
+  // 点击句时间戳跳转
+  const seekTo = useCallback((seconds: number) => {
+    const audio = audioRef.current
+    if (!audio || error) return
+    audio.currentTime = seconds
+    setCurrentTime(seconds)
+    audio.play().catch(() => {})
+  }, [error])
+
+  // 注册跨组件 seek（QuestionCard「听本题」）
+  useEffect(() => {
+    if (!passageId) return
+    return registerSeekHandler(passageId, (seconds) => {
+      const audio = audioRef.current
+      if (!audio) return
+      audio.currentTime = seconds
+      setCurrentTime(seconds)
+      audio.play().catch(() => {})
+    })
+  }, [passageId])
 
   useEffect(() => {
     const audio = audioRef.current
@@ -150,6 +304,7 @@ export function AudioPlayer({
     if (isPlaying) {
       audio.pause()
     } else {
+      tickStudyActivity()
       audio.play().catch(() => {
         setError('播放失败，请点击重试或直接查看原文。')
       })
@@ -208,6 +363,32 @@ export function AudioPlayer({
 
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0
 
+  const paragraphs = useMemo(() => parseTranscript(transcript), [transcript])
+
+  // 句子分词（查词模式用）
+  const renderSentenceWords = (en: string) => {
+    const parts = en.split(/(\b[A-Za-z][A-Za-z'’-]+\b)/g)
+    return parts.map((part, i) => {
+      if (/^[A-Za-z][A-Za-z'’-]+$/.test(part)) {
+        return (
+          <button
+            key={i}
+            type="button"
+            className="hover:bg-emerald-100 dark:hover:bg-emerald-900/60 rounded px-0.5 -mx-0.5 transition-colors"
+            onClick={(e) => {
+              e.stopPropagation()
+              setWordLookup(part)
+            }}
+            title={`查词：${part}`}
+          >
+            {part}
+          </button>
+        )
+      }
+      return <span key={i}>{part}</span>
+    })
+  }
+
   return (
     <Card className="overflow-hidden border-emerald-200 dark:border-emerald-900">
       {/* 头部 */}
@@ -222,6 +403,11 @@ export function AudioPlayer({
               <Badge variant="outline" className="text-[9px] py-0 px-1 gap-0.5 font-mono-tabular">
                 REAL AUDIO
               </Badge>
+              {hasTimestamps && (
+                <Badge variant="outline" className="text-[9px] py-0 px-1 gap-0.5 font-mono-tabular text-emerald-700 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800">
+                  <Crosshair className="w-2.5 h-2.5" /> 句级同步
+                </Badge>
+              )}
               {loading && !error && (
                 <Loader2 className="w-3 h-3 animate-spin text-emerald-600" />
               )}
@@ -358,7 +544,7 @@ export function AudioPlayer({
           />
         </div>
 
-        {/* 听力原文 + 好词好句切换 */}
+        {/* 听力原文工具栏 + 好词好句切换 */}
         <div className="mt-4 pt-4 border-t flex flex-wrap items-center gap-2">
           <Button
             variant={showTranscript ? 'default' : 'outline'}
@@ -383,6 +569,52 @@ export function AudioPlayer({
               </Button>
             </a>
           )}
+          {hasTimestamps && showTranscript && (
+            <>
+              {onToggleAnswerSentences && (
+                <Button
+                  variant={showAnswerSentences ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={onToggleAnswerSentences}
+                  className="gap-1.5"
+                  title="下划线标出每道题的答案依据句"
+                >
+                  <Highlighter className="w-4 h-4" /> 答案句
+                </Button>
+              )}
+              {onToggleTranslation && (
+                <Button
+                  variant={showTranslation ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={onToggleTranslation}
+                  className="gap-1.5"
+                  title="显示/隐藏中文翻译"
+                >
+                  <Languages className="w-4 h-4" /> 翻译
+                </Button>
+              )}
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={locateCurrentSentence}
+                className="gap-1.5"
+                title="滚动到当前播放的句子"
+              >
+                <Crosshair className="w-4 h-4" /> 回到当前句
+              </Button>
+            </>
+          )}
+          {hasTimestamps && (
+            <Button
+              variant={wordMode ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setWordMode(!wordMode)}
+              className="gap-1.5"
+              title="开启后点击句子中的单词即可查词"
+            >
+              <BookSearch className="w-4 h-4" /> 查词模式
+            </Button>
+          )}
           {(vocabulary.length > 0 || goodSentences.length > 0) && (
             <Button
               variant={showAnalysis ? 'default' : 'outline'}
@@ -396,8 +628,103 @@ export function AudioPlayer({
           )}
         </div>
 
-        {/* 听力原文 —— 排版优化：段落分明、说话人标识 */}
-        {showTranscript && (
+        {/* 听力原文 —— 逐句时间戳版（精确到 0.1s 显示，0.01s 对齐） */}
+        {showTranscript && hasTimestamps && sentences && (
+          <div className="mt-4 p-4 rounded-lg bg-muted/40 border border-dashed">
+            <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 font-mono-tabular">
+                <FileText className="w-3.5 h-3.5" />
+                听力原文 TRANSCRIPT · {sentences.length} 句 · 点击时间戳跳转
+              </div>
+              {showAnswerSentences && (
+                <div className="text-[10px] text-muted-foreground font-mono-tabular flex items-center gap-1">
+                  <span className="inline-block w-6 h-0.5 bg-emerald-600/70 align-middle" /> 答案依据句
+                </div>
+              )}
+            </div>
+            <div
+              ref={sentenceListRef}
+              onScroll={handleSentenceListScroll}
+              className="text-sm leading-loose max-h-96 overflow-y-auto custom-scrollbar pr-2 space-y-0.5"
+            >
+              {sentences.map((s, i) => {
+                const isCurrent = i === currentSentenceIdx && isPlaying
+                const answerQs = answerSentenceMap.get(i)
+                const isAnswer = showAnswerSentences && !!answerQs
+                const speaker = splitSpeaker(s.en)
+                return (
+                  <div
+                    key={i}
+                    data-sentence-idx={i}
+                    className={`group flex items-start gap-2 rounded-md px-2 py-1 -mx-1 transition-colors scroll-mt-24 ${
+                      isCurrent
+                        ? 'bg-emerald-100/80 dark:bg-emerald-900/50 border-l-4 border-emerald-600'
+                        : isAnswer
+                          ? 'border-l-4 border-transparent hover:bg-muted/60'
+                          : 'border-l-4 border-transparent hover:bg-muted/60'
+                    }`}
+                  >
+                    {/* 时间戳 */}
+                    <button
+                      type="button"
+                      onClick={() => s.start !== undefined && seekTo(s.start)}
+                      className={`shrink-0 text-[10px] font-mono-tabular tabular-nums mt-1.5 px-1.5 py-0.5 rounded transition-all ${
+                        isCurrent
+                          ? 'bg-emerald-600 text-white shadow-sm'
+                          : 'bg-muted text-muted-foreground hover:bg-emerald-600 hover:text-white opacity-70 group-hover:opacity-100'
+                      }`}
+                      title={`跳到 ${formatTimePrecise(s.start)}`}
+                    >
+                      {formatTimePrecise(s.start)}
+                    </button>
+                    {/* 句子文本 + 翻译 */}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start gap-1.5 flex-wrap">
+                        {speaker.speaker && (
+                          <Badge
+                            variant="outline"
+                            className={`text-[9px] py-0 px-1 font-mono-tabular shrink-0 mt-1 ${
+                              speaker.speaker === 'M'
+                                ? 'bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-400 border-blue-300 dark:border-blue-800'
+                                : 'bg-pink-50 dark:bg-pink-950/30 text-pink-700 dark:text-pink-400 border-pink-300 dark:border-pink-800'
+                            }`}
+                          >
+                            {speaker.speaker === 'M' ? '👨 男声' : '👩 女声'}
+                          </Badge>
+                        )}
+                        <p
+                          className={`font-prose flex-1 min-w-0 ${
+                            isCurrent ? 'text-foreground font-semibold' : 'text-foreground/90'
+                          } ${isAnswer ? 'underline decoration-emerald-600/80 decoration-2 underline-offset-4' : ''}`}
+                        >
+                          {wordMode ? renderSentenceWords(speaker.text) : speaker.text}
+                        </p>
+                      </div>
+                      {showTranslation && s.cn && (
+                        <p className="text-xs text-muted-foreground mt-1 pl-1">{s.cn}</p>
+                      )}
+                      {isAnswer && answerQs && (
+                        <div className="flex gap-1 mt-1 flex-wrap">
+                          {answerQs.map((qn) => (
+                            <span
+                              key={qn}
+                              className="inline-flex items-center h-5 px-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold"
+                            >
+                              Q{qn} 答案句
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* 听力原文 —— 段落回退版（无逐句时间戳数据时） */}
+        {showTranscript && !hasTimestamps && (
           <div className="mt-4 p-4 rounded-lg bg-muted/40 border border-dashed">
             <div className="flex items-center gap-1.5 mb-3 text-xs font-semibold text-emerald-700 dark:text-emerald-400 font-mono-tabular">
               <FileText className="w-3.5 h-3.5" />
@@ -478,6 +805,53 @@ export function AudioPlayer({
           </div>
         )}
       </div>
+
+      {/* 查词弹窗 */}
+      <Dialog open={!!wordLookup} onOpenChange={(open) => !open && setWordLookup(null)}>
+        <DialogContent className="sm:max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <BookSearch className="w-5 h-5 text-emerald-600" />
+              查词：{wordLookup}
+            </DialogTitle>
+            <DialogDescription>
+              点击下方词典链接查询释义（在新标签页打开）。
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex flex-col gap-2">
+            {[
+              { name: '有道词典', url: `https://dict.youdao.com/result?word=${encodeURIComponent(wordLookup || '')}&lang=en` },
+              { name: 'Bing 词典', url: `https://www.bing.com/dict/search?q=${encodeURIComponent(wordLookup || '')}` },
+              { name: 'Cambridge 剑桥词典', url: `https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent((wordLookup || '').toLowerCase())}` },
+              { name: 'Google 翻译', url: `https://translate.google.com/?sl=en&tl=zh-CN&text=${encodeURIComponent(wordLookup || '')}&op=translate` },
+            ].map((d) => (
+              <a
+                key={d.name}
+                href={d.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between px-4 py-2.5 rounded-lg border hover:bg-accent hover:text-accent-foreground transition-colors text-sm"
+              >
+                <span>{d.name}</span>
+                <ExternalLink className="w-3.5 h-3.5 opacity-60" />
+              </a>
+            ))}
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              onClick={() => {
+                if (wordLookup) navigator.clipboard?.writeText(wordLookup).catch(() => {})
+              }}
+            >
+              复制单词
+            </Button>
+            <Button variant="outline" onClick={() => setWordLookup(null)}>
+              <X className="w-4 h-4" /> 关闭
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </Card>
   )
 }

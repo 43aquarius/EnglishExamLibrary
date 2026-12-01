@@ -38,7 +38,12 @@ import {
   CheckCircle2,
   Circle,
   BookMarked,
+  FileText,
+  ExternalLink,
+  EyeOff,
 } from 'lucide-react'
+import { findPdfsForExam } from '@/lib/real-exam-pdfs'
+import { Headphones as HeadphonesIcon } from 'lucide-react'
 
 type SectionKey = 'listening' | 'reading' | 'cloze' | 'matching' | 'translation' | 'writing'
 
@@ -220,6 +225,38 @@ export function ExamView() {
                 <Clock className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${isLowTime ? 'animate-pulse' : ''}`} />
                 {formatDuration(remaining)}
               </div>
+              {/* 真题 PDF 快速入口 */}
+              {(() => {
+                const pdfs = findPdfsForExam(
+                  currentExam.year,
+                  currentExam.season === 'June' ? 'June' : currentExam.season === 'December' ? 'December' : 'March',
+                  currentExam.setNumber,
+                )
+                const list = [
+                  pdfs.questions && { label: '真题', url: pdfs.questions.url, mb: pdfs.questions.sizeMB },
+                  pdfs.analysis && { label: '解析', url: pdfs.analysis.url, mb: pdfs.analysis.sizeMB },
+                  pdfs.combined && { label: '真题+答案', url: pdfs.combined.url, mb: pdfs.combined.sizeMB },
+                ].filter(Boolean) as { label: string; url: string; mb: number }[]
+                if (list.length === 0) return null
+                return (
+                  <div className="hidden md:flex items-center gap-1">
+                    {list.map((p) => (
+                      <a
+                        key={p.label}
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={`${p.label} PDF · ${p.mb}MB · 来自夸克网盘分享`}
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs border border-border hover:bg-accent hover:text-accent-foreground transition-colors"
+                      >
+                        <FileText className="w-3 h-3" />
+                        {p.label}
+                        <ExternalLink className="w-2.5 h-2.5 opacity-60" />
+                      </a>
+                    ))}
+                  </div>
+                )
+              })()}
               <div className="hidden sm:block">
                 <Button
                   variant={annotationMode ? 'default' : 'outline'}
@@ -468,7 +505,18 @@ export function ExamView() {
 // 听力 Section
 // ============================================================
 function ListeningSection() {
-  const { currentExam, showTranscript, toggleTranscript } = useExamStore()
+  const {
+    currentExam,
+    showTranscript,
+    toggleTranscript,
+    showQuestionStem,
+    toggleQuestionStem,
+    showTranslation,
+    toggleTranslation,
+    showAnswerSentences,
+    toggleAnswerSentences,
+    startIntensive,
+  } = useExamStore()
   if (!currentExam) return null
 
   return (
@@ -477,19 +525,65 @@ function ListeningSection() {
         icon={Headphones}
         title="听力理解"
         subtitle="PART I · LISTENING COMPREHENSION"
-        description="本部分包含短篇新闻、长对话和短文听力。请佩戴耳机，根据音频内容作答。可点击「查看原文」对照听力原文。"
+        description="本部分包含短篇新闻、长对话和短文听力。请佩戴耳机，根据音频内容作答。原文支持逐句时间戳跳转与播放同步高亮。"
       />
+
+      {/* 听力练习工具栏（参照 NanguaEnglish practice 页） */}
+      <div className="flex flex-wrap items-center gap-2 p-2.5 rounded-xl border bg-muted/30">
+        <Button
+          variant={showQuestionStem ? 'outline' : 'secondary'}
+          size="sm"
+          onClick={toggleQuestionStem}
+          className="gap-1.5"
+          title="隐藏题干后纯听音作答，交卷后在解析中查看"
+        >
+          <EyeOff className="w-4 h-4" />
+          {showQuestionStem ? '隐藏题干（纯听音）' : '题干已隐藏'}
+        </Button>
+        <Button
+          variant={showTranslation ? 'default' : 'outline'}
+          size="sm"
+          onClick={toggleTranslation}
+          className="gap-1.5"
+          title="显示题干与选项的中文翻译（适合精学模式）"
+        >
+          <Languages className="w-4 h-4" /> 翻译
+        </Button>
+        <div className="flex-1" />
+        <span className="text-[10px] text-muted-foreground font-mono-tabular hidden sm:block">
+          TIP · 原文区可开「答案句」定位每题依据
+        </span>
+      </div>
 
       {currentExam.listening.map((passage, idx) => (
         <div key={passage.id} className="space-y-3">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <Badge variant="outline" className="text-xs font-mono-tabular">
               SECTION {String.fromCharCode(65 + idx)}
             </Badge>
-            <h3 className="font-semibold text-sm sm:text-base">{passage.title}</h3>
+            <h3 className="font-semibold text-sm sm:text-base flex-1 min-w-0 truncate">{passage.title}</h3>
+            {passage.paperKey && (
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() =>
+                  startIntensive(
+                    currentExam.category === 'cet4' ? 'cet4' : 'cet6',
+                    passage.paperKey!,
+                    'full',
+                    passage.paperId,
+                  )
+                }
+                className="gap-1 text-emerald-700 dark:text-emerald-400"
+                title="逐句精听本段：挖空听写、逐句重听"
+              >
+                <HeadphonesIcon className="w-4 h-4" /> 转精学
+              </Button>
+            )}
           </div>
 
           <AudioPlayer
+            passageId={passage.id}
             audioUrl={passage.audioUrl}
             title={passage.title}
             transcript={passage.transcript}
@@ -498,12 +592,22 @@ function ListeningSection() {
             onToggleTranscript={() => toggleTranscript(passage.id)}
             vocabulary={passage.vocabulary}
             goodSentences={passage.goodSentences}
+            sentences={passage.sentences}
+            questions={passage.questions}
+            showTranslation={showTranslation}
+            showAnswerSentences={showAnswerSentences}
+            onToggleTranslation={toggleTranslation}
+            onToggleAnswerSentences={toggleAnswerSentences}
           />
 
           <div className="space-y-3">
-            {passage.questions.map((q) => (
-              <QuestionCard key={q.id} question={q} />
-            ))}
+            {passage.questions.map((q) =>
+              showQuestionStem ? (
+                <QuestionCard key={q.id} question={q} passageId={passage.id} />
+              ) : (
+                <QuestionCard key={q.id} question={{ ...q, stem: '（题干已隐藏 · 纯听音作答）', stemZh: undefined }} passageId={passage.id} />
+              ),
+            )}
           </div>
         </div>
       ))}

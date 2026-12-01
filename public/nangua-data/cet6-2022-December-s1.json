@@ -1,1 +1,1690 @@
-{"key":"cet6-2022-December-s1","papers":[{"id":"cet6-passage-202212-s1","exam":"cet6","scope":"section","category":"passage","categoryName":"听力篇章","title":"2022 年 12 月 · 第 1 套","duration":419.71,"questions":[{"num":9,"stem":"What did researchers discover about rats placed briefly in a stressful situation?","options":["The rate of their growth increased dramatically.","The growth of their new brain cells doubled.","They began to show signs of depression.","They began to get irritated and restless."],"stemZh":"研究人员在大鼠短暂处于压力环境后发现了什么？","optionsZh":["大鼠的生长速率出现了急剧攀升。","大鼠新脑细胞的生成量增加了一倍。","大鼠开始显现出抑郁症的早期迹象。","大鼠开始表现出烦躁与坐立难安。"],"answer":"B","analysis":"讲话者在阐释适度压力对大脑的积极效用时列举了实验数据，明确指出承受短暂压力数小时的大鼠“新脑细胞生长量翻倍”（doubled the growth of new brain cells）。B项与原文语义完全一致，为正确选项。A项偷换主干为全身生长速率；C、D项与实验中展现的认知强化效果背道而驰。","start":155.7,"answerSentenceIndices":[6]},{"num":10,"stem":"Why do people tend to have clearer memories of dangerous situations they have encountered?","options":["To avoid them in the future.","To warn others against them.","To make good sense of them.","To reflect on their causes."],"stemZh":"为什么人们对曾遭遇过的险境往往记忆更加深刻？","optionsZh":["为了在未来再度面对时成功避开。","为了向他人发出预警以防重蹈覆辙。","为了全面合理解释所遭遇的危机。","为了深入反思险境形成的根本诱因。"],"answer":"A","analysis":"讲话者从进化生物学角度分析记忆机制，指出动物与人类强化对险境的记忆，根本目的在于汲取教训并在未来规避同类危险（avoid them in the future）。A项精准契合这一进化解释，故选A。B、C、D项均未在生物机能解释中提及。","start":176,"answerSentenceIndices":[12,13,14]},{"num":11,"stem":"What do scientists believe chronic stress can do?","options":["Produce a surprising healing effect.","Weaken one's immunity in the long run.","Make people more susceptible to illness.","Provide protection against mental illnesses."],"stemZh":"科学家认为长期慢性压力会造成什么后果？","optionsZh":["产生令人惊叹的机体自我疗愈效果。","从长远来看彻底摧毁人体免疫系统。","让人体更容易遭受疾病的侵袭。","为抵御各类心理精神疾患提供庇护。"],"answer":"C","analysis":"文中在对比急性压力与慢性压力的影响时指出，长期持续的压力（chronic stress）会削弱抵抗力，导致机体“更容易罹患疾病”（more prone to illness）。选项C中的 susceptible to illness 与原文中的 prone to illness 构成核心同义替换，故选C。A、D项属于短期适度压力的益处；B项言过其实。","start":196.1,"answerSentenceIndices":[17]},{"num":12,"stem":"What does the speaker say is a common problem with managers?","options":["Placing their own interests over their staff's.","Being overwhelmed by their daily routines.","Lacking the ability to relate to their staff.","Spending too much time handling email."],"stemZh":"讲话者指出管理者普遍存在的一个通病是什么？","optionsZh":["习惯将个人私利置于员工利益之上。","经常被繁杂的日常事务搞得心力交瘁。","缺乏与下属建立共情与维系纽带的能力。","在处理电子邮件上耗费了过多的精力与时间。"],"answer":"D","analysis":"讲话者深刻剖析了当代管理困境，指出诸多管理者沉溺于收件箱管理，将其置于更为重要的人事管理之上（prioritize email management over people management / obsession with managing their inbox），本质上即在处理邮件上耗费了过度时间。D项准确抓住了这一核心症结，故选D。A、B、C项虽具有迷惑性，但偏离了邮件困境这一核心论题。","start":345.06,"answerSentenceIndices":[28,29]},{"num":13,"stem":"What may happen when managers ignore minor problems?","options":["Their leadership may be challenged.","Their companies may go bankrupt.","Unexpected events may occur.","Major problems may result."],"stemZh":"当管理者对细小问题视而不见时，可能会引发什么后果？","optionsZh":["其领导权威与威信可能遭受严峻挑战。","其所在的企业可能会陷入破产倒闭困境。","团队内部可能会接连发生意外变故。","细小纰漏最终可能会演变成严重的重大危机。"],"answer":"D","analysis":"原文阐述了疏忽管理带来的恶果：初期看似轻微的瑕疵（mild problems）若得不到及时干预，最终必将不可阻挡地升级转变为“重大问题或全面危机”（major problem or crisis）。选项D准确还原了“小问题酿成大祸”的因果演变，为正确答案。A、B项过度夸大，C项未切中要害。","start":363.6,"answerSentenceIndices":[30]},{"num":14,"stem":"What are leaders expected to do in pursuing their strategic goals?","options":["Keep an eye on their employees.","Motivate and inspire their team.","Sacrifice some of the immediate goals.","Have greater ambition in overall planning."],"stemZh":"领导者在带领团队追求战略目标的过程中被期望做到什么？","optionsZh":["时刻对员工的一举一动保持监督警惕。","充分调动团队士气并给予激励与鼓舞。","必要时果断牺牲掉一部分眼前利益目标。","在进行长远全局规划时展现更大的抱负。"],"answer":"B","analysis":"讲话者在界定领导核心职责时明确提到，领导者在聚焦长期战略规划时，首要责任在于“激励和鼓舞团队成员”（motivate and inspire their team）。B选项完全复现了原文的核心动宾搭配，故选B。A项监督员工偏向微观管理；C、D项均非原文针对战略目标提出的核心诉求。","start":381.4,"answerSentenceIndices":[31]},{"num":15,"stem":"How can a manager best avoid being distracted by email?","options":["Cultivate self-control.","Filter their email boxes.","Respond only after work.","Check only when necessary."],"stemZh":"管理者怎样才能最有效地避免被电子邮件过度分散注意力？","optionsZh":["锤炼并培养自身的自制力。","对个人电子邮箱进行严格分类过滤。","规定自己仅在下班时间之后回复邮件。","只有在万分紧急必要之时才查阅邮件。"],"answer":"A","analysis":"针对管理者频频被邮件打断的顽疾，讲话者给出的根本良方是“培养自控力”（cultivating self-control），随后提到的定时查收、关闭弹窗等技巧皆为锻炼自控力的具体衍生手段。选项A直击解决方案的本质，为正确选项。B、C、D项均属局部操作细节或片面臆断。","start":400.9,"answerSentenceIndices":[34,35]}],"sentences":[{"en":"Section B","cn":"B 节","start":0,"end":1.19},{"en":"Directions: In this section, you will hear two passages. At the end of each passage, you will hear some questions. Both the passage and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A) , B) , C) and D) . Then mark the corresponding letter on Answer Sheet 1 with a single line through the center.","cn":"考试说明：在这个部分，你将听到两段文章。在每段文章结尾你将听到三到四个问题。文章和问题都只读一遍。听到问题后，从 A、B、C、D 四个选项中选出最佳答案。然后在答题纸 1 的相应字母中间标上横线（涂满）。","start":1.2,"end":27.59},{"en":"Passage One","cn":"文章 一","start":27.6,"end":29.89},{"en":"Stress is often depicted as negative, but research shows that moderate amounts of it can be beneficial for your brain and your body.","cn":"压力通常被描述为消极的，但研究表明，适量的压力对你的大脑和身体都有好处。","start":29.9,"end":39.49},{"en":"First, the benefits for the brain.","cn":"首先，对大脑的好处。","start":39.5,"end":42.63},{"en":"Studies have shown that short periods of stress can actually bolster cognitive functioning.","cn":"研究表明，短期的压力实际上可以增强认知功能。","start":42.63,"end":48.89},{"en":"Researchers discovered that placing rats in a stressful situation for just a few hours doubled the growth of new brain cells.","cn":"研究人员发现，将老鼠置于压力环境中仅几个小时，新脑细胞的生长就会增加一倍。","start":48.9,"end":58.18},{"en":"The rats also did better on a memory test later on.","cn":"老鼠在随后的记忆测试中也表现得更好。","start":58.18,"end":62.94},{"en":"Scientists think the same thing happens in humans.","cn":"科学家认为同样的事情也发生在人类身上。","start":62.94,"end":67.69},{"en":"But how does stress improve memory?","cn":"但是压力是如何提高记忆力的呢？","start":67.7,"end":71.18},{"en":"It's simple.","cn":"这很简单。","start":71.18,"end":72.67},{"en":"When your brain cells multiply your memory can improve.","cn":"当你的脑细胞增加时，你的记忆力就会提高。","start":72.67,"end":77.09},{"en":"Viewed from a biological perspective, this makes sense, because animals that are better at remembering dangerous situations can avoid them in the future.","cn":"从生物学的角度来看，这是有道理的，因为动物更善于记住危险情况，在未来可以避开它们。","start":77.09,"end":87.39},{"en":"lf an animal encounters a predator and escapes, for example, it's important to remember where and when that encounter happened.","cn":"例如，如果一只动物遭遇了捕食者并逃脱了，记住遭遇发生的时间和地点是很重要的。","start":87.4,"end":96.83},{"en":"Experts assert that the same principle applies to humans.","cn":"专家们断言，同样的原则也适用于人类。","start":96.83,"end":101.19},{"en":"Now let's turn to how stress benefits the body.","cn":"现在让我们看看压力是如何对身体有益的。","start":101.2,"end":105.97},{"en":"This may come as a surprise to laymen, but experts say that stress can keep you from getting sick.","cn":"这可能会让外行人感到惊讶，但专家说，压力可以让你远离疾病。","start":105.97,"end":113.72},{"en":"Scientists concede that chronic stress can make you more prone to illness.","cn":"科学家承认，长期的压力会让你更容易生病。","start":113.72,"end":118.49000000000001},{"en":"But research shows that short periods of stress can actually provide some protection against getting sick because it increases your immune functioning.","cn":"但研究表明，短期的压力实际上可以提供一些预防疾病的保护，因为它可以增强你的免疫功能。","start":118.5,"end":129.69},{"en":"One study shows that rats that experienced brief stress had a surge of immune cell response, which makes the immune system better prepared to fight illness.","cn":"一项研究表明，经历短暂压力的老鼠的免疫细胞反应激增，这使得免疫系统更好地对抗疾病。","start":129.7,"end":141.19},{"en":"For humans, there is even evidence that experiencing stress before getting vaccinated could help make vaccines more effective.","cn":"对于人类来说，甚至有证据表明，在接种疫苗前经历压力有助于使疫苗更有效。","start":141.2,"end":150.99},{"en":"Questions 9 to 11 are based on the passage you have just heard.","cn":"问题 9 至问题 11 是基于你刚刚听到的这篇文章。","start":151,"end":155.69},{"en":"9. What did researchers discover about rats placed briefly in a stressful situation?","cn":"9. 研究人员把老鼠短暂地置于压力环境中，发现了什么？","start":155.7,"end":163.29},{"en":"10. Why do people tend to have clearer memories of dangerous situations they have encountered?","cn":"10. 为什么人们对他们遇到的危险情况有更清晰的记忆？","start":176,"end":183.29},{"en":"11. What do scientists believe chronic stress can do?","cn":"11. 科学家认为长期压力会造成什么后果？","start":196.1,"end":213.29},{"en":"Passage Two","cn":"文章 二","start":214.21,"end":216.29},{"en":"For many managers and people who work in leadership positions, dealing with emails is a dilemma.","cn":"对于许多经理和在领导岗位上工作的人来说，处理电子邮件是一件苦差事。","start":216.3,"end":223.32},{"en":"It's likely the\"unpredictable, uncontrollable, and ongoing nature of day-to-day email in terms of volume, importance, and urgency\" contributes to their levels of anxiety and to diminished leadership skills.","cn":"很可能是 “日常电子邮件在数量、重要性和紧迫性方面不可预测、不可控制和持续的性质” 导致了他们的焦虑水平和领导技能的下降。","start":223.32,"end":239.29},{"en":"That's because it's not unusual for many leaders to prioritize email management over people management.","cn":"这是因为许多领导者将电子邮件管理置于人员管理之上并不罕见。","start":239.3,"end":247.04},{"en":"An obsession with managing their inbox prevents them from dealing with their employees.","cn":"对管理收件箱的执念使他们无法与员工打交道。","start":247.04,"end":252.99},{"en":"As a result, they ignore the issues that might only be mild problems at first, until unfortunately, they inevitably transform into a major problem or crisis by virtue of neglect.","cn":"结果，他们忽视了那些一开始可能只是轻微问题的问题——不幸的是，由于忽视，它们不可避免地转变为大问题或危机。","start":253,"end":267.39},{"en":"As leaders, they are expected to motivate and inspire their team in pursuit of longer-term strategic goals and also less ambitiously but more practically, to monitor their daily output, to set clear expectations, and to give regular feedback.","cn":"作为领导，他们被期望在追求长期战略目标的同时激励和鼓舞团队，更务实地监控团队的日常产出，设定明确的期望，并定期给予反馈。","start":267.4,"end":287.59000000000003},{"en":"When presented with a choice between the appeal of their inbox and other more important activities, many sacrificed the latter Daily email demands have a negative impact on their goal progress.","cn":"当面对收件箱的吸引力和其他更重要的活动之间的选择时，许多人牺牲了后者，每日电子邮件的需求对他们的目标进度有负面影响。","start":287.6,"end":301.19},{"en":"This is because leaders must divert resources from other tasks to check, filter, and respond to emails.","cn":"这是因为领导者必须从其他任务中抽出资源来检查、过滤和回复电子邮件。","start":301.2,"end":309.99},{"en":"The solution is cultivating self-control, which is like a muscle.","cn":"解决办法就是培养自控力，就像肌肉一样。","start":310,"end":314.86},{"en":"lt can be strengthened or improved over time through exercise.","cn":"随着时间的推移，它可以通过锻炼得到加强或改善。","start":314.86,"end":319.89},{"en":"Some suggestions include: Making space in your diary for the only periods during which you'll be checking emails.","cn":"一些建议包括：在你的日记中只留出查看邮件的时间。","start":319.9,"end":328.68},{"en":"Setting a timer for yourself so you don't become distracted by your inbox for too long.","cn":"为自己设置一个计时器，这样你就不会被收件箱分心太久了。","start":328.68,"end":334.88},{"en":"Turning off email alerts so you're not interrupted by them.","cn":"关闭电子邮件提醒，这样你就不会被它们打扰。","start":334.88,"end":340.09000000000003},{"en":"Questions 12 to 15 are based on the passage you have just heard.","cn":"请根据听到的文章回答第 12-15 题。","start":340.1,"end":345.06},{"en":"12. What does the speaker say is a common problem with managers?","cn":"12. 发言者说经理们普遍存在的问题是什么？","start":345.06,"end":351.39},{"en":"13. What may happen when managers ignore minor problems?","cn":"13. 当管理者忽视小问题时会发生什么？","start":363.6,"end":371.29},{"en":"14. What are leaders expected to do in pursuing their strategic goals?","cn":"14. 在追求战略目标的过程中，领导者应该做些什么？","start":381.4,"end":389.29},{"en":"15. How can a manager best avoid being distracted by email?","cn":"15. 经理如何才能最好地避免被电子邮件分心？","start":400.9,"end":408.39}],"questionCount":7,"audioPath":"/static/cet6/cet6_2022_12_set1_passage.m4a"},{"id":"cet6-passage-202209-s1","exam":"cet6","scope":"section","category":"passage","categoryName":"听力篇章","title":"2022 年 09 月 · 第 1/2 套共用","duration":411.40999999999997,"questions":[{"num":9,"stem":"What has the new study found about children watching television?","options":["The more commercials they see, the more brands they get to know.","The more commercials they see, the more they adore celebrities.","The more television they watch, the fewer conflicts in the family.","The more television they watch, the greater their parents' stress."],"stemZh":"这项新研究关于看电视的儿童得出了什么结论？","optionsZh":["他们看到的广告越多，了解的品牌就越全面。","他们接触的商业广告越多，对名人的崇拜就越深。","他们看电视的时间越长，家庭内部的冲突就越少。","他们看电视的时间越长，父母感受到的压力就越大。"],"answer":"D","analysis":"短文首句指出，研究发现儿童看电视的时长与父母的心理压力水平呈现正相关（positive correlation），随后阐述看电视接触广告会诱发购买索求，进而加剧亲子矛盾与父母压力。选项 D 准确诠释了正相关的因果内涵，故为正确答案。","start":158.27,"answerSentenceIndices":[3]},{"num":10,"stem":"What are parents advised to do to reduce the impact of TV commercials?","options":["Inform children of the family's financial situation.","Shift children's attention to interesting activities.","Involve children in making purchasing decisions.","Help children understand advertising's intent."],"stemZh":"研究建议父母如何做以减轻电视广告带来的负面影响？","optionsZh":["如实告知孩子家庭目前的财务状况。","将孩子的注意力转移到其他有趣的活动上。","让孩子参与到家庭购物决策中来。","向孩子耐心解释商业广告的真实目的。"],"answer":"C","analysis":"研究人员提出，父母应在家庭消费决策中主动征求孩子的意见（seek input on decisions），倾听其对特定商品的看法，这种沟通方式能有效减少孩子的无理索求与父母的压力。选项 C 将 seek input 改写为 Involve children in making decisions，符合原意，故为正确答案。","start":178.14,"answerSentenceIndices":[14,15,16]},{"num":11,"stem":"What makes children particularly vulnerable to TV commercials?","options":["Their limited cognitive ability.","Their strong natural curiosity.","Their admiration for celebrities.","Their lack of social experience."],"stemZh":"是什么因素让儿童极易受到电视广告的影响？","optionsZh":["他们有限的认知理解能力。","他们与生俱来的强烈好奇心。","他们对明星名人的盲目崇拜。","他们缺乏足够的社会交往经验。"],"answer":"A","analysis":"文章末尾强调，儿童心智尚未成熟，缺乏充分辨识广告营销目的的认知能力（don't have the cognitive ability），因而极易被广告手段所诱导。选项 A 准确提炼了这一认知短板，故为正确答案。","start":198.06,"answerSentenceIndices":[21,22]},{"num":12,"stem":"What baffling phenomenon is discussed in the passage?","options":["Bad guys may do good deeds.","Bad guys may go unpunished.","Good guys may not always cooperate.","Good guys may get unfair treatment."],"stemZh":"短文中讨论了哪种令人费解的社会现象？","optionsZh":["坏人有时也会做出善良之举。","作恶之人可能始终未受惩罚。","好人之间并不总是保持合作。","好人有时反而会遭遇不公正对待。"],"answer":"D","analysis":"短文探讨了一种反直觉的社会现象：通常好人应当受到奖励，但现实中优秀的人反而会因其出色而遭受非难、批评甚至惩罚（punished or criticized）。这种反常待遇即为不公正对待（unfair treatment）。选项 D 精炼概括了这一匪夷所思的现象，故为正确答案。","start":342.96,"answerSentenceIndices":[32,33]},{"num":13,"stem":"How are we all judged, according to the passage?","options":["By what we do.","By fair evaluation.","In comparison with others.","In accordance with set standards."],"stemZh":"根据短文，所有人通常是以何种方式被评价的？","optionsZh":["依据个人实际做出的行为。","通过公正客观的综合评估。","在与他人的相互比较之中。","严格对照预先设立的标准。"],"answer":"C","analysis":"作者在剖析为何他人会打压优秀者时指出根本机制：“After all, we're all judged in comparison with others”（我们都是在与他人的对照比较中接受外界评判的）。选项 C 与原句完全吻合，故为正确答案。","start":362.42,"answerSentenceIndices":[39]},{"num":14,"stem":"What can a normal person do when faced with people who perform better?","options":["Learn from them earnestly.","Compete with them actively.","Leave them alone temporarily.","Cooperate with them sincerely."],"stemZh":"当面对表现更出色的人时，普通人会采取什么做法？","optionsZh":["虚心诚恳地向对方学习。","积极主动地与对方竞争。","暂时与对方保持一定距离。","真诚主动地与对方开展合作。"],"answer":"B","analysis":"短文设问普通人在面对更优秀同伴时的应对策略，列举的第一种方式就是积极参与竞争（actively compete）。选项 B 是对该表述的直接同义呈现，故为正确答案。","start":381.08,"answerSentenceIndices":[40,41,42]},{"num":15,"stem":"What may discourage people from performing good deeds?","options":["Being dismissed as hypocritical.","Not getting the reward they deserve.","Having to make too many sacrifices.","Being misunderstood by people around."],"stemZh":"什么因素可能会挫伤人们做好事的积极性？","optionsZh":["善行被他人贬斥为虚伪做作。","没有得到付出后应得的回报。","不得不做出过多的个人牺牲。","被身边的亲友产生无端误解。"],"answer":"A","analysis":"文章末尾指出，旁观者往往会恶意揣测行善者的动机，将善行贬低为幼稚或虚伪（dismissed as naive or hypocritical），此类非难最终会严重挫伤行善者的积极性。选项 A 准确抓住了这一核心阻碍因素，故为正确答案。","start":401.05,"answerSentenceIndices":[46,47,48]}],"sentences":[{"en":"Section B","cn":"B 节","start":1.14,"end":2.41},{"en":"Directions: In this section, you will hear two passages. At the end of each passage, you will hear some questions. Both the passage and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A) , B) , C) and D) . Then mark the corresponding letter on Answer Sheet 1 with a single line through the center.","cn":"考试说明：在这个部分，你将听到两段文章。在每段文章结尾你将听到三到四个问题。文章和问题都只读一遍。听到问题后，从 A、B、C、D 四个选项中选出最佳答案。然后在答题纸 1 的相应字母中间标上横线（涂满）。","start":2.41,"end":30.64},{"en":"Passage One","cn":"文章 一","start":30.64,"end":32.63},{"en":"A new study has found a positive correlation between how much television children watch and their parents' stress levels.","cn":"一项新的研究发现，孩子看电视的时间和父母的压力水平呈正相关。","start":32.63,"end":41.21},{"en":"Why?","cn":"为什么呢？","start":41.21,"end":41.95},{"en":"Because the more television kids watch, the more they're exposed to advertising.","cn":"因为孩子们看的电视越多，他们接触到的广告就越多。","start":41.95,"end":47.67},{"en":"The more advertising they see, the more likely they are to insist on purchasing items when they go with their parents to the store.","cn":"他们看到的广告越多，当他们和父母一起去商店时，他们就越有可能坚持购买物品。","start":47.67,"end":55.93},{"en":"This could generate conflict if the parents refuse.","cn":"如果父母拒绝，这可能会产生冲突。","start":55.93,"end":60},{"en":"All that, researchers say, can contribute to parents' overall stress levels.","cn":"研究人员说，所有这些都会导致父母的整体压力水平。","start":60,"end":65.78},{"en":"What's the solution?","cn":"有什么解决办法？","start":65.78,"end":67.54},{"en":"Perhaps the most obvious is curtailing screen time.","cn":"也许最明显的是缩短屏幕时间。","start":67.54,"end":71.59},{"en":"Commercial content is there for a reason: to elicit purchasing behavior, so parents might want to shut off the TV.","cn":"商业广告的存在是有原因的：引发人们的购买行为，所以父母可能想关掉电视。","start":71.59,"end":80.76},{"en":"Researchers can see that this is easier said than done. So they suggest another option.","cn":"研究人员可以看到，这说起来容易，做起来难。因此他们提出了另一个选择。","start":80.76,"end":87.21000000000001},{"en":"Parents can change how they talk to their kids about purchases.","cn":"父母可以改变他们和孩子谈论购物的方式。","start":87.21000000000001,"end":91.95},{"en":"The researchers suggest that parents seek input from their children on family purchasing decisions.","cn":"研究人员建议父母在家庭购买决策中寻求孩子的意见。","start":91.95,"end":98.43},{"en":"They shouldn't try to control all purchases.","cn":"他们不应该试图控制所有的购买行为。","start":98.43,"end":101.5},{"en":"Instead, parents might tell their children things like: I will listen to your advice on certain products or brands.","cn":"相反，父母应该告诉他们的孩子：我会听取你对某些产品或品牌的建议。","start":101.5,"end":109.72999999999999},{"en":"This type of communication, the researchers assert, can lead to children making fewer purchasing demands — that means less parents' stress.","cn":"研究人员断言，这种类型的交流可以让孩子提出更少的购买要求——这意味着父母的压力会更小。","start":109.72999999999999,"end":119.88},{"en":"However, the protective effect of this kind of communication diminishes with greater exposure to television.","cn":"然而，接触电视越多，这种交流的保护作用就越小。","start":119.88,"end":127.81},{"en":"This is because advertising aimed at children is especially persuasive.","cn":"这是因为针对儿童的广告极具说服力。","start":127.81,"end":133},{"en":"Advertisers use an assortment of tactics, such as bright colors, happy music, and celebrity endorsements to appeal to children.","cn":"广告商使用各种策略，例如鲜艳的颜色、欢快的音乐和名人代言以吸引儿童。","start":133,"end":142.72},{"en":"Plus, children don't have the cognitive ability to fully understand advertising's intent.","cn":"另外，儿童认知能力不足，不能完全理解广告的意图。","start":142.72,"end":149.71},{"en":"That makes them particularly vulnerable to advertisements.","cn":"这使他们特别容易受到广告的影响。","start":149.71,"end":154.24},{"en":"Questions 9 to 11 are based on the passage you have just heard.","cn":"请根据所听文章回答第 9-11 题。","start":154.24,"end":158.27},{"en":"Q 9: What has the new study found about children watching television?","cn":"问题 9：关于儿童看电视的行为，新的研究发现了什么？","start":158.27,"end":178.14},{"en":"Q 10: What are parents advised to do to reduce the impact of TV commercials?","cn":"问题 10：建议父母做些什么来减少电视广告的影响？","start":178.14,"end":198.06},{"en":"Q 11: What makes children particularly vulnerable to TV commercials?","cn":"问题 11：是什么让儿童特别容易受到电视广告的影响？","start":198.06,"end":217.52},{"en":"Passage Two","cn":"文章 二","start":217.52,"end":220.02},{"en":"Everyone is supposed to cheer for good guys, and we should only punish the bad guys.","cn":"每个人都应该为好人喝彩，而我们只应惩罚坏人。","start":220.02,"end":225.05},{"en":"But that's not what we always do.","cn":"但这并不是我们一贯的做法。","start":225.05,"end":227.62},{"en":"Most of the time, we do indeed reward good people.","cn":"大多数时候，我们确实会奖励好人。","start":227.62,"end":231.72},{"en":"We also often punish people who harm others, or who aren't good team players.","cn":"我们也经常惩罚那些伤害他人的人，或者那些不善于团队合作的人。","start":231.72,"end":238.3},{"en":"But sometimes the good guys also get punished or criticized, specifically because they are so good.","cn":"但有时好人也会受到惩罚或批评，尤其是当他们太好的时候。","start":238.3,"end":246.74},{"en":"This seems baffling because it's detrimental to group cooperation.","cn":"这似乎令人费解，因为这不利于团体合作。","start":246.74,"end":252.15},{"en":"However, the phenomenon has been discovered in multiple fields, and it has been found in every society.","cn":"然而，这种现象已经在多个领域被发现，而且在每个社会都有。","start":252.15,"end":259.61},{"en":"Why does this happen?","cn":"为什么会出现这种情况？","start":259.61,"end":261.16},{"en":"Research suggests a simple reason.","cn":"研究表明，原因很简单。","start":261.16,"end":263.8},{"en":"When one person looks really good, others look bad by comparison.","cn":"当一个人看起来很好的时候，相比之下，其他人看起来很糟糕。","start":263.8,"end":268.77},{"en":"Those others then have an incentive in stopping that person from looking good, especially if they can't or won't compete.","cn":"然后，其他人就有动力阻止那个人看起来不错，尤其是如果他们不能或不愿竞争的话。","start":268.77,"end":278.15999999999997},{"en":"After all, we're all judged in comparison with others.","cn":"毕竟，我们都是在与他人的比较中被评判的。","start":278.15999999999997,"end":282.08},{"en":"When faced with someone better, what can a normal person do?","cn":"面对更好的人，一个正常人能做什么？","start":282.08,"end":286.43},{"en":"One option is to actively compete.","cn":"一种选择是积极竞争。","start":286.43,"end":289.64},{"en":"A second option is to bring that person down.","cn":"第二种选择是把这个人拉下马。","start":289.64,"end":292.76},{"en":"That is to suppress their cooperation or work ethic, infer selfish motives for their actions or imply real or imagined hypocrisy.","cn":"那就是打压他们的团队协作或职业道德，推断他们行为的自私动机，或暗示真实或想象中的虚伪。","start":292.76,"end":303.16},{"en":"Other tactics include attacking them on unrelated dimensions or punishing them outright.","cn":"其他策略包括在不相关的方面攻击他们或直接惩罚他们。","start":303.16,"end":310.2},{"en":"Why does this matter?","cn":"为什么这很重要？","start":310.2,"end":311.68},{"en":"Critics often attack the motives of people who protect the environment, donate money, or work too hard.","cn":"批评家经常攻击那些保护环境、捐钱或工作过于努力的人的动机。","start":311.68,"end":320},{"en":"Such good deeds are dismissed as naive or hypocritical by those who do not perform those deeds.","cn":"这种善举被那些不做这些事的人斥为幼稚或虚伪。","start":320,"end":327.67},{"en":"This criticism may ultimately discourage people from doing good deeds, so it's important to recognize these attacks for what they are.","cn":"这种批评最终可能会使人们不愿行善，所以认识到这些攻击的本质是很重要的。","start":327.67,"end":338.49},{"en":"Questions 12 to 15 are based on the passage you have just heard.","cn":"请根据听到的文章回答第 12-15 题。","start":338.49,"end":342.96},{"en":"Q 12: What baffling phenomenon is discussed in the passage?","cn":"问题 12：文章中讨论了什么令人困惑的现象？","start":342.96,"end":362.42},{"en":"Q 13: How are we all judged according to the passage?","cn":"问题 13：根据文章所述，我们是如何被评判的？","start":362.42,"end":381.08},{"en":"Q 14: What can a normal person do when faced with people who perform better?","cn":"问题 14：面对表现更好的人，一个正常人能做什么？","start":381.08,"end":401.05},{"en":"Q 15: What may discourage people from performing good deeds?","cn":"问题 15：什么可能会阻止人们做好事？","start":401.05,"end":411.40999999999997}],"questionCount":7,"audioPath":"/static/cet6/cet6_2022_09_set1_passage.m4a"},{"id":"cet6-lecture-202212-s1","exam":"cet6","scope":"section","category":"lecture","categoryName":"讲座 / 谈话","title":"2022 年 12 月 · 第 1 套","duration":782.24,"questions":[{"num":16,"stem":"What does the speaker say a team of marketing professors has studied?","options":["The key to increasing healthy food supply.","The best way to improve marketing research.","The impact of advertisements on consumption.","The importance of the appearance of food."],"stemZh":"讲话者提到营销学教授团队主要研究了什么课题？","optionsZh":["增加健康食品市场供给的核心关键。","改进与优化市场营销研究的最佳途径。","商业广告对大众消费行为模式的冲击。","食品外观呈现对消费选择的重要影响。"],"answer":"D","analysis":"讲座开门见山指出，跨界营销学研究的核心切入点是食物的视觉特征（visual aspect of food / appearance of food）及其对人们食品选择的决定性影响。选项D将 visual aspect 同义转化为 appearance，精准对应研究主题，故选D。A、B、C项偏离了讲座关于“食物外观美学”的核心聚焦点。","start":234.3,"answerSentenceIndices":[6,7]},{"num":17,"stem":"How have medical professionals tried to fight obesity?","options":["By focusing on the nutrients in different foods.","By emphasizing the diversity of food.","By stressing pleasing aesthetics of food.","By winning the support of marketing professors."],"stemZh":"医疗专业人士以往是如何尝试抗击肥胖蔓延的？","optionsZh":["侧重强调与解析各类食物所含的营养成分。","大力倡导并强调日常食物摄入的多样性。","重点突出食物所能带来的令人愉悦的美感。","积极争取营销学学者与专家的学术支持。"],"answer":"A","analysis":"讲话者回顾以往传统医疗方案时指出，医学界长期以来依赖于向公众宣讲食物的微观营养成分（focusing on the nutrients found in different foods），如剖析热量、糖分和脂肪，但这种理性说教成效有限。选项A与原文陈述完全契合，为正确答案。C项是营销学派提出的新思路而非医学界的传统做法。","start":253.6,"answerSentenceIndices":[14,15]},{"num":18,"stem":"What can other companies learn from the example of the carrot promotion campaign?","options":["They can attract customers with the healthy qualities of their products.","They can boost sales of healthy foods by making them visually appealing.","They can turn to marketing professors for advice.","They can rely on advertising for sales promotion."],"stemZh":"其他企业可以从胡萝卜营销推广案例中借鉴到什么经验？","optionsZh":["紧扣产品的天然健康特质来吸引目标客群。","通过增强视觉诱人美感来大幅拉动健康食品销量。","在产品滞销时主动寻求营销学教授的专业指导。","全面依赖高密度广告轰炸来实现产品促销。"],"answer":"B","analysis":"案例说明胡萝卜推广活动打破了传统“说教其富含营养”的套路，转而强化其鲜艳亮丽的橙色与清脆口感等视觉感官美感，实现了销量大涨。研究人员据此倡议，其他健康食品企业亦可借鉴该策略，通过营造视觉吸引力（making them visually appealing / attractive）来拉动销售增长（boost / bolster sales）。故选B。A项正是胡萝卜推广案例特意避开的传统无效做法。","start":272.3,"answerSentenceIndices":[25]},{"num":19,"stem":"What does the speaker say about the cleaning products industry in recent years?","options":["It has witnessed a spectacular surge in demand.","It has met much criticism from environmentalists.","It has seen more small businesses offering environment-friendly products.","It has experienced increasingly fierce competition among global companies."],"stemZh":"讲话者指出近年来家居清洁用品行业呈现出怎样的发展态势？","optionsZh":["市场对各类清洁产品的总需求量呈现爆发式增长。","行业整体生产模式遭遇了环保主义者的尖锐批评。","涌现出越来越多推出主打环保概念产品的小微企业。","跨国大型巨头企业之间的市场竞争愈发白热化。"],"answer":"C","analysis":"讲话者在梳理清洁行业格局演变时强调，尽管传统跨国巨头依然庞大，但近年来显著的新趋势是环保型小微企业如雨后春笋般激增（witnessed a surge in the number of small businesses... offering more environment-friendly cleaning products）。选项C与原文描述完全一致，为正确答案。A项泛化为整体需求激增；B、D项在文中均无依据。","start":454.6,"answerSentenceIndices":[34]},{"num":20,"stem":"Why are newly developed cleaning products selling well?","options":["Consumers now know much more about technology.","Their mass production has sharply reduced the price.","Consumers tend to favor all that is novel.","Their quality has been greatly improved."],"stemZh":"为什么这些新研发的清洁产品能够持续畅销？","optionsZh":["消费者如今对科学技术的认知与理解大为增进。","规模化量产使得此类产品的零售价格大幅下调。","当代消费者普遍对一切新奇前沿事物盲目追捧。","新产品的整体清洁工艺与质量较以往有了质的飞跃。"],"answer":"A","analysis":"讲话者分析新产品热销的三大归因时着重阐述了第三点：公众的科技素养与认知广度空前提升（knowledge about technology has never been greater），不再怀疑仅用水与专利布料能达到去污杀菌效果。选项A准确对应了这一消费者心理转变，为正确选项。B、C、D项在文中均未被列为促成热销的论据。","start":473.6,"answerSentenceIndices":[37,38]},{"num":21,"stem":"What are some customers doing to help promote non-traditional cleaning products?","options":["Purchasing only this kind of products for home cleaning.","Writing positive comments about them on social media.","Demonstrating on TV how effective these products are.","Telling one another about their incomparable virtues."],"stemZh":"一些消费者正在通过什么方式助力推广非传统清洁产品？","optionsZh":["在家庭日常清洁中彻底只采购此类环保产品。","在社交媒体平台上公开发表称赞产品的正面评价。","亲自登上电视节目现场演示此类产品的神奇功效。","走街串巷向邻里亲友口口相传其无与伦比的优势。"],"answer":"B","analysis":"原文指出这类新创品牌很少做传统硬广，其强劲增长很大程度上得益于消费者的自发安利——在社交平台上跟帖留言盛赞产品优点（leaving threads of comments on social media, praising their virtues）。选项B中 writing positive comments 完美重合原文 praising their virtues，故选B。C项把大众看的电视家务节目与普通消费者的行为相混淆。","start":491.7,"answerSentenceIndices":[43]},{"num":22,"stem":"What problem might be caused by the growing piles of coins in fountains?","options":["Increasing cleaners' workload.","Blocking the fountains' works.","Breaking a time-honored ritual.","Polluting the fountains' water."],"stemZh":"喷泉水池中越积越多的硬币可能会造成什么隐患？","optionsZh":["极大加重环卫清洁工人的日常劳动作业负担。","导致喷泉底部的机械运转循环系统发生堵塞。","彻底破坏向水池许愿这一历经久远的传统仪式。","严重腐蚀并污染喷泉内部循环的整体水质。"],"answer":"B","analysis":"讲话者引出喷泉硬币清理话题时指出，如果放任投掷的硬币日积月累，大量金属硬币将“卡死并堵塞喷泉的机械运转系统”（clog up the fountain's works）。选项B中的 blocking 与原文动词短语 clog up 构成精准替换，故选B。A、C、D项均属凭空臆造的非直接因果项。","start":700.4,"answerSentenceIndices":[54,55]},{"num":23,"stem":"What does the speaker say about the coins collected from New York City's park fountains?","options":["They are occasionally retrieved by curious tourists.","They are regularly donated to charity organizations.","They are mostly used for the fountains' maintenance.","They are usually used as wages for fountain cleaners."],"stemZh":"关于从纽约市公园喷泉中打捞上来的硬币，讲话者谈到了什么？","optionsZh":["它们偶有散落，常被好奇的观光游客悄悄捞走。","它们会被市政部门定期全额捐赠给慈善救助机构。","它们绝大部分被重新投入用于喷泉自身的维护修缮。","它们通常作为额外劳务津贴直接发放给清洁工。"],"answer":"C","analysis":"讲话者以纽约市公共公园喷泉为例，说明官方定期清捞出的硬币主要去向是直接用于支持喷泉本身的维护保养（fountain's maintenance itself）。C选项如实再现了这一资金流向，为正确选项。A项偷换概念（私自捞钱的是本地有投机头脑的人而非游客）；B项混淆了后文迪士尼喷泉的做法；D项与文意不符。","start":720.3,"answerSentenceIndices":[58]},{"num":24,"stem":"What do we learn about the money collected from Rome's Trevi fountain?","options":["It is invested in a series of businesses.","It is used exclusively for its maintenance.","It is used to run a supermarket for the needy.","It is estimated to be about $ 40,000 a month."],"stemZh":"关于从罗马特莱维喷泉打捞出的钱款，我们可以了解到什么？","optionsZh":["这笔资金被用于投资兴办一系列商业盈利项目。","这笔资金被严格专款专用于喷泉本体的修缮维护。","这笔资金被用于资助运营一家扶助弱势群体的平价超市。","据官方估算该喷泉每月被打捞出的款项约合4万美元。"],"answer":"C","analysis":"讲话者介绍世界著名的罗马特莱维喷泉（少女喷泉）时透露，由于游客如织，官方每晚组织清捞，打捞出的巨额款项绝大部分被专款拨付给一家面向困难群众的救济超市（running a supermarket for the needy）。选项C原词重现，为正确答案。D项张冠李戴（原文为每天近4000美元，而非每月4万美元）。","start":741,"answerSentenceIndices":[65]},{"num":25,"stem":"What does the speaker say about Thomas Morgan?","options":["He was arrested for stealing money from four fountain cleaners.","He was sentenced to 34 years' imprisonment.","He collected rare coins from around the world.","He stole a lot of money from a fountain with a magnetic stick."],"stemZh":"讲话者关于托马斯·摩根（Thomas Morgan）讲述了什么？","optionsZh":["他因从四名喷泉清洁工手中盗窃财物而遭到逮捕。","他因长期盗窃公共财物被法院判处了34年监禁。","他多年来痴迷于收集散落于世界各地的珍稀硬币。","他曾长期利用一根带磁性的长杆从喷泉中偷盗大量钱款。"],"answer":"D","analysis":"讲话者在列举喷泉盗窃奇闻时提到托马斯·摩根，指出他在长达34年的作案跨度中，利用一根吸铁石长杆（magnetic stick）源源不断从水池中打捞偷窃了数千美元硬币（fished out thousands of dollars in change）。D项精准概括了其作案手段与事实，故选D。B项把34年的作案时长曲解为刑期，A项把2005年抓捕四名涉案清洁工的独立事件与摩根案杂糅在一起，均为干扰项。","start":761,"answerSentenceIndices":[69]}],"sentences":[{"en":"Section C","cn":"C 节","start":0,"end":1.34},{"en":"Directions: In this section, you will hear three recordings of lectures or talks followed by three or four questions. The recordings will be played only once. After you hear a question, you must choose the best answer from the four choices marked A) , B) , C) and D) . Then mark the corresponding letter on Answer Sheet 1 with a single line through the center.","cn":"考试说明：在这一部分，你将听到三段演讲或者谈话录音，之后有三到四个问题。每段录音只读一遍。听到问题后从 A、B、C、D 四个选项中选出最佳答案。然后在答题纸 1 上相应的字母中间划上横线（涂满）。","start":1.34,"end":25.99},{"en":"Recording One","cn":"录音 一","start":26,"end":28.19},{"en":"In last week's lecture, we talked about the problems caused by poor eating habits, focusing on how medical professionals are trying to solve these problems.","cn":"在上周的讲座中，我们讨论了不良饮食习惯导致的问题，重点是医学专业人士如何试图解决这些问题。","start":28.2,"end":38.49},{"en":"Today we'll continue with the topic, but focus on research from a different field — marketing.","cn":"今天我们将继续讨论这个话题，但将重点放在一个不同领域的研究——市场营销。","start":38.5,"end":46.49},{"en":"Now, what can marketing tell us about improving nutrition?","cn":"关于改善营养，市场营销能告诉我们什么？","start":46.49,"end":50.89},{"en":"Well, a team of marketing professors has studied the importance of the visual aspect of food and how that influences food choices.","cn":"一个市场营销学教授团队研究了食物视觉方面的重要性，以及它是如何影响食物选择的。","start":50.9,"end":60.49},{"en":"Those marketing experts assert that the impact of the appearance of food is greater than we might presume, and might hold the key to encouraging better eating.","cn":"这些营销专家断言，食物外观的影响比我们想象的要大，而且可能是鼓励人们更好饮食的关键。","start":60.49,"end":71.39},{"en":"So how important is the appearance of food?","cn":"那么，食物的外观有多重要呢？","start":71.4,"end":75.92},{"en":"Research shows that just seen an appealing photograph of a hamburger in an advertisement, for example, can cause individuals to imagine the taste or smell of that hamburger.","cn":"例如，研究表明，只要在广告中看到一张吸引人的汉堡照片，就能让人想象出汉堡的味道或气味。","start":75.93,"end":88.49},{"en":"This can make them more likely to purchase and consume it.","cn":"这可以让他们更有可能购买和消费它。","start":88.5,"end":92.89},{"en":"Of course, that's the point of advertisements. So isn't that a good thing?","cn":"当然，这就是广告的意义所在。这难道不是一件好事吗？","start":92.9,"end":98.99000000000001},{"en":"Well, the marketing professors argued that this is actually a problem, because the combination of pleasing aesthetics of and easy access to unhealthy foods, such as hamburgers and pizza, may be contributing to a worldwide health crisis.","cn":"嗯，营销学教授认为这实际上是一个问题，因为令人愉悦的美学和容易获得的不健康食品，如汉堡和披萨，可能会导致全球健康危机。","start":99,"end":115.69},{"en":"In fact, statistics show that 39% of all adults in the world weigh too much and another 13% are obese.","cn":"事实上，统计数据显示，世界上 39% 的成年人体重过重，另有 13% 的人肥胖。","start":115.7,"end":126.69},{"en":"Now as we discussed last time, medical professionals have tried to fight the obesity epidemic by focusing on the nutrients found in different foods, emphasizing things like carbohydrate, fat, sugar and calorie content.","cn":"如我们上次讨论的，医学专业人士试图通过关注不同食物中的营养成分来对抗肥胖，强调碳水化合物，脂肪，糖和卡路里含量。","start":126.7,"end":142.99},{"en":"But they've had limited success.","cn":"但他们取得的成果有限。","start":143,"end":145.8},{"en":"The marketing professors believe that the real solution to obesity is making food look appealing and focusing on the pleasure of both looking at and eating that food.","cn":"营销教授们认为，解决肥胖问题的真正方法是使食物看起来诱人，并专注于观看和食用食物的愉悦。","start":145.8,"end":158.29},{"en":"That pleasure can be used as a tool to promote healthy food choices.","cn":"这种快乐可以作为促进健康食品选择的工具。","start":158.3,"end":163.79},{"en":"In fact, the research done by the team showed that associating healthy food with pleasant images, experiences and emotions led to greater interest in purchasing or eating it.","cn":"事实上，该团队的研究表明，将健康食品与愉快的图像、经历和情绪联系起来，会让人更有兴趣购买或食用它。","start":163.79,"end":177.59},{"en":"This is a better strategy, they claim, than reminding consumers that a certain food is good for them.","cn":"他们声称，这是一个比提醒消费者某种食物对他们有好处更好的策略。","start":177.6,"end":184.59},{"en":"But are they right?","cn":"但他们是对的吗？","start":184.6,"end":187.19},{"en":"Well, the researchers cited a marketing campaign designed to reverse the sales decline of carrots.","cn":"研究人员引用了一项旨在扭转胡萝卜销量下降趋势的营销活动。","start":187.19,"end":193.71},{"en":"The campaign didn't emphasize the carrots' healthy qualities, but embraced their beauty and the pleasure derived from eating them.","cn":"这个宣传活动没有强调胡萝卜的健康特性，而是强调它们的美丽和食用所带来的愉悦感。","start":193.71,"end":203.09},{"en":"For example, the ads focused on the bright, beautiful orange color and crisp texture of the carrots.","cn":"例如，广告集中在胡萝卜明亮、美丽的橙色和脆脆的质地上。","start":203.1,"end":210.88},{"en":"The campaign led to an impressive increase in product sales of more than 10%.","cn":"该活动使产品销量惊人地增长了 10% 以上。","start":210.88,"end":217.09},{"en":"The researchers believe that other companies could bolster sales of healthy foods with similar ads — depicting their products as attractive and a source of pleasure.","cn":"研究人员认为，其他公司也可以通过类似的广告来促进健康食品的销售——将他们的产品描述为具有吸引力和快乐的来源。","start":217.1,"end":229.09},{"en":"Questions 16 to 18 are based on the recording you have just heard.","cn":"请根据所听录音回答第 16-18 题。","start":229.1,"end":234.29},{"en":"16. What does the speaker say a team of marketing professors has studied?","cn":"16. 发言者说一组营销学教授研究了什么？","start":234.3,"end":241.59},{"en":"17. How have medical professionals tried to fight obesity?","cn":"17. 医学专家是如何对抗肥胖的？","start":253.6,"end":260.59},{"en":"18. What can other companies learn from the example of the carrot promotion campaign?","cn":"18. 其他公司能从胡萝卜促销活动中学到什么？","start":272.3,"end":281.79},{"en":"Recording Two","cn":"录音 二","start":292.08,"end":294.39},{"en":"The household cleaning products industry really began to take off in the 1950s.","cn":"家庭清洁产品行业在 20 世纪 50 年代真正开始腾飞。","start":294.4,"end":300.69},{"en":"Prior to that resourceful housewives, who had grown up in a less prosperous era, relied on substances that they used in their kitchens such as vinegar used to clean windows.","cn":"在此之前，那些在不太繁荣时代长大的足智多谋的家庭主妇们依赖于他们在厨房中使用的东西，比如用来清洗窗户的醋。","start":300.7,"end":313.19},{"en":"Today, the household cleaning products industry is worth billions of dollars a year and is dominated by large global companies.","cn":"如今，家庭清洁产品行业每年价值数十亿美元，由大型全球公司主导。","start":313.2,"end":322.59},{"en":"In recent years, however, many countries have witnessed a surge in the number of small businesses and companies offering more environment-friendly cleaning products, and they're doing good business, too.","cn":"然而，近年来，许多国家的小企业和公司数量激增，他们提供更环保的清洁产品，生意也很好。","start":322.6,"end":336.69},{"en":"One reason for this is that consumers are becoming more aware of environment and sustainability issues.","cn":"这其中的一个原因是消费者对环境和可持续发展问题越来越关注。","start":336.7,"end":343.89},{"en":"They also want to make their home a safe place, free from toxic chemicals.","cn":"他们还希望自己的家成为一个没有有毒化学品的安全场所。","start":343.9,"end":349.99},{"en":"The third reason is people's awareness of a knowledge about technology has never been greater.","cn":"第三个原因是人们对技术知识的认识从未如此广泛。","start":350,"end":357.79},{"en":"In the past, people might have been skeptical of a new product claimed to be able to achieve amazing cleaning results, but they now have faith in technology's ability to do what was once thought impossible.","cn":"过去，人们可能对一种声称能够达到惊人清洁效果的新产品持怀疑态度，但现在他们相信技术能够实现曾经被认为是不可能的事情。","start":357.8,"end":372.69},{"en":"There is perhaps no better example of this than a patented cloth sold by one company, which remarkably uses only water rather than traditional cleaning products.","cn":"也许没有比这个公司所售的一种专利布更好的例子了，它令人惊讶地只使用水而不是传统的清洁产品。","start":372.7,"end":384.19},{"en":"The company claims its cloth lifts, traps and removes dirt and bacteria.","cn":"该公司声称，其布能够吸附、捕获并去除污垢和细菌。","start":384.2,"end":390.79},{"en":"And considering that people don't see these products in shops, or advertised on TV or in the press, it has been a pretty steep rise.","cn":"考虑到人们在商店、电视或报纸上看不到这些产品的广告，这算是一个相当陡峭的上升。","start":390.8,"end":400.69},{"en":"Many of the people behind these companies began testing the viability of their products by selling them at local markets.","cn":"许多这些公司背后的人通过在当地市场出售他们的产品来测试其可行性。","start":400.7,"end":408.69},{"en":"Then, in many cases, customers are doing the marketing for these products by leaving threads of comments on social media, praising their virtues.","cn":"然后，在许多情况下，顾客通过在社交媒体上留下评论，赞扬这些产品的优点，为这些产品进行营销。","start":408.7,"end":419.19},{"en":"There are also TV shows and books dedicated to maintaining home tidiness and cleanliness and the benefits of having a clean home.","cn":"还有一些电视节目和书籍专门讲述保持家庭整洁和清洁的好处以及拥有一个干净的家。","start":419.2,"end":429.79},{"en":"Having a safe and clean home might be one thing people feel they can control in an increasingly out-of-control world.","cn":"在这个日益失控的世界里，拥有一个安全、干净的家可能是人们觉得自己可以控制的一件事。","start":429.8,"end":438.49},{"en":"And there are social media celebrities.","cn":"还有一些社交媒体名人（的影响）。","start":438.5,"end":441.59},{"en":"One woman in Britain has become a social media sensation with more than two million followers for her cleaning tips page.","cn":"英国的一位女士凭借她的清洁贴士页面成为了社交媒体上的名人，拥有超过两百万粉丝。","start":441.6,"end":449.59},{"en":"Questions 19 to 21 are based on the recording you have just heard.","cn":"请根据所听录音回答第 19-21 题。","start":449.6,"end":454.59000000000003},{"en":"19. What does the speaker say about the cleaning products industry in recent years?","cn":"19. 发言者对近年来的清洁用品行业有何评价？","start":454.6,"end":462.59000000000003},{"en":"20. Why are newly developed cleaning products selling well?","cn":"20. 为什么新开发的清洁产品畅销？","start":473.6,"end":479.59000000000003},{"en":"21. What are some customers doing to help promote non-traditional cleaning products?","cn":"21. 一些客户正在做什么来帮助推广非传统清洁产品？","start":491.7,"end":499.59},{"en":"Recording Three","cn":"录音 三","start":511.54,"end":513.49},{"en":"Throwing spare change into a fountain is a time-honored ritual: throw a penny into the water, and your wish might come true.","cn":"向喷泉中扔零钱是一个历史悠久的传统：把一枚硬币扔进水中，你的愿望可能就会实现。","start":513.5,"end":522.53},{"en":"But all that money has to go somewhere.","cn":"但是所有这些钱都得去往某个地方。","start":522.53,"end":525.04},{"en":"Otherwise, the growing piles of pennies, quarters and euros could clog up the fountain's works.","cn":"否则，越来越多的硬币、角币和欧元可能会堵塞喷泉的机械装置。","start":525.04,"end":531.76},{"en":"Today, I'm going to talk about where all the coins go.","cn":"今天，我要谈谈所有这些硬币去了哪里。","start":531.76,"end":536.09},{"en":"Well, the coins collected can go to all sorts of different places —from fountain maintenance to charity or public service.","cn":"好吧，收集到的硬币可以用于各种不同的地方——从喷泉维护到慈善或公共服务。","start":536.1,"end":544.59},{"en":"In New York City, for example, coins collected from fountains in public parks often go towards the fountains' maintenance itself, though entrepreneurs who don't mind getting their hands wet often get to it first.","cn":"例如，在纽约市，从公共公园喷泉中收集到的硬币通常用于喷泉本身的维护，尽管不介意弄湿手的企业家们通常会先动手。","start":544.59,"end":558.96},{"en":"There are over 50 beautiful, decorative display fountains in New York City parks.","cn":"纽约市公园内有 50 多个美丽的装饰性喷泉。","start":558.96,"end":564.96},{"en":"They are cleaned by the parks' staff every few weeks.","cn":"他们每隔几周就会被公园员工清洗。","start":564.96,"end":568.79},{"en":"But most of the coins have already been removed by entrepreneurial New Yorkers and there is not a significant amount left to be collected.","cn":"但是大部分硬币已经被有创业精神的纽约人取走了，剩下的收集到的数量并不多。","start":568.8,"end":577.99},{"en":"Other cities, though, can pull in a much more serious haul.","cn":"然而，其他城市的收益可能会更为可观。","start":578,"end":582.81},{"en":"Take for example, Rome's famous Trevi fountain: for hundreds of years, visitors have thrown coins over their shoulder into the fountain to ensure that they will return.","cn":"以罗马著名的特莱维喷泉为例：数百年来，游客们一直在把硬币抛到喷泉中，希望这样可以保佑他们实现某个心愿。","start":582.81,"end":595.17},{"en":"So many tourists toss in coins that Roman officials have the fountain cleaned every night, reportedly getting as much as $4,000 in loose change from around the world each day.","cn":"游客扔进的硬币如此之多，以至于罗马官员每天晚上都要清洗喷泉，据报道每天能收集来自世界各地的零钱高达 4000 美元。","start":595.17,"end":608.79},{"en":"Most of the money collected each night goes towards running a supermarket for the needy.","cn":"每天晚上收集到的大部分钱都用于为有需要的人开设超市。","start":608.8,"end":614.38},{"en":"And collecting that cash is serious business.","cn":"收集这些现金是一项严肃的业务。","start":614.38,"end":618.07},{"en":"Roman officials have been known to be tough on anyone caught skimming coins from the fountain.","cn":"一旦有人被发现从喷泉中捞取硬币，罗马官员会采取严厉的措施。","start":618.07,"end":623.58},{"en":"In one case in 2005, police arrested four fountain cleaners after they were spotted slipping coins into their own pockets after collecting them.","cn":"2005 年的一起事件中，警方逮捕了四名喷泉清洁工，因为他们在收集硬币后被发现将硬币塞进自己的口袋里。","start":623.58,"end":635.69},{"en":"Authorities finally caught one notorious thief named Thomas Morgan and banned him from the fountain after he fished out thousands of dollars in change over 34 years using a magnetic stick.","cn":"当局终于抓住了一个臭名昭著的小偷托马斯·摩根，他用磁性棒在 34 年里捞出了成千上万美元的零钱，后来被禁止靠近喷泉。","start":635.69,"end":650.29},{"en":"For the most part, money collected from privately-owned fountains in the United States also goes to charity.","cn":"在美国，从私人拥有的喷泉中收集到的钱大部分也会用于慈善事业。","start":650.3,"end":658.14},{"en":"The fountain in New York City's Bryant Park is owned and operated by a not-for-profit corporation, which puts the cash collected by cleaners towards the fountain's own maintenance.","cn":"纽约市布莱恩特公园的喷泉由一个非营利公司拥有和运营，这些公司将清洁工收集到的现金用于喷泉的维护。","start":658.14,"end":670.79},{"en":"Tens of thousands of dollars in coins removed from wishing wells, fountains and ponds in Florida's Walt Disney World are donated each year to support foster children living in the state.","cn":"佛罗里达州的华特迪士尼世界中，每年从许愿井、喷泉和池塘中取出的数万美元硬币都会捐赠给该州的寄养儿童。","start":670.8,"end":683.99},{"en":"Whether or not your wish comes true after tossing a coin into a fountain, you can rest assured knowing that the change is likely going to someone who needs it.","cn":"无论你在向喷泉扔硬币后愿望是否实现，你都可以放心地知道这些零钱很可能会被用于帮助需要它的人。","start":684,"end":694.79},{"en":"Questions 22 to 25 are based on the recording you have just heard.","cn":"请根据所听录音回答第 22-25 题。","start":694.8,"end":700.39},{"en":"22. What problem might be caused by the growing piles of coins in fountains?","cn":"22. 喷泉中越来越多的硬币可能会导致什么问题？","start":700.4,"end":709.59},{"en":"23. What does the speaker say about the coins collected from New York City's park fountains?","cn":"23. 发言者对从纽约市公园喷泉收集的硬币有何看法？","start":720.3,"end":730.59},{"en":"24. What do we learn about the money collected from Rome's Trevi Fountain?","cn":"24. 关于从罗马特莱维喷泉收集的钱，我们了解到什么？","start":741,"end":750.59},{"en":"25. What does the speaker say about Thomas Morgan?","cn":"25. 发言者如何评价托马斯·摩根？","start":761,"end":768.59},{"en":"That's the end of Listening Comprehension.","cn":"听力理解到此结束。","start":778.9,"end":782.24}],"questionCount":10,"audioPath":"/static/cet6/cet6_2022_12_set1_lecture.m4a"},{"id":"cet6-lecture-202209-s1","exam":"cet6","scope":"section","category":"lecture","categoryName":"讲座 / 谈话","title":"2022 年 09 月 · 第 1/2 套共用","duration":759.84,"questions":[{"num":16,"stem":"What does the speaker say about most preteen children?","options":["They are increasingly aware of gender differences.","They engage themselves in positive recollection.","They begin to see the importance of friendship.","They make friends with peers of the same sex."],"stemZh":"关于大多数青春期前的儿童，讲话者说明了什么？","optionsZh":["他们对性别差异的感知愈发敏锐。","他们总是沉浸在美好的童年回忆中。","他们开始意识到朋友关系的重要性。","他们更倾向于与同性同龄人结交为友。"],"answer":"D","analysis":"讲座在探讨友谊演变时明确指出，青春期前的儿童（pre-teen children）最好的朋友通常是同性别且年龄相仿的同伴。选项 D 将 same sex and similar age 准确转述为 peers of the same sex，故为正确答案。","start":218.62,"answerSentenceIndices":[9]},{"num":17,"stem":"What do most males devote much of their energy to during adolescence?","options":["Competing for position.","Pursuing fashion.","Forging close ties with friends.","Fulfilling family obligations."],"stemZh":"在青春期阶段，大多数男性将大量精力投入到了什么事情中？","optionsZh":["争夺同伴群体中的优势地位。","追赶潮流与时尚风尚。","与朋友建立深厚紧密的纽带。","承担并履行家庭责任与义务。"],"answer":"A","analysis":"讲话者指出，进入青春期后，男性群体内部在结盟的同时，会耗费大量精力用于同伴之间的地位争夺（competing for position）。选项 A 准确提炼了竞争的核心目标，故为正确答案。","start":237.02,"answerSentenceIndices":[23]},{"num":18,"stem":"What do children do when they reach late adolescence?","options":["They prioritize romance over friendship.","They try to strengthen same-sex friendships.","They begin to take friendship more seriously.","They compete intensely for romantic partners."],"stemZh":"当青少年进入青春期晚期时，他们会出现怎样的转变？","optionsZh":["他们将恋爱关系置于同伴友谊之上。","他们努力强化和巩固同性间的友谊。","他们开始以更成熟严肃的态度对待友情。","他们为了争夺恋爱对象展开激烈角逐。"],"answer":"A","analysis":"讲座指出在青春期晚期（late adolescence），与异性恋爱约会的优先级开始急剧跃升，明显凌驾于同性友谊之上（take sharp precedence over sisterhood / dilutes friendships）。选项 A 使用 prioritize... over... 准确改写了 take precedence over，故为正确答案。","start":256.56,"answerSentenceIndices":[26,27]},{"num":19,"stem":"Why do disabled job applicants feel reluctant to disclose their disability information?","options":["They regard it as a matter of sheer privacy.","They are worried about being turned down.","They fear that their condition will be made widely known.","They are afraid to be discriminated against once recruited."],"stemZh":"为什么残障求职者不愿意主动透露自己的身体缺陷状况？","optionsZh":["他们认为这完全属于极其个人的隐私。","他们担心因此遭到用人单位的直接拒录。","他们害怕自己的身体状况被外界广泛知晓。","他们担心一旦被录用后会遭受职场歧视。"],"answer":"B","analysis":"讲座分析指出，残障求职者难以预估招聘人员对身体残疾的看法，普遍担心一旦如实披露就会被直接排除在候选人之外，失去录用机会（wouldn't be considered 对应 being turned down）。选项 B 准确对应了这一顾虑，故为正确答案。","start":445.49,"answerSentenceIndices":[40,41]},{"num":20,"stem":"When does the speaker suggest applicants reveal their disability information?","options":["After receiving a job offer.","During a job interview.","When confirming an interview.","Upon completing a cover letter."],"stemZh":"讲话者建议求职者在什么时机透露自己的残疾情况最为适宜？","optionsZh":["在正式收到企业的录用通知之后。","在参加求职面试的现场沟通过程中。","在回复并确认参加面试安排之时。","在刚写完求职自荐信之后。"],"answer":"C","analysis":"讲话者给出了明确的适宜时机建议：最恰当的做法是在回复确认面试安排时（reply to confirm an interview）进行沟通，以便雇主提前做好合理的无障碍调配。选项 C 准确还原了该时点，故为正确答案。","start":467.28,"answerSentenceIndices":[45,46]},{"num":21,"stem":"What are people advised to do when filling out their job application form?","options":["Describe the true state of their health.","Provide all the information required.","Stress the irrelevance of their disability to the job.","Avoid mentioning the name of their disability."],"stemZh":"讲话者建议求职者在填写工作申请表时应如何处理？","optionsZh":["详尽且如实地描述自己的健康现状。","完整无遗漏地提供表格所要求的全部信息。","着重强调自身的残疾与应聘岗位毫无关联。","避免直接填写具体的残疾或病症名称。"],"answer":"D","analysis":"讲座在提到申请表环节时特别叮嘱，求职者应避免透露具体的残疾名称（avoid sharing the name），以免招聘官自行去检索不准确或不相关的信息而产生先入为主的偏见。选项 D 与原句表述完全一致，故为正确答案。","start":486.71,"answerSentenceIndices":[51,52,53]},{"num":22,"stem":"What did some American researchers find about students' reading comprehension in the presence of background noise?","options":["Their scores were least affected by music with speech.","It was the poorest when there was background speech.","Their scores were most depressed with instrumental music.","It was disrupted by the sound of an air conditioner or fan."],"stemZh":"美国研究人员关于存在背景噪音时学生的阅读理解表现发现了什么？","optionsZh":["学生的分数受带有人声的音乐干扰最小。","在有背景人声谈话时学生的理解表现最差。","在纯器乐伴奏下学生的分数下降最为严重。","学生的阅读过程会被空调或风扇的噪音打断。"],"answer":"B","analysis":"美国学者对比了背景人声、器乐音乐和常规噪音对阅读理解的影响，实验发现当存在背景人声讲话（background speech）时，学生的阅读理解得分受到的抑制最深（most depressed 即 poorest）。选项 B 精准概括了该实验结论，故为正确答案。","start":676.76,"answerSentenceIndices":[65,66]},{"num":23,"stem":"What do we learn from British researchers' findings about mothers' influence?","options":["It has to do with the type and volume of the background noise.","It has to do with short-term memory for listening comprehension.","It depends on the overlap in processing different kinds of information.","It depends on the participants' ability to concentrate on the task at hand."],"stemZh":"关于背景噪音的干扰程度，英国研究人员得出了什么结论？","optionsZh":["它与背景噪音的具体类型和声音响度直接相关。","它与个人在听力理解方面的短时记忆能力有关。","它取决于处理不同类型信息时大脑认知过程的重叠程度。","它取决于参与实验者将注意力集中于当前任务的能力。"],"answer":"C","analysis":"英国研究人员指出，干扰程度取决于完成当前任务所要求的认知处理与屏蔽噪音所需的认知处理之间的“重叠度”（overlap between the processing...）。选项 C 将两项认知处理高度概括为 overlap in processing different kinds of information，契合原文主旨，故为正确答案。","start":700.59,"answerSentenceIndices":[74]},{"num":24,"stem":"What is best for students to do when writing essays, according to some research?","options":["Keep everything as quiet as possible.","Play nothing but instrumental music.","Use vocal material as little as possible.","Wear a pair of earphones or headphones."],"stemZh":"根据相关研究，学生在撰写论文时最好怎样做？","optionsZh":["尽可能让周围环境保持绝对安静。","仅播放柔和的纯器乐音乐伴奏。","在写作时尽量少参考口头材料。","佩戴一副普通耳塞或降噪耳机。"],"answer":"A","analysis":"讲座指出在写论文（write essays）这种高负荷认知场景下，研究发现最理想的做法是尽可能消除所有的背景噪音（reduce all background noise as much as possible），即保持绝对安静。选项 A 是对减少所有噪音的等价改写，故为正确答案。","start":720.83,"answerSentenceIndices":[77]},{"num":25,"stem":"How do people of different personalities react to distractions, according to other studies?","options":["Sociable people were immune to all distractions.","Shy quiet people were most adversely impacted.","Less outgoing people were more affected by silence.","Confident people were unaffected by high-arousal music."],"stemZh":"根据其他研究，不同性格特征的人对环境干扰有何反应？","optionsZh":["善于社交的人能够对一切外界干扰完全免疫。","害羞文静的人受到的不利影响最为严重。","性格内向的人在极度安静的环境下受影响更大。","自信沉稳的人不受高情绪唤醒度音乐的影响。"],"answer":"B","analysis":"研究测试了内向文静型与外向自信型在面对噪音干扰时的表现，发现害羞文静、不善社交的人（shy, quiet people / less sociable people）在受到各类干扰时，认知表现受到的负面抑制最深（more negatively affected 等同于 most adversely impacted）。选项 B 精准概括了该研究结论，故为正确答案。","start":741.89,"answerSentenceIndices":[80,82]}],"sentences":[{"en":"Section C","cn":"C 节","start":4.34,"end":5.79},{"en":"Directions: In this section, you will hear three recordings of lectures or talks followed by three or four questions. The recordings will be played only once. After you hear a question, you must choose the best answer from the four choices marked A) , B) , C) and D) . Then mark the corresponding letter on Answer Sheet 1 with a single line through the center.","cn":"考试说明：在这一部分，你将听到三段演讲或者谈话录音，之后有三到四个问题。每段录音只读一遍。听到问题后从 A、B、C、D 四个选项中选出最佳答案。然后在答题纸 1 上相应的字母中间划上横线（涂满）。","start":5.79,"end":31.82},{"en":"Recording One","cn":"录音 一","start":31.82,"end":34},{"en":"In America, most researchers concede that boys and girls are brought up in different ways, taught different skills, and rewarded for different acts.","cn":"在美国，大多数研究人员承认，男孩和女孩的成长方式不同，所学的技能不同，奖励的行为也不同。","start":34,"end":44.96},{"en":"Women, it is agreed, excel at certain tasks, men at others.","cn":"人们一致认为，女性擅长某些任务，男性擅长其他任务。","start":44.96,"end":50.35},{"en":"There is little argument that some personality traits appear more dominant in one sex than in the other.","cn":"很少有人认为某些人格特征在一个性别中比在另一个性别中更占主导地位。","start":50.35,"end":56.76},{"en":"All of this notwithstanding, gender differences are very much in the media these days.","cn":"尽管如此，如今媒体中的性别差异仍然很大。","start":56.76,"end":62.67},{"en":"Since the rise of the women's movement, gender role behavior has come under closer scrutiny.","cn":"自从女性（权利）运动兴起以来，性别角色行为受到了更密切的关注。","start":62.67,"end":68.95},{"en":"How has this affected friendship? How do the sexes differ in their friendship relations?","cn":"这对友谊有什么影响？两性在友谊关系上有什么不同？","start":68.95,"end":75.26},{"en":"Most preteen children have a best friend who is usually someone of the same sex and similar age.","cn":"大多数未满13岁的孩子都有一个最好的朋友，通常是同性和年龄相仿的人。","start":75.26,"end":82.28999999999999},{"en":"Both sexes share an essentially positive recollection of these childhood friendships.","cn":"两性都对这些童年友谊有着积极的回忆。","start":82.28999999999999,"end":88.2},{"en":"They do not differ in this respect.","cn":"他们在这方面并无不同。","start":88.2,"end":90.87},{"en":"However, the type of play engaged in during these early friendships is telling of the difference to come.","cn":"然而，在这些早期的友谊中，所参与的游戏类型说明了未来的差异。","start":90.87,"end":98.15},{"en":"Boys tend to form play groups that are competitive in nature.","cn":"男孩倾向于形成具有竞争性质的游戏团体。","start":98.15,"end":102.43},{"en":"Girls' groups more frequently revolve around cooperative enterprises.","cn":"女孩群体更常围绕合作企业。","start":102.43,"end":107.47999999999999},{"en":"Thus, at an early age, boys become concerned with trying hard and winning.","cn":"因此，在很小的时候，男孩就开始关心努力尝试以及取胜。","start":107.47999999999999,"end":113.18},{"en":"While girls, by contrast, play house and school, engaging in roles that require complementary support.","cn":"相比之下，女孩在家里和学校玩耍，扮演需要补充支持的角色。","start":113.18,"end":120.84},{"en":"Speaking of their childhood, men recall being highly responsive to and aware of the gender role opinions of other boys.","cn":"谈到他们的童年，男性回忆起他们对其他男孩的性别角色观点高度敏感并意识到了这一点。","start":120.84,"end":129.5},{"en":"Girls in preteen years appear to be less susceptible to gender role pressure.","cn":"处于青春期前的女孩似乎不太容易受到性别角色压力的影响。","start":129.5,"end":135.19},{"en":"It is not until the dating years that women report being concerned with feminine behavior.","cn":"直到约会的年岁，女性才报告了对女性化的行为有所关切。","start":135.19,"end":141.03},{"en":"Males, for the most part, are responsive to the suggestion that their behavior is unmanly at almost any age.","cn":"男性，在大多数情况下，几乎在任何年龄段都会对他们的行为不符合男子气概的暗示做出反应。","start":141.03,"end":148.62},{"en":"These early attitudes reinforced by social conditioning continue to play an active part in the friendships of both sexes during adolescence.","cn":"这些由社会条件强化的早期态度在青春期的男女友谊中继续发挥着积极作用。","start":148.62,"end":158.68},{"en":"This is a period when the majority of males once again report a close alliance with same-sex friends.","cn":"这一时期，大多数男性再次报告与同性朋友紧密结盟。","start":158.68,"end":165.4},{"en":"Now, however, with heightened intensity, considerable energy is devoted, to competing for position and a definite undercurrent of competition permeates the relationship.","cn":"然而，现在，随着强度的提高，相当多的精力被投入到竞争某个位置上，竞争的暗流渗透到这种关系中。","start":165.4,"end":177.47},{"en":"Although in dissimilar fashion, females share equally fragile relationships at this age.","cn":"尽管方式不同，但女性在这个年龄段的关系同样脆弱。","start":177.47,"end":184.27},{"en":"For them, the bond of loyalty extends only to the line of romantic involvement.","cn":"对她们来说，忠诚的纽带只延伸到浪漫的关系。","start":184.27,"end":189.93},{"en":"This is most apt to be the case in late adolescence, when dating and relationships with boys take sharp precedence over sisterhood.","cn":"这种情况在青春期后期最容易发生，此时与男孩的约会和关系比姐妹关系更重要。","start":189.93,"end":199.49},{"en":"Actually, dating dilutes the intensity of same-sex friendships for men also.","cn":"事实上，约会也冲淡了男性同性友谊的强度。","start":199.49,"end":205.43},{"en":"For the majority of us, the moment we begin to date seriously, there's a competition between romance and friendship.","cn":"对我们大多数人来说，当我们开始认真约会的时候，浪漫和友谊之间就有了竞争。","start":205.43,"end":213.28},{"en":"Questions 16 to 18 are based on the recording you have just heard.","cn":"请根据所听录音回答第 16-18 题。","start":213.28,"end":218.62},{"en":"Q 16: What does the speaker say about most preteen children?","cn":"问题 16：关于大多数未满13岁的孩子，演讲者说了什么？","start":218.62,"end":237.02},{"en":"Q 17: What do most males devote much of their energy to during adolescence?","cn":"问题 17：大多数男性在青春期投入了大量精力做什么？","start":237.02,"end":256.56},{"en":"Q 18: What do children do when they reach late adolescence?","cn":"问题 18：孩子到了青春期后期会做什么？","start":256.56,"end":275.17},{"en":"Recording Two","cn":"录音 二","start":275.17,"end":277.15999999999997},{"en":"Good afternoon.","cn":"下午好。","start":277.15999999999997,"end":278.69},{"en":"In today's lecture, we'll be talking about how and when to disclose a disability when applying for a job.","cn":"在今天的讲座中，我们将讨论在申请工作时如何以及何时披露残疾（的情况）。","start":278.69,"end":286.55},{"en":"On average, about 20% of the population has some form of disability.","cn":"平均而言，大约 20% 的人口有某种形式的残疾。","start":286.55,"end":292.44},{"en":"Most countries these days have equal opportunity and non-discrimination laws.","cn":"如今，大多数国家都有机会平等和不歧视的法律。","start":292.44,"end":298.64},{"en":"Yet, disabled people often find it hard to decide when, how, and if at all, to raise their disability problem with a potential employer.","cn":"然而，残疾人往往发现很难决定何时、如何以及是否向潜在雇主提出他们的残疾问题。","start":298.64,"end":309.7},{"en":"There is uncertainty about how a recruiter will perceive their disability.","cn":"对于招聘人员如何看待他们的残疾，存在不确定性。","start":309.7,"end":314.66},{"en":"As such, many candidates fear they wouldn't be considered for a position as a result of disclosing this personal information.","cn":"因此，许多候选人担心他们会因为披露这些个人信息而不被考虑录用。","start":314.66,"end":323.3},{"en":"And research has validated this as a genuine concern for many job applicants.","cn":"研究证实这是许多求职者真正关心的问题。","start":323.3,"end":329.76},{"en":"It's a natural reaction, but it shouldn't be a reason to stay quiet.","cn":"这是一种自然反应，但它不应该成为保持沉默的理由。","start":329.76,"end":335},{"en":"People need to remember that they are applying for a position they have the skills and experience to excel in.","cn":"人们需要记住，他们正在申请一个他们有技能和经验的职位，并在其中表现出色。","start":335,"end":343.07},{"en":"Discussing a disability with a potential employer may help them make reasonable workplace adjustments in their favor.","cn":"与潜在雇主讨论残疾问题可能有助于他们做出对自己有利的合理工作场所调整。","start":343.07,"end":351.26},{"en":"It's most appropriate to discuss a disability when they reply to confirm an interview.","cn":"当他们回复确认面试时，谈到残疾是最为合适的。","start":351.26,"end":357.34000000000003},{"en":"This information needn't be put upfront in their cover letter or resume because it's probably not relevant to the position itself.","cn":"这些信息不需要放在求职信或简历之前，因为它可能与职位本身无关。","start":357.34000000000003,"end":367},{"en":"Candidates with disabilities should feel they have the power to make their own decisions around sharing this information free from prejudice.","cn":"残疾候选人应有权力在分享这些信息时自己做出决定，不受偏见影响。","start":367,"end":377.37},{"en":"If they find an organization that doesn't celebrate diversity and inclusion, it could say a lot about the company's culture.","cn":"如果他们发现这是一个对多样性和包容性不加赞美的组织，这可能说明该公司的文化有很多问题。","start":377.37,"end":386.26},{"en":"Perhaps the organization isn't the right fit.","cn":"也许这个组织并不适合。","start":386.26,"end":390.08},{"en":"It's important for them to remember that they are seeking a manager and employer that's going to be supportive and continue to give them a great employment experience.","cn":"重要的是，他们要记住，他们正在寻找一个会支持他们并继续给他们提供良好就业体验的经理和雇主。","start":390.08,"end":401.57},{"en":"Companies sometimes offer candidates the chance to disclose disabilities on their application form.","cn":"公司有时会向求职者提供机会，让他们在申请表上披露残疾情况。","start":401.57,"end":408.67},{"en":"But people shouldn't feel restricted by this method or timing.","cn":"但是人们不应该感到被这种方法或时机所限制。","start":408.67,"end":413.39},{"en":"People should avoid sharing the name of their disability or condition.","cn":"人们应避免分享其残疾或病情的名称。","start":413.39,"end":417.81},{"en":"There is always the risk that the recruiter will research information that is inaccurate or irrelevant.","cn":"招聘人员总是有风险，他们会研究不准确或不相关的信息。","start":417.81,"end":425.47},{"en":"If people don't think their disability will impact their ability to perform in the advertised position, then it's entirely their entitlement to choose when and whether to share this information.","cn":"如果人们认为他们的残疾不会影响他们在广告职位上的工作能力，那么他们完全有权选择何时以及是否分享这些信息。","start":425.47,"end":440.08},{"en":"Questions 19 to 21 are based on the recording you have just heard.","cn":"请根据所听录音回答第 19-21 题。","start":440.08,"end":445.49},{"en":"Q 19: Why do disabled job applicants feel reluctant to disclose their disability information?","cn":"问题 19：为什么残疾求职者不愿意透露他们的残疾信息？","start":445.49,"end":467.28},{"en":"Q 20: When does the speaker suggest applicants reveal their disability information?","cn":"问题 20：演讲者建议申请人什么时候透露他们的残疾信息？","start":467.28,"end":486.71},{"en":"Q 21: What are people advised to do when filling out their job application form?","cn":"问题 21：文章建议人们在填写工作申请表时做什么？","start":486.71,"end":506.57},{"en":"Recording Three","cn":"录音 三","start":506.57,"end":508.99},{"en":"Smartphones distract attention and reduce learning because of their potential to offer activities more inviting than studying.","cn":"智能手机分散了注意力，减少了学习（时间），因为它们会提供比学习更诱人的活动。","start":508.99,"end":517.12},{"en":"But what about background sound alone?","cn":"但是单独的背景声音呢？","start":517.12,"end":520.17},{"en":"A group of American researchers compared students' comprehension of verbal material when reading in the presence of background speech, instrumental music, or general noise.","cn":"一组美国研究人员比较了学生在有背景演讲、器乐或一般噪音的情况下阅读口头材料的理解能力。","start":520.17,"end":532.49},{"en":"General noise is neutral, such as that from the sound of an air conditioner or fan.","cn":"一般的噪音是中性的，例如来自空调或风扇的声音。","start":532.49,"end":539.07},{"en":"Students' scores were most depressed in the presence of background speech.","cn":"在有背景讲话的情况下，学生的分数最为不佳。","start":539.07,"end":544.12},{"en":"Comprehension was slightly better with the presence of music than with speech.","cn":"在有音乐的情况下，理解力比有说话的背景音时稍好。","start":544.12,"end":549.34},{"en":"However, when they were asked to identify melodies rather than understand text, background music interfered more.","cn":"然而，当他们被要求识别旋律而不是理解文本时，背景音乐的干扰更大。","start":549.34,"end":557.87},{"en":"When the background speech was in a language unfamiliar to participants,","cn":"当背景语言是参与者不熟悉的语言时，对阅读理解几乎没有任何阻碍。","start":557.87,"end":561.87},{"en":"there was little if any hindrance of reading comprehension.","cn":"阅读理解几乎没有任何障碍。","start":561.87,"end":566.5},{"en":"British researchers compared the effects of background speech, vocal music, instrumental music, general background noise, and silence on short-term memory.","cn":"英国研究人员比较了背景语言、声乐、器乐、一般背景噪音和静默对短期记忆的影响。","start":566.5,"end":578.77},{"en":"Background speech had the biggest negative effect.","cn":"背景演讲的负面影响最大。","start":578.77,"end":582.34},{"en":"Vocal music was slightly more disruptive than instrumental.","cn":"声乐比器乐更具破坏性。","start":582.34,"end":587.19},{"en":"In general, background noise and silence were least disruptive.","cn":"一般来说，背景噪音和静默的干扰性最小。","start":587.19,"end":591.9},{"en":"It seems the degree of interference from background noise depends on the overlap between the processing required on the task and the processing required to screen out the background noise.","cn":"背景噪音的干扰程度取决于任务所需的处理和筛选出背景噪音所需的处理之间的重叠。","start":591.9,"end":603.12},{"en":"The studies suggest that when people read and when they try to remember any verbal material, background speech will inhibit their ability.","cn":"研究表明，当人们阅读和试图记住任何口头材料时，背景语言会抑制他们的能力。","start":603.12,"end":612.2},{"en":"Instrumental music will have, at worst, a slight effect.","cn":"乐器音乐最坏的情况下也会有一点影响。","start":612.2,"end":616.45},{"en":"When students write essays, however, other research has found it is best to reduce all background noise as much as possible.","cn":"然而，当学生写论文时，其他研究发现最好尽可能减少所有背景噪音。","start":616.45,"end":625.23},{"en":"Not everyone reacts in the same way to distractions.","cn":"不是每个人对分心的反应都是一样的。","start":625.23,"end":628.96},{"en":"Other studies suggest some aspects of personality may make a difference.","cn":"其他研究表明，性格的某些方面可能会有所影响。","start":628.96,"end":633.86},{"en":"The researchers subjected shy, quiet people and confident, outgoing ones to high arousal or low arousal background music, general noise, or silence while asking them to remember words.","cn":"研究人员将害羞、安静的人和自信、外向的人置于高唤醒或低唤醒的背景音乐、一般噪音或静默中，同时要求他们记住单词。","start":633.86,"end":647.37},{"en":"Everyone performed best in the silent condition.","cn":"大家在静默状态下表现最好。","start":647.37,"end":651.22},{"en":"But less sociable people were more negatively affected by each of the distractions.","cn":"但不善交际的人受到每种干扰的负面影响都会更大。","start":651.22,"end":657.38},{"en":"So when children are reading and trying to incorporate new material, parents could consider allowing some background music, particularly if it is instrumental and their child is the outgoing type.","cn":"因此，当孩子们阅读并试图融入新素材时，父母可以考虑允许一些背景音乐，特别是当背景音乐是器乐且他们的孩子是外向型的时候。","start":657.38,"end":670.76},{"en":"Questions 22 to 25 are based on the recording you have just heard.","cn":"请根据所听录音回答第 22-25 题。","start":670.76,"end":676.76},{"en":"Q 22: What did some American researchers find about students reading comprehension in the presence of background noise?","cn":"问题 22：关于学生在背景噪音下的阅读理解，一些美国研究人员发现了什么？","start":676.76,"end":700.59},{"en":"Q 23: What do we learn from the British researchers about the degree of interference from background noise?","cn":"问题 23：关于背景噪音的干扰程度，我们从英国研究人员那里了解到什么？","start":700.59,"end":720.83},{"en":"Q 24: What is best for students to do when writing essays according to some research?","cn":"问题 24：根据一些研究，学生在写论文时最好做什么？","start":720.83,"end":741.89},{"en":"Q 25: How do people of different personalities react to distractions according to other studies?","cn":"问题 25：根据其他研究，不同性格的人对分心的反应如何？","start":741.89,"end":759.84}],"questionCount":10,"audioPath":"/static/cet6/cet6_2022_09_set1_lecture.m4a"},{"id":"cet6-conversation-202212-s1","exam":"cet6","scope":"section","category":"conversation","categoryName":"长对话","title":"2022 年 12 月 · 第 1 套","duration":433.69,"questions":[{"num":1,"stem":"What does the woman say about her dissertation?","options":["She hasn't started writing it.","She hasn't decided on a topic.","She is proofreading the first draft.","She is working on the references."],"stemZh":"关于毕业论文，这位女士说了什么？","optionsZh":["她还没有动笔写。","她还没有定下选题。","她正在校对初稿。","她正在整理参考文献。"],"answer":"A","analysis":"男士表示自己已在校对初稿，而女士明确回应称自己“甚至还没开始动笔写”（haven't even started writing mine yet），后文进一步说明因资料匮乏“仍无法进入写作阶段”（can't get to the writing yet）。A项与文意高度吻合，为正确答案。C项混淆了男士的进度；B项与女士已选定主题的事实相悖；D项在文中未提及。","start":158.09,"answerSentenceIndices":[6]},{"num":2,"stem":"What does the man say about his professor?","options":["He lent many books to the man for reference.","He offered the man advice on resource hunting.","He published a lot in a number of reputable journals.","He told the man to be selective when using e-resources."],"stemZh":"关于自己的导师，男士提到了什么？","optionsZh":["借给男士很多参考书籍。","为男士搜寻学术资料提供指导。","在多家权威期刊上发表了诸多论著。","告诫男士在使用电子资源时要有所甄选。"],"answer":"B","analysis":"男士在分享文献检索经验时提到，自己最初曾向导师请教“从何处寻找资料”（where to look for information），并在其指引下顺利查找到图书与期刊论文。B项中的 resource hunting 恰当概括了文献资料搜寻的过程，为正确选项。A、C、D项均属于对原文个别词汇（books、reputable journals、internet）的无端拼凑与曲解。","start":175.29,"answerSentenceIndices":[10,11]},{"num":3,"stem":"What does the woman say about her professor?","options":["He didn't think her dissertation topic viable.","He wasn't interested in her dissertation topic.","He didn't want her to rush through her dissertation.","He wasn't specific about the length of her dissertation."],"stemZh":"关于自己的导师，女士提到了什么？","optionsZh":["导师起初认为她的论文选题不可行。","导师对她的论文选题并不感兴趣。","导师不希望她匆忙赶写论文。","导师对论文篇幅没有明确要求。"],"answer":"A","analysis":"女士反思论文推进受阻的原因时指出，导师在开题之初就曾预警该课题可能无法搜集到充足资料（warn me... might not be able to find enough material），即导师早就认定该选题在实操层面不可行（not viable）。选项A准确传达了导师的判断，为正确答案。B项张冠李戴（女士本人对课题极有兴趣）；C、D项在对话中均未提及。","start":192.79,"answerSentenceIndices":[13,14]},{"num":4,"stem":"What do we learn the woman will do to complete her dissertation?","options":["Change her research methodology.","Narrow down her dissertation topic.","Consult her professor more.","Follow the man's advice."],"stemZh":"女士接下来会采取什么办法来推进完成论文？","optionsZh":["改变目前的研究方法。","缩小毕业论文的选题范围。","更加频繁地请教导师。","采纳男士给出的建议。"],"answer":"D","analysis":"男士针对女士资料匮乏的困境建议其拓宽选题视野（made the topic broader），女士对此深表赞同（Broadening the topic is a great idea），并随即决定将研究范围从南部局部地区扩展至全国其他区域，即欣然采纳了男士的建议。B项“缩小选题范围”（Narrow down）与女士实际要采取的“拓宽选题”（Broadening）截然相反；A、C项文中并未提及，故选D。","start":210.39,"answerSentenceIndices":[20]},{"num":5,"stem":"What does the woman say about the man in her introduction?","options":["He has translated 12 books.","He is a well-known nutritionist.","His books sell well worldwide.","His latest book sold a million copies."],"stemZh":"女士在开场介绍中提到了男士的什么情况？","optionsZh":["他翻译了12本著作。","他是一位知名营养学家。","他的著作畅销全球。","他的最新力作销量达百万册。"],"answer":"C","analysis":"主持人在介绍嘉宾时盛赞其成就，指出其出版的四本著作在全球累计销量达700万册（sold a total of seven million copies worldwide）。C选项是对其作品全球畅销的精准概括。A项偷换主被动（是其作品被翻译成12种语言，而非他翻译了12本书）；D项混淆了四部作品的总销量与最新一部的销量，故选C。","start":361.99,"answerSentenceIndices":[30,31]},{"num":6,"stem":"What has motivated the man to write his books?","options":["The desire of Americans to try exotic cuisines.","The demand for information about food safety.","The fact that over half of Americans are overweight.","The fact that science books are difficult to read."],"stemZh":"是什么促使男士提笔创作这些书籍？","optionsZh":["美国人尝试异域美食的强烈愿望。","公众对食品安全资讯的迫切需求。","超过半数美国人体重视重这一现状。","科学类书籍晦涩难懂的客观事实。"],"answer":"C","analysis":"男士在解释其创作初衷与读者广泛共鸣的原因时强调，关键在于当下有超过60%的美国人受到超重或肥胖困扰（more than 60% of Americans are overweight or obese）。选项C将原文的“超过60%”巧妙同义替换为“超过半数”（over half），契合题意。A、B两项属于无中生有的虚假干扰；D项虽提及科普难度，但并非其写作的驱动力，故选C。","start":380.19,"answerSentenceIndices":[33,34]},{"num":7,"stem":"Who does the man say his last book was mainly written for?","options":["The general public.","Those who are overweight.","Those who want to lose weight.","The medical community."],"stemZh":"男士表示他的上一本书主要是为谁撰写的？","optionsZh":["普通大众。","体重超重的人群。","有减重需求的人群。","医学界专业人士。"],"answer":"D","analysis":"男士在谈及新旧作品定位差异时明确交代，新书面向普通大众，而上一部著作“主要是为医学界同行所写”（written primarily for the medical community）。D选项直接对应原文核心词块，为正确答案。A、B、C项描述的均为其最新著作的目标读者群。","start":397.89,"answerSentenceIndices":[37,38]},{"num":8,"stem":"What does the man recommend people do?","options":["Switch to a vegetarian diet.","Follow a personalized diet.","Adhere to doctors' advice.","Cut carbohydrate intake."],"stemZh":"男士建议人们在饮食方面应该怎么做？","optionsZh":["转向纯素食饮食模式。","遵循因人而异的个性化饮食方案。","严格恪守医生的医嘱。","大幅削减碳水化合物摄入量。"],"answer":"B","analysis":"男士重申其饮食核心理念时指出，个体代谢存在差异，应依据个人体质摄入适宜的营养（eat what suits their body's needs），并坚决反对推行统一固化的食谱。选项B中的 personalized diet（个性化饮食）精准提炼了男士的主张。A项素食与D项盲目控碳均违背了其因人而异的核心逻辑，C项在文未提及，故选B。","start":416.29,"answerSentenceIndices":[40,41,42]}],"sentences":[{"en":"College English Test Band 6","cn":"大学英语等级考试（六级）","start":0.69,"end":3.69},{"en":"Part II Listening Comprehension","cn":"第二部分 听力理解","start":3.69,"end":6.09},{"en":"Section A","cn":"A 节","start":6.09,"end":7.29},{"en":"Directions: In this section, you will hear two long conversations. At the end of each conversation, you will hear four questions. Both the conversation and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A) , B) , C) and D) . Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.","cn":"考试说明：在这一部分，你将听到两个长对话。每段对话结尾会有四个问题。对话和问题都只读一遍。听到问题后从 A、B、C、D 四个选项中选出最佳答案。然后在答题纸 1 上相应的字母中间划上横线（涂满）。","start":7.29,"end":33.89},{"en":"Conversation One","cn":"对话 一","start":33.89,"end":35.99},{"en":"M: How's your dissertation going? I'm proofreading my first draft and will submit it to my professor tomorrow.","cn":"你的论文写得怎么样了？我正在校对我的初稿，明天交给教授。","start":35.99,"end":42.89},{"en":"W: Oh. I haven't even started writing mine yet, so I'm really worried about finishing by the end of next semester.","cn":"哦。我还没开始写，我真的很担心下学期结束前可不可以写完。","start":42.89,"end":50.59},{"en":"M: You mean you haven't even begun yours yet? The final draft is due in five months.","cn":"你是说你的工作还没开始？最终稿将在五个月内提交。","start":50.59,"end":56.09},{"en":"W: Of course, I've started it, but I can't get to the writing yet, as I haven't found enough resources to use, so I'm still researching the topic.","cn":"我当然已经开始了，但我还没开始写，因为我还没有找到足够的资源来使用，所以我还在研究这个主题。","start":56.09,"end":65.49},{"en":"M: Maybe the problem is the way you're doing your research.","cn":"也许问题出在你做研究的方式上。","start":65.49,"end":69.18},{"en":"I started by talking to my professor about where to look for information.","cn":"我开始和我的教授谈论去哪里寻找信息。","start":69.18,"end":73.49},{"en":"And based on that, I found books in the library and a lot of reputable journal articles on the Internet.","cn":"在此基础上，我在图书馆里找到了很多书，在互联网上找到了很多有名望的期刊文章。","start":73.49,"end":81.09},{"en":"W: I've tried all that, but don't have enough to write the dissertation, as my department's minimum length is seventy pages.","cn":"这些我都试过了，但是不够写论文，因为我们系要求的最短要 70 页。","start":81.09,"end":89.73},{"en":"I think the problem is that my topic isn't viable and honestly, my professor did warn me at the beginning that I might not be able to find enough material.","cn":"我认为问题是我的主题不可行，老实说，我的教授一开始就警告过我，我可能找不到足够的材料。","start":89.74,"end":100.61},{"en":"But I was so interested in the topic that I didn't let his advice deter me.","cn":"但我对这个话题非常感兴趣，所以我没有被他的建议吓倒。","start":100.61,"end":105.59},{"en":"M: Well, I suggest you find a new topic. After all, our professors are here to guide us, so it's best to listen to them.","cn":"我建议你换个话题。毕竟，我们的教授是来指导我们的，所以最好还是听他们的。","start":105.59,"end":113.99000000000001},{"en":"W: In retrospect, I wish I had listened to him. But I didn't and now I don't want to give up my topic as I've already invested so much time and energy.","cn":"现在回想起来，我真希望我当时听了他的话。但我没有，现在我不想放弃我的主题，因为我已经投入了这么多时间和精力。","start":113.99000000000001,"end":124.49},{"en":"M: If you're committed to your current topic, maybe you could make some adjustments rather than abandoning it completely. What is your topic?","cn":"如果你致力于当前的主题，也许你可以做一些调整，而不是完全放弃它。你的话题是什么？","start":124.49,"end":132.79},{"en":"W: It's depictions of femininity in folklore from the south of the country.","cn":"是国家南部民间传说中对女性气质的描述。","start":132.79,"end":137.99},{"en":"M: That's pretty narrow. You could find more material if you made the topic broader. Maybe by including other kinds of depictions.","cn":"这个范围很窄。如果你把话题扩大，你就能找到更多的材料。也许可以加入其他类型的描述。","start":137.99,"end":146.19},{"en":"W: Broadening the topic is a great idea. I'll start by including folklore from other regions of the country.","cn":"拓宽话题是个好主意。我将从国家其他地区的民间传说开始。","start":146.19,"end":153.29},{"en":"Questions 1 to 4 are based on the conversation you have just heard.","cn":"请根据所听对话回答第 1-4 题。","start":153.29,"end":158.09},{"en":"1. What does the woman say about her dissertation?","cn":"1. 这位女士对她的论文怎么说？","start":158.09,"end":162.99},{"en":"2. What does the man say about his professor?","cn":"2. 这位男士怎么说他的教授？","start":175.29,"end":179.99},{"en":"3. What does the woman say about her professor?","cn":"3. 这位女士怎么说他的教授？","start":192.79,"end":198.09},{"en":"4. What do we learn the woman will do to complete her dissertation?","cn":"4. 我们了解到这位女士将做什么来完成她的论文？","start":210.39,"end":217.99},{"en":"Conversation Two","cn":"对话 二","start":228.79,"end":230.99},{"en":"W: Today on Book Talk, we are lucky enough to host John Robbins and discuss his new book Why Americans are fat and how we can lose weight.","cn":"在今天的 “书谈” 节目中，我们有幸邀请到约翰·罗宾斯，和大家一起讨论他的新书《美国人为什么胖以及我们如何减肥》。","start":230.99,"end":241.74},{"en":"John isn't just a respected writer, he's also one of the rare celebrity authors writing about science today.","cn":"约翰不仅是一位受人尊敬的作家，他还是当今少有的撰写科学题材的名人作家之一。","start":241.74,"end":249.99},{"en":"M: Thanks for having me, Rebecca. But I'm hardly a celebrity.","cn":"谢谢你邀请我，丽贝卡。但我算不上名人。","start":249.99,"end":253.99},{"en":"W: That's very modest of you to say considering that your four books have sold a total of seven million copies worldwide.","cn":"考虑到你的四本书在全球共销售了七百万册，你这么说还真是谦虚。","start":253.99,"end":261.72},{"en":"And they've been translated into 12 different languages.","cn":"它们被翻译成 12 种不同的语言。","start":261.72,"end":265.92},{"en":"What makes people so fascinated with your work?","cn":"是什么让人们对你的作品如此着迷？","start":265.92,"end":269.19},{"en":"M: Well, people read my books because more than sixty percent of Americans are overweight or obese and other countries are facing similar problems.","cn":"人们读我的书是因为超过 60% 的美国人超重或肥胖，其他国家也面临着类似的问题。","start":269.19,"end":279.69},{"en":"Basically, we all want to know how to fix things.","cn":"基本上，我们都想知道如何解决问题。","start":279.69,"end":283.09000000000003},{"en":"W: We certainly do. I've read your new book and it's fabulous, especially when it comes to the way you make difficult science easy for laymen to understand. That's no small achievement.","cn":"我们当然有。我读了你的新书，非常棒，尤其是你把难懂的科学讲得通俗易懂。这是一个不小的成就。","start":283.09000000000003,"end":295.69},{"en":"M: I'm glad to hear you find my work accessible, because I was worried when I wrote it that discussing the science might make the book more suited for a specialist audience.","cn":"我很高兴听到你觉得我的作品很容易理解，因为我在写这本书的时候担心，讨论科学可能会让这本书更适合专业读者。","start":295.69,"end":306.79},{"en":"My last book was written primarily for the medical community.","cn":"我上一本书主要是为医学界写的。","start":306.8,"end":310.52},{"en":"But this time, I want to help ordinary people take control of their weight.","cn":"但这一次，我想帮助普通人控制他们的体重。","start":310.52,"end":316.19},{"en":"W: And how do you suggest they do that? Can you give us the basics of your advice for people who want to lose weight?","cn":"你建议他们怎么做？你能给那些想减肥的人一些基本的建议吗？","start":316.19,"end":323.19},{"en":"M: Briefly, I argue that every person needs to consider their metabolism and eat what suits their body's needs.","cn":"简单地说，我认为每个人都需要考虑他们的新陈代谢，吃适合他们身体需要的东西。","start":323.19,"end":331.29},{"en":"I don't advocate one single diet.","cn":"我不提倡单一的饮食。","start":331.29,"end":334.22},{"en":"Some people should eat more carbohydrates than others and different people need different amounts of protein and fat.","cn":"有些人应该比其他人吃更多的碳水化合物，不同的人需要不同数量的蛋白质和脂肪。","start":334.22,"end":340.99},{"en":"W: But you do have some recommendations for everyone, including eating ten servings of vegetables and three of fruit a day.","cn":"但你确实对每个人都有一些建议，包括每天吃十份蔬菜和三份水果。","start":340.99,"end":349.74},{"en":"We'll talk about those recommendations next.","cn":"我们接下来会讨论这些建议。","start":349.74,"end":352.48},{"en":"But now we need to take a short break for a message from our sponsor.","cn":"但现在我们需要稍作休息听听赞助商的消息。","start":352.48,"end":357.49},{"en":"Questions 5 to 8 are based on the conversation you have just heard.","cn":"请根据所听对话回答第 5-8 题。","start":357.49,"end":361.99},{"en":"5. What does the woman say about the man in her introduction?","cn":"5. 关于这位男士，该女士在介绍中说了什么？","start":361.99,"end":368.99},{"en":"6. What has motivated the man to write his books?","cn":"6. 该男士写书的动机是什么？","start":380.19,"end":385.99},{"en":"7. Who does the man say his last book was mainly written for?","cn":"7. 该男士说他上一本书主要是为谁写的？","start":397.89,"end":403.99},{"en":"8. What does the man recommend people do?","cn":"8. 该男士推荐大家做什么？","start":416.29,"end":422.19}],"questionCount":8,"audioPath":"/static/cet6/cet6_2022_12_set1_long_dialogue.m4a"},{"id":"cet6-conversation-202209-s1","exam":"cet6","scope":"section","category":"conversation","categoryName":"长对话","title":"2022 年 09 月 · 第 1/2 套共用","duration":434.95,"questions":[{"num":1,"stem":"What does the man say about the weekly program?","options":["It enables people to earn more money.","It teaches the importance of financing.","It helps people with budgeting.","It introduces a novel way to invest."],"stemZh":"关于这档周播节目，男士介绍了什么？","optionsZh":["它能使人们赚到更多的钱。","它传授理财规划的重要性。","它帮助人们制定和执行预算。","它介绍了一种全新的投资方式。"],"answer":"C","analysis":"男士在节目开场白中明确介绍，《金钱那些事》是一档帮助听众管理财务的周播节目，当期主题聚焦预算编制（budgeting）。选项 C 准确概括了节目的服务属性与当期核心议题。A、B、D 项中的增加收入、传授理财重要性及新型投资均属于无中生有的干扰项。","start":166.93,"answerSentenceIndices":[5,6]},{"num":2,"stem":"What did the man read recently?","options":["Many Americans are not satisfied with their income.","Many Americans have no idea about how to invest.","Most Americans do not know how to save money.","Most Americans do not stick to a budget."],"stemZh":"男士最近读到了什么相关数据？","optionsZh":["许多美国人对自己的收入状况并不满意。","许多美国人根本不知道如何进行投资。","大多数美国人不知道应该如何存钱。","大多数美国人没有坚持执行预算。"],"answer":"D","analysis":"男士提到他最近读到仅有41%的美国人能坚持遵守预算（adhere to a budget）。从逻辑上反向推导，即绝大多数（59%）美国人并未遵循预算。选项 D 将 adhere to 准确替换为 stick to，并对统计数据作了精准的反向等价表述，故为正确答案。","start":184.2,"answerSentenceIndices":[12]},{"num":3,"stem":"What does the woman suggest the man do first to avoid getting into debt?","options":["Keep track of his money.","Live within his means.","Find more sources of income.","Refrain from buying luxuries."],"stemZh":"女士建议男士首先采取什么措施来避免负债？","optionsZh":["记录并追踪自己的资金流向。","量入为出，合理消费。","开拓更多的收入来源。","克制购买奢侈品的冲动。"],"answer":"A","analysis":"在男士询问如何防止开销失控并避免债务时，女士强调首要关键在于记录与追踪资金去向（keeping track of your money），进而掌握收支细节。选项 A 与女士的核心建议直接吻合，故为正确答案。","start":200.9,"answerSentenceIndices":[10,11,13]},{"num":4,"stem":"What does the woman say about online shopping?","options":["It offers a greater variety of items.","It helps avoid unnecessary spending.","It changes one's way of living.","It saves one's time for shopping."],"stemZh":"关于网上购物，女士说了什么？","optionsZh":["它提供了种类更为丰富的商品。","它有助于避免不必要的花销。","它改变了人们的日常生活方式。","它节省了人们日常购物的时间。"],"answer":"B","analysis":"女士在提出削减开支的建议时指出，网购能够帮助消费者规避实体店中随处可见的即兴诱惑（unnecessary temptations，如顺手拿巧克力），从而遏制额外花销。选项 B 将避免消费诱惑引申概括为避免不必要的花销，故为正确答案。","start":220.7,"answerSentenceIndices":[25]},{"num":5,"stem":"What does the woman say about the flat?","options":["It is brand-new.","It has plenty of rooms.","It belongs to her mother.","It has been vacant for months."],"stemZh":"关于这套公寓，女士说明了什么？","optionsZh":["公寓是刚刚建成的全新房产。","公寓内部有非常多的房间。","这套房产归她的母亲所有。","这套房子已经空置了数月。"],"answer":"C","analysis":"女士在向男士介绍房屋背景时明确说明，该房产属于自己的母亲（belongs to my mother），因母亲健康状况欠佳搬来同住才将其出租。选项 C 准确反映了事实。A 项中全部换新的是房内家电（appliances）而非整套公寓本身。","start":366.8,"answerSentenceIndices":[37]},{"num":6,"stem":"What is the man's chief consideration in looking for a flat?","options":["Space.","Tranquillity.","Appliances.","Location."],"stemZh":"男士找房时最核心的考量因素是什么？","optionsZh":["空间面积。","环境是否安静。","配套家用电器。","地理交通位置。"],"answer":"B","analysis":"男士使用“the big question”引出他最关切的核心问题——噪音与邻居情况，并坦言此前长期饱受嘈杂邻居日夜骚扰之苦；女士随即说明此处的清幽环境十分契合对安静（tranquility）的追求。选项 B 准确锁定了男士的核心诉求，故为正确答案。","start":384,"answerSentenceIndices":[42,44]},{"num":7,"stem":"What does the man have to do on signing the contract?","options":["Talk to his wife about the contract terms.","Pay the first month's rent and a deposit.","Check the references of the flat owner.","Consult his solicitor one more time."],"stemZh":"男士在签订租房合同时必须做什么？","optionsZh":["与妻子商议合同的具体条款。","支付首月租金和一笔押金。","核查房东的个人背景与信誉。","再次向自己的律师进行咨询。"],"answer":"B","analysis":"女士在交代签约要求时指出，首月租金与押金在签署合同时是强制缴纳的项目（mandatory）。选项 B 对此条款进行了原义呈现，故为正确答案。","start":402.9,"answerSentenceIndices":[47]},{"num":8,"stem":"Why does the man say his wife will feel very excited if they move into the flat?","options":["She can have a wonderful view of the pond.","She will be much closer to her work place.","She can make friends with new neighbours.","She will have plenty of space for her shoes."],"stemZh":"男士为什么说如果搬进这套公寓，他的妻子会格外兴奋？","optionsZh":["她可以饱览窗外池塘的秀美风光。","她上班通勤的距离会缩短很多。","她可以结识新邻居并建立友谊。","她将有充裕的空间来存放鞋子。"],"answer":"D","analysis":"男士在看房时提到妻子鞋子极多，听到公寓有充裕的衣橱壁橱后十分欣喜，并在对话结尾感叹妻子若搬入会非常兴奋（thrilled），因为终于有足够大的衣柜存放所有鞋子。选项 D 准确概括了兴奋的缘由，故为正确答案。","start":421.2,"answerSentenceIndices":[50]}],"sentences":[{"en":"College English Test Band 6","cn":"大学英语等级考试（六级）","start":0.3,"end":3.49},{"en":"Part II Listening Comprehension","cn":"第二部分 听力理解","start":3.5,"end":6.59},{"en":"Section A","cn":"A 节","start":6.6,"end":8.05},{"en":"Directions: In this section, you will hear two long conversations. At the end of each conversation, you will hear four questions. Both the conversation and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A) , B) , C) and D) . Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.","cn":"考试说明：在这一部分，你将听到两个长对话。每段对话结尾会有四个问题。对话和问题都只读一遍。听到问题后从 A、B、C、D 四个选项中选出最佳答案。然后在答题纸 1 上相应的字母中间划上横线（涂满）。","start":8.05,"end":37.39},{"en":"Conversation One","cn":"对话 一","start":37.4,"end":39.99},{"en":"M: Welcome to Money Matters, a weekly program that helps you manage your money.","cn":"男：欢迎来到《Money Matters》，这是一个帮助大家管理金钱的每周节目。","start":40,"end":45.26},{"en":"Tonight, I'II be talking to Mary Johnson about budgeting.","cn":"今晚，我将和玛丽·约翰逊谈论预算问题。","start":45.26,"end":49.79},{"en":"W: Hello, everyone.","cn":"女：大家好。","start":49.8,"end":51.49},{"en":"M: There's a magic about money, when it's not planned for, tracked, and kept a record of, it literally disappears.","cn":"男：钱有一种魔力，当它没被计划使用、跟踪和记录时，它就这样消失了。","start":51.5,"end":59.69},{"en":"What are some of the steps we can take to prevent this from happening?","cn":"我们可以采取哪些措施来防止这种情况发生？","start":59.7,"end":63.59},{"en":"W: Well, it's all about keeping track of your money.","cn":"女：嗯，重要的是要跟踪记录你的钱。","start":63.6,"end":67.09},{"en":"If you don't do that, you'll never be able to set any goals for your budget or have the discipline to stick to them.","cn":"如果你不这样做，你将永远无法为你的预算设定任何目标，或靠自制力坚持下去。","start":67.1,"end":73.78999999999999},{"en":"M: That's easier said than done. I read recently that only 41% of Americans adhere to a budget.","cn":"男：说起来容易做起来难。我最近读到，只有 41% 的美国人坚持做预算。","start":73.8,"end":82.19},{"en":"W: Yes, but knowing what you earn and what you spend can give you reassurance that you won't get into debt in the first place.","cn":"女：是的，但了解你的收入和支出情况可以让你放心，你一开始就不会负债。","start":82.2,"end":89.84},{"en":"You can do this by adding up all of your sources of income you have, and writing them all down on a piece of paper.","cn":"你可以通过把所有的收入来源加起来，并把它们都写在一张纸上来做到这一点。","start":89.84,"end":96.57},{"en":"On the same page, write down all of your monthly expenses.","cn":"在同一页上，写下你每月的所有花销。","start":96.57,"end":100.89},{"en":"M: I'm always amazed at how much my expenses add up.","cn":"男：我每次把所有这些花费加起来时，都会感到吃惊。","start":100.9,"end":104.74000000000001},{"en":"But designating each item as an income or an expense really helps me have a much better sense of all my spending.","cn":"但是把每件东西都列为收入或支出确实有助于我更好地了解我收支情况。","start":104.74000000000001,"end":113.39},{"en":"W: Right. Most people have no idea how much they spend each day, let alone each week or month, no matter how careful they are.","cn":"女：对。不管花钱有多谨慎，大多数人不知道他们每天花了多少钱，更不用说每周或每月了。","start":113.4,"end":122.37},{"en":"Next, subtract your monthly expenses from income.","cn":"接下来，从收入中减去你的每月开支。","start":122.37,"end":126.04},{"en":"If the result is positive, you are living within your means.","cn":"如果结果为正，你就是量入为出。","start":126.04,"end":129.95},{"en":"If the result is a negative number, you're going to have to cut back on your spending.","cn":"如果结果是负数，你就得削减开支了。","start":129.95,"end":134.89},{"en":"M: I'm usually a negative number.","cn":"男：我通常算出来是负数。","start":134.9,"end":137.54},{"en":"I just can't resist the allure of all those prestigious goods.","cn":"我就是无法抗拒那些名牌商品的诱惑。","start":137.54,"end":142.09},{"en":"W: Well, it's not a catastrophe, but you do have to make some changes.","cn":"女：嗯，这也不是什么严重的事儿，但是你必须做出一些改变。","start":142.1,"end":146.95},{"en":"Try cutting back on those non-essential items, sell some stuff in your attic, or shop online to avoid unnecessary temptations like chocolate.","cn":"试着减少那些非必要的物品，卖掉阁楼上的一些东西，或在网上购物以避免不必要的诱惑，如巧克力。","start":146.95,"end":157.49},{"en":"Failing that, you can always find yourself a part-time job.","cn":"如果做不到这一点，你总能找到一份兼职工作吧。","start":157.5,"end":161.59},{"en":"Questions 1 to 4 are based on the conversation you have just heard.","cn":"请根据所听对话回答第 1-4 题。","start":161.6,"end":166.93},{"en":"Q 1: What does the man say about the weekly program?","cn":"问题 1：男士对这个每周节目有什么看法？","start":166.93,"end":173.09},{"en":"Q 2: What did the man read recently?","cn":"问题 2：男士最近读了什么？","start":184.2,"end":188.99},{"en":"Q 3: What does the woman suggest the man do first to avoid getting into debt?","cn":"问题 3：女士建议男士首先做什么来避免负债？","start":200.9,"end":208.09},{"en":"Q 4: What does the woman say about online shopping?","cn":"问题 4：女士对网上购物有什么看法？","start":220.7,"end":225.99},{"en":"Conversation Two","cn":"对话 二","start":238.2,"end":240.69},{"en":"M: Hi there. I've come to see the flat. My name is Mark Adams. We spoke on the phone on Wednesday.","cn":"男：你好。我是来看公寓的。我叫马克·亚当斯。我们星期三通过电话。","start":240.7,"end":247.49},{"en":"W: Hi Mark. Come on up. I'II buzz you in. Green door, on the second floor on the right side.","cn":"女：嗨，马克。上来吧。我让你进来。绿色的门，在二楼的右边。","start":247.5,"end":256.54},{"en":"Nice to meet you, I spoke to all your references and they all checked out okay.","cn":"很高兴见到你，我和你的推荐人都谈过，他们检查了，都没问题。","start":256.55,"end":261.84},{"en":"So let me show you around.","cn":"让我带你看看吧。","start":261.84,"end":263.89},{"en":"The place actually belongs to my mother, but her health isn't great, so we finally managed to persuade her to move in with us and rent this old place out.","cn":"这个地方实际上属于我妈妈，但是她的健康状况不太好，所以我们最终设法说服她搬来和我们一起住，把这个旧地方租出去。","start":263.9,"end":273.59000000000003},{"en":"M: It's a great size, plenty of space, very versatile. I think it's a winner for us.","cn":"男：房子很大，空间充足，用途广泛。我觉得我们是赢家啊。","start":273.6,"end":280.69},{"en":"W: Yes. All the appliances are brand new. There's a washing machine and a tumble dryer in the utility room next to the kitchen.","cn":"女：是的。所有的电器都是全新的。厨房旁边的杂物间里有一台洗衣机和一台滚筒式烘干机。","start":280.7,"end":288.59000000000003},{"en":"M: Lots of closet space too, which is fabulous.","cn":"男：有很多壁橱空间，这太棒了。","start":288.6,"end":292.58},{"en":"My wife has a ridiculous number of shoes.","cn":"我妻子的鞋子数量多得离谱。","start":292.58,"end":295.74},{"en":"Now, the big question: What about noise and the neighbors?","cn":"现在，最大的问题是：噪音大不大，邻居怎么样？","start":295.74,"end":300.49},{"en":"W: Well, all the neighbors are elderly, so no noisy kids, and the back of the house overlooks a clear and peaceful pond, so it's perfect if tranquility is what you are looking for.","cn":"女：嗯，所有的邻居都是老年人，所以没有吵闹的孩子，房子的后面可以俯瞰一个清澈宁静的池塘，所以如果你想要安静的环境，那就太完美了。","start":300.5,"end":312.29},{"en":"M: That's good news. We've been living in a less than glamorous part of Aberdeen, constantly harassed day and night by noisy neighbors.","cn":"男：这是个好消息。我们一直住在阿伯丁的一个不那么迷人的地方，经常被嘈杂的邻居们日夜骚扰。","start":312.3,"end":322.19},{"en":"Getting to work was a nightmare too. As we only have one car. And my wife has to use it as she works nights at the hospital.","cn":"上班也是一场噩梦。因为我们只有一辆车。而我的妻子必须要用车，因为她晚上在医院工作。","start":322.2,"end":330.39},{"en":"W: Well, if you like the place, it's yours, as soon as I get a contract drawn up with the solicitor.","cn":"女：嗯，如果你喜欢这个地方，只要我和律师签了合同，它就是你的了。","start":330.4,"end":336.79},{"en":"The first month's rent and a deposit are mandatory on signing the contract, then we can work out when is the best day for you to pay rent each month.","cn":"第一个月的租金和押金是签订合同时必须支付的，然后我们可以确定你每月支付租金的最佳日期。","start":336.79,"end":346.29},{"en":"M: We'll be incredibly happy to be your new tenants.","cn":"男：我们非常高兴成为你的新房客。","start":346.3,"end":349.88},{"en":"Thank you so much.","cn":"太谢谢你了。","start":349.88,"end":351.94},{"en":"My wife will be thrilled to get out of the shabby place we are now in and start filling those wardrobes with all those shoes.","cn":"我的妻子会很高兴离开我们现在的破地方，并开始将所有的鞋子填满那些橱柜。","start":351.94,"end":361.57},{"en":"Questions 5 to 8 are based on the conversation you have just heard.","cn":"请根据所听对话回答第 5-8 题。","start":361.57,"end":366.79},{"en":"Q 5: What does the woman say about the flat?","cn":"问题 5：女士对公寓有什么看法？","start":366.8,"end":371.11},{"en":"Q 6: What is the man's chief consideration in looking for a flat?","cn":"问题 6：男士在找公寓时最主要的考虑是什么？","start":384,"end":391.11},{"en":"Q 7: What does the man have to do on signing the contract?","cn":"问题 7：男士在签合同时要做什么？","start":402.9,"end":409.9},{"en":"Q 8: Why does the man say his wife will feel very excited if they move into the flat?","cn":"问题 8：为什么男士说如果他们搬进公寓，他的妻子会感到非常兴奋？","start":421.2,"end":429.83}],"questionCount":8,"audioPath":"/static/cet6/cet6_2022_09_set1_long_dialogue.m4a"}]}
+{
+  "key": "cet6-2022-December-s1",
+  "papers": [
+    {
+      "id": "cet6-passage-202212-s1",
+      "exam": "cet6",
+      "scope": "section",
+      "category": "passage",
+      "categoryName": "听力篇章",
+      "title": "2022 年 12 月 · 第 1 套",
+      "duration": 419.71,
+      "questions": [
+        {
+          "num": 9,
+          "stem": "What did researchers discover about rats placed briefly in a stressful situation?",
+          "options": [
+            "The rate of their growth increased dramatically.",
+            "The growth of their new brain cells doubled.",
+            "They began to show signs of depression.",
+            "They began to get irritated and restless."
+          ],
+          "stemZh": "研究人员在大鼠短暂处于压力环境后发现了什么？",
+          "optionsZh": [
+            "大鼠的生长速率出现了急剧攀升。",
+            "大鼠新脑细胞的生成量增加了一倍。",
+            "大鼠开始显现出抑郁症的早期迹象。",
+            "大鼠开始表现出烦躁与坐立难安。"
+          ],
+          "answer": "B",
+          "analysis": "讲话者在阐释适度压力对大脑的积极效用时列举了实验数据，明确指出承受短暂压力数小时的大鼠“新脑细胞生长量翻倍”（doubled the growth of new brain cells）。B项与原文语义完全一致，为正确选项。A项偷换主干为全身生长速率；C、D项与实验中展现的认知强化效果背道而驰。",
+          "start": 155.7,
+          "answerSentenceIndices": [
+            6
+          ]
+        },
+        {
+          "num": 10,
+          "stem": "Why do people tend to have clearer memories of dangerous situations they have encountered?",
+          "options": [
+            "To avoid them in the future.",
+            "To warn others against them.",
+            "To make good sense of them.",
+            "To reflect on their causes."
+          ],
+          "stemZh": "为什么人们对曾遭遇过的险境往往记忆更加深刻？",
+          "optionsZh": [
+            "为了在未来再度面对时成功避开。",
+            "为了向他人发出预警以防重蹈覆辙。",
+            "为了全面合理解释所遭遇的危机。",
+            "为了深入反思险境形成的根本诱因。"
+          ],
+          "answer": "A",
+          "analysis": "讲话者从进化生物学角度分析记忆机制，指出动物与人类强化对险境的记忆，根本目的在于汲取教训并在未来规避同类危险（avoid them in the future）。A项精准契合这一进化解释，故选A。B、C、D项均未在生物机能解释中提及。",
+          "start": 176,
+          "answerSentenceIndices": [
+            12,
+            13,
+            14
+          ]
+        },
+        {
+          "num": 11,
+          "stem": "What do scientists believe chronic stress can do?",
+          "options": [
+            "Produce a surprising healing effect.",
+            "Weaken one's immunity in the long run.",
+            "Make people more susceptible to illness.",
+            "Provide protection against mental illnesses."
+          ],
+          "stemZh": "科学家认为长期慢性压力会造成什么后果？",
+          "optionsZh": [
+            "产生令人惊叹的机体自我疗愈效果。",
+            "从长远来看彻底摧毁人体免疫系统。",
+            "让人体更容易遭受疾病的侵袭。",
+            "为抵御各类心理精神疾患提供庇护。"
+          ],
+          "answer": "C",
+          "analysis": "文中在对比急性压力与慢性压力的影响时指出，长期持续的压力（chronic stress）会削弱抵抗力，导致机体“更容易罹患疾病”（more prone to illness）。选项C中的 susceptible to illness 与原文中的 prone to illness 构成核心同义替换，故选C。A、D项属于短期适度压力的益处；B项言过其实。",
+          "start": 196.1,
+          "answerSentenceIndices": [
+            17
+          ]
+        },
+        {
+          "num": 12,
+          "stem": "What does the speaker say is a common problem with managers?",
+          "options": [
+            "Placing their own interests over their staff's.",
+            "Being overwhelmed by their daily routines.",
+            "Lacking the ability to relate to their staff.",
+            "Spending too much time handling email."
+          ],
+          "stemZh": "讲话者指出管理者普遍存在的一个通病是什么？",
+          "optionsZh": [
+            "习惯将个人私利置于员工利益之上。",
+            "经常被繁杂的日常事务搞得心力交瘁。",
+            "缺乏与下属建立共情与维系纽带的能力。",
+            "在处理电子邮件上耗费了过多的精力与时间。"
+          ],
+          "answer": "D",
+          "analysis": "讲话者深刻剖析了当代管理困境，指出诸多管理者沉溺于收件箱管理，将其置于更为重要的人事管理之上（prioritize email management over people management / obsession with managing their inbox），本质上即在处理邮件上耗费了过度时间。D项准确抓住了这一核心症结，故选D。A、B、C项虽具有迷惑性，但偏离了邮件困境这一核心论题。",
+          "start": 345.06,
+          "answerSentenceIndices": [
+            28,
+            29
+          ]
+        },
+        {
+          "num": 13,
+          "stem": "What may happen when managers ignore minor problems?",
+          "options": [
+            "Their leadership may be challenged.",
+            "Their companies may go bankrupt.",
+            "Unexpected events may occur.",
+            "Major problems may result."
+          ],
+          "stemZh": "当管理者对细小问题视而不见时，可能会引发什么后果？",
+          "optionsZh": [
+            "其领导权威与威信可能遭受严峻挑战。",
+            "其所在的企业可能会陷入破产倒闭困境。",
+            "团队内部可能会接连发生意外变故。",
+            "细小纰漏最终可能会演变成严重的重大危机。"
+          ],
+          "answer": "D",
+          "analysis": "原文阐述了疏忽管理带来的恶果：初期看似轻微的瑕疵（mild problems）若得不到及时干预，最终必将不可阻挡地升级转变为“重大问题或全面危机”（major problem or crisis）。选项D准确还原了“小问题酿成大祸”的因果演变，为正确答案。A、B项过度夸大，C项未切中要害。",
+          "start": 363.6,
+          "answerSentenceIndices": [
+            30
+          ]
+        },
+        {
+          "num": 14,
+          "stem": "What are leaders expected to do in pursuing their strategic goals?",
+          "options": [
+            "Keep an eye on their employees.",
+            "Motivate and inspire their team.",
+            "Sacrifice some of the immediate goals.",
+            "Have greater ambition in overall planning."
+          ],
+          "stemZh": "领导者在带领团队追求战略目标的过程中被期望做到什么？",
+          "optionsZh": [
+            "时刻对员工的一举一动保持监督警惕。",
+            "充分调动团队士气并给予激励与鼓舞。",
+            "必要时果断牺牲掉一部分眼前利益目标。",
+            "在进行长远全局规划时展现更大的抱负。"
+          ],
+          "answer": "B",
+          "analysis": "讲话者在界定领导核心职责时明确提到，领导者在聚焦长期战略规划时，首要责任在于“激励和鼓舞团队成员”（motivate and inspire their team）。B选项完全复现了原文的核心动宾搭配，故选B。A项监督员工偏向微观管理；C、D项均非原文针对战略目标提出的核心诉求。",
+          "start": 381.4,
+          "answerSentenceIndices": [
+            31
+          ]
+        },
+        {
+          "num": 15,
+          "stem": "How can a manager best avoid being distracted by email?",
+          "options": [
+            "Cultivate self-control.",
+            "Filter their email boxes.",
+            "Respond only after work.",
+            "Check only when necessary."
+          ],
+          "stemZh": "管理者怎样才能最有效地避免被电子邮件过度分散注意力？",
+          "optionsZh": [
+            "锤炼并培养自身的自制力。",
+            "对个人电子邮箱进行严格分类过滤。",
+            "规定自己仅在下班时间之后回复邮件。",
+            "只有在万分紧急必要之时才查阅邮件。"
+          ],
+          "answer": "A",
+          "analysis": "针对管理者频频被邮件打断的顽疾，讲话者给出的根本良方是“培养自控力”（cultivating self-control），随后提到的定时查收、关闭弹窗等技巧皆为锻炼自控力的具体衍生手段。选项A直击解决方案的本质，为正确选项。B、C、D项均属局部操作细节或片面臆断。",
+          "start": 400.9,
+          "answerSentenceIndices": [
+            34,
+            35
+          ]
+        }
+      ],
+      "sentences": [
+        {
+          "en": "Section B",
+          "cn": "B 节",
+          "start": 0,
+          "end": 1.19
+        },
+        {
+          "en": "Directions: In this section, you will hear two passages. At the end of each passage, you will hear some questions. Both the passage and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A) , B) , C) and D) . Then mark the corresponding letter on Answer Sheet 1 with a single line through the center.",
+          "cn": "考试说明：在这个部分，你将听到两段文章。在每段文章结尾你将听到三到四个问题。文章和问题都只读一遍。听到问题后，从 A、B、C、D 四个选项中选出最佳答案。然后在答题纸 1 的相应字母中间标上横线（涂满）。",
+          "start": 1.2,
+          "end": 27.59
+        },
+        {
+          "en": "Passage One",
+          "cn": "文章 一",
+          "start": 27.6,
+          "end": 29.89
+        },
+        {
+          "en": "Stress is often depicted as negative, but research shows that moderate amounts of it can be beneficial for your brain and your body.",
+          "cn": "压力通常被描述为消极的，但研究表明，适量的压力对你的大脑和身体都有好处。",
+          "start": 29.9,
+          "end": 39.49
+        },
+        {
+          "en": "First, the benefits for the brain.",
+          "cn": "首先，对大脑的好处。",
+          "start": 39.5,
+          "end": 42.63
+        },
+        {
+          "en": "Studies have shown that short periods of stress can actually bolster cognitive functioning.",
+          "cn": "研究表明，短期的压力实际上可以增强认知功能。",
+          "start": 42.63,
+          "end": 48.89
+        },
+        {
+          "en": "Researchers discovered that placing rats in a stressful situation for just a few hours doubled the growth of new brain cells.",
+          "cn": "研究人员发现，将老鼠置于压力环境中仅几个小时，新脑细胞的生长就会增加一倍。",
+          "start": 48.9,
+          "end": 58.18
+        },
+        {
+          "en": "The rats also did better on a memory test later on.",
+          "cn": "老鼠在随后的记忆测试中也表现得更好。",
+          "start": 58.18,
+          "end": 62.94
+        },
+        {
+          "en": "Scientists think the same thing happens in humans.",
+          "cn": "科学家认为同样的事情也发生在人类身上。",
+          "start": 62.94,
+          "end": 67.69
+        },
+        {
+          "en": "But how does stress improve memory?",
+          "cn": "但是压力是如何提高记忆力的呢？",
+          "start": 67.7,
+          "end": 71.18
+        },
+        {
+          "en": "It's simple.",
+          "cn": "这很简单。",
+          "start": 71.18,
+          "end": 72.67
+        },
+        {
+          "en": "When your brain cells multiply your memory can improve.",
+          "cn": "当你的脑细胞增加时，你的记忆力就会提高。",
+          "start": 72.67,
+          "end": 77.09
+        },
+        {
+          "en": "Viewed from a biological perspective, this makes sense, because animals that are better at remembering dangerous situations can avoid them in the future.",
+          "cn": "从生物学的角度来看，这是有道理的，因为动物更善于记住危险情况，在未来可以避开它们。",
+          "start": 77.09,
+          "end": 87.39
+        },
+        {
+          "en": "lf an animal encounters a predator and escapes, for example, it's important to remember where and when that encounter happened.",
+          "cn": "例如，如果一只动物遭遇了捕食者并逃脱了，记住遭遇发生的时间和地点是很重要的。",
+          "start": 87.4,
+          "end": 96.83
+        },
+        {
+          "en": "Experts assert that the same principle applies to humans.",
+          "cn": "专家们断言，同样的原则也适用于人类。",
+          "start": 96.83,
+          "end": 101.19
+        },
+        {
+          "en": "Now let's turn to how stress benefits the body.",
+          "cn": "现在让我们看看压力是如何对身体有益的。",
+          "start": 101.2,
+          "end": 105.97
+        },
+        {
+          "en": "This may come as a surprise to laymen, but experts say that stress can keep you from getting sick.",
+          "cn": "这可能会让外行人感到惊讶，但专家说，压力可以让你远离疾病。",
+          "start": 105.97,
+          "end": 113.72
+        },
+        {
+          "en": "Scientists concede that chronic stress can make you more prone to illness.",
+          "cn": "科学家承认，长期的压力会让你更容易生病。",
+          "start": 113.72,
+          "end": 118.49000000000001
+        },
+        {
+          "en": "But research shows that short periods of stress can actually provide some protection against getting sick because it increases your immune functioning.",
+          "cn": "但研究表明，短期的压力实际上可以提供一些预防疾病的保护，因为它可以增强你的免疫功能。",
+          "start": 118.5,
+          "end": 129.69
+        },
+        {
+          "en": "One study shows that rats that experienced brief stress had a surge of immune cell response, which makes the immune system better prepared to fight illness.",
+          "cn": "一项研究表明，经历短暂压力的老鼠的免疫细胞反应激增，这使得免疫系统更好地对抗疾病。",
+          "start": 129.7,
+          "end": 141.19
+        },
+        {
+          "en": "For humans, there is even evidence that experiencing stress before getting vaccinated could help make vaccines more effective.",
+          "cn": "对于人类来说，甚至有证据表明，在接种疫苗前经历压力有助于使疫苗更有效。",
+          "start": 141.2,
+          "end": 150.99
+        },
+        {
+          "en": "Questions 9 to 11 are based on the passage you have just heard.",
+          "cn": "问题 9 至问题 11 是基于你刚刚听到的这篇文章。",
+          "start": 151,
+          "end": 155.69
+        },
+        {
+          "en": "9. What did researchers discover about rats placed briefly in a stressful situation?",
+          "cn": "9. 研究人员把老鼠短暂地置于压力环境中，发现了什么？",
+          "start": 155.7,
+          "end": 163.29
+        },
+        {
+          "en": "10. Why do people tend to have clearer memories of dangerous situations they have encountered?",
+          "cn": "10. 为什么人们对他们遇到的危险情况有更清晰的记忆？",
+          "start": 176,
+          "end": 183.29
+        },
+        {
+          "en": "11. What do scientists believe chronic stress can do?",
+          "cn": "11. 科学家认为长期压力会造成什么后果？",
+          "start": 196.1,
+          "end": 213.29
+        },
+        {
+          "en": "Passage Two",
+          "cn": "文章 二",
+          "start": 214.21,
+          "end": 216.29
+        },
+        {
+          "en": "For many managers and people who work in leadership positions, dealing with emails is a dilemma.",
+          "cn": "对于许多经理和在领导岗位上工作的人来说，处理电子邮件是一件苦差事。",
+          "start": 216.3,
+          "end": 223.32
+        },
+        {
+          "en": "It's likely the\"unpredictable, uncontrollable, and ongoing nature of day-to-day email in terms of volume, importance, and urgency\" contributes to their levels of anxiety and to diminished leadership skills.",
+          "cn": "很可能是 “日常电子邮件在数量、重要性和紧迫性方面不可预测、不可控制和持续的性质” 导致了他们的焦虑水平和领导技能的下降。",
+          "start": 223.32,
+          "end": 239.29
+        },
+        {
+          "en": "That's because it's not unusual for many leaders to prioritize email management over people management.",
+          "cn": "这是因为许多领导者将电子邮件管理置于人员管理之上并不罕见。",
+          "start": 239.3,
+          "end": 247.04
+        },
+        {
+          "en": "An obsession with managing their inbox prevents them from dealing with their employees.",
+          "cn": "对管理收件箱的执念使他们无法与员工打交道。",
+          "start": 247.04,
+          "end": 252.99
+        },
+        {
+          "en": "As a result, they ignore the issues that might only be mild problems at first, until unfortunately, they inevitably transform into a major problem or crisis by virtue of neglect.",
+          "cn": "结果，他们忽视了那些一开始可能只是轻微问题的问题——不幸的是，由于忽视，它们不可避免地转变为大问题或危机。",
+          "start": 253,
+          "end": 267.39
+        },
+        {
+          "en": "As leaders, they are expected to motivate and inspire their team in pursuit of longer-term strategic goals and also less ambitiously but more practically, to monitor their daily output, to set clear expectations, and to give regular feedback.",
+          "cn": "作为领导，他们被期望在追求长期战略目标的同时激励和鼓舞团队，更务实地监控团队的日常产出，设定明确的期望，并定期给予反馈。",
+          "start": 267.4,
+          "end": 287.59000000000003
+        },
+        {
+          "en": "When presented with a choice between the appeal of their inbox and other more important activities, many sacrificed the latter Daily email demands have a negative impact on their goal progress.",
+          "cn": "当面对收件箱的吸引力和其他更重要的活动之间的选择时，许多人牺牲了后者，每日电子邮件的需求对他们的目标进度有负面影响。",
+          "start": 287.6,
+          "end": 301.19
+        },
+        {
+          "en": "This is because leaders must divert resources from other tasks to check, filter, and respond to emails.",
+          "cn": "这是因为领导者必须从其他任务中抽出资源来检查、过滤和回复电子邮件。",
+          "start": 301.2,
+          "end": 309.99
+        },
+        {
+          "en": "The solution is cultivating self-control, which is like a muscle.",
+          "cn": "解决办法就是培养自控力，就像肌肉一样。",
+          "start": 310,
+          "end": 314.86
+        },
+        {
+          "en": "lt can be strengthened or improved over time through exercise.",
+          "cn": "随着时间的推移，它可以通过锻炼得到加强或改善。",
+          "start": 314.86,
+          "end": 319.89
+        },
+        {
+          "en": "Some suggestions include: Making space in your diary for the only periods during which you'll be checking emails.",
+          "cn": "一些建议包括：在你的日记中只留出查看邮件的时间。",
+          "start": 319.9,
+          "end": 328.68
+        },
+        {
+          "en": "Setting a timer for yourself so you don't become distracted by your inbox for too long.",
+          "cn": "为自己设置一个计时器，这样你就不会被收件箱分心太久了。",
+          "start": 328.68,
+          "end": 334.88
+        },
+        {
+          "en": "Turning off email alerts so you're not interrupted by them.",
+          "cn": "关闭电子邮件提醒，这样你就不会被它们打扰。",
+          "start": 334.88,
+          "end": 340.09000000000003
+        },
+        {
+          "en": "Questions 12 to 15 are based on the passage you have just heard.",
+          "cn": "请根据听到的文章回答第 12-15 题。",
+          "start": 340.1,
+          "end": 345.06
+        },
+        {
+          "en": "12. What does the speaker say is a common problem with managers?",
+          "cn": "12. 发言者说经理们普遍存在的问题是什么？",
+          "start": 345.06,
+          "end": 351.39
+        },
+        {
+          "en": "13. What may happen when managers ignore minor problems?",
+          "cn": "13. 当管理者忽视小问题时会发生什么？",
+          "start": 363.6,
+          "end": 371.29
+        },
+        {
+          "en": "14. What are leaders expected to do in pursuing their strategic goals?",
+          "cn": "14. 在追求战略目标的过程中，领导者应该做些什么？",
+          "start": 381.4,
+          "end": 389.29
+        },
+        {
+          "en": "15. How can a manager best avoid being distracted by email?",
+          "cn": "15. 经理如何才能最好地避免被电子邮件分心？",
+          "start": 400.9,
+          "end": 408.39
+        }
+      ],
+      "questionCount": 7,
+      "audioPath": "/static/cet6/cet6_2022_12_set1_passage.m4a"
+    },
+    {
+      "id": "cet6-lecture-202212-s1",
+      "exam": "cet6",
+      "scope": "section",
+      "category": "lecture",
+      "categoryName": "讲座 / 谈话",
+      "title": "2022 年 12 月 · 第 1 套",
+      "duration": 782.24,
+      "questions": [
+        {
+          "num": 16,
+          "stem": "What does the speaker say a team of marketing professors has studied?",
+          "options": [
+            "The key to increasing healthy food supply.",
+            "The best way to improve marketing research.",
+            "The impact of advertisements on consumption.",
+            "The importance of the appearance of food."
+          ],
+          "stemZh": "讲话者提到营销学教授团队主要研究了什么课题？",
+          "optionsZh": [
+            "增加健康食品市场供给的核心关键。",
+            "改进与优化市场营销研究的最佳途径。",
+            "商业广告对大众消费行为模式的冲击。",
+            "食品外观呈现对消费选择的重要影响。"
+          ],
+          "answer": "D",
+          "analysis": "讲座开门见山指出，跨界营销学研究的核心切入点是食物的视觉特征（visual aspect of food / appearance of food）及其对人们食品选择的决定性影响。选项D将 visual aspect 同义转化为 appearance，精准对应研究主题，故选D。A、B、C项偏离了讲座关于“食物外观美学”的核心聚焦点。",
+          "start": 234.3,
+          "answerSentenceIndices": [
+            6,
+            7
+          ]
+        },
+        {
+          "num": 17,
+          "stem": "How have medical professionals tried to fight obesity?",
+          "options": [
+            "By focusing on the nutrients in different foods.",
+            "By emphasizing the diversity of food.",
+            "By stressing pleasing aesthetics of food.",
+            "By winning the support of marketing professors."
+          ],
+          "stemZh": "医疗专业人士以往是如何尝试抗击肥胖蔓延的？",
+          "optionsZh": [
+            "侧重强调与解析各类食物所含的营养成分。",
+            "大力倡导并强调日常食物摄入的多样性。",
+            "重点突出食物所能带来的令人愉悦的美感。",
+            "积极争取营销学学者与专家的学术支持。"
+          ],
+          "answer": "A",
+          "analysis": "讲话者回顾以往传统医疗方案时指出，医学界长期以来依赖于向公众宣讲食物的微观营养成分（focusing on the nutrients found in different foods），如剖析热量、糖分和脂肪，但这种理性说教成效有限。选项A与原文陈述完全契合，为正确答案。C项是营销学派提出的新思路而非医学界的传统做法。",
+          "start": 253.6,
+          "answerSentenceIndices": [
+            14,
+            15
+          ]
+        },
+        {
+          "num": 18,
+          "stem": "What can other companies learn from the example of the carrot promotion campaign?",
+          "options": [
+            "They can attract customers with the healthy qualities of their products.",
+            "They can boost sales of healthy foods by making them visually appealing.",
+            "They can turn to marketing professors for advice.",
+            "They can rely on advertising for sales promotion."
+          ],
+          "stemZh": "其他企业可以从胡萝卜营销推广案例中借鉴到什么经验？",
+          "optionsZh": [
+            "紧扣产品的天然健康特质来吸引目标客群。",
+            "通过增强视觉诱人美感来大幅拉动健康食品销量。",
+            "在产品滞销时主动寻求营销学教授的专业指导。",
+            "全面依赖高密度广告轰炸来实现产品促销。"
+          ],
+          "answer": "B",
+          "analysis": "案例说明胡萝卜推广活动打破了传统“说教其富含营养”的套路，转而强化其鲜艳亮丽的橙色与清脆口感等视觉感官美感，实现了销量大涨。研究人员据此倡议，其他健康食品企业亦可借鉴该策略，通过营造视觉吸引力（making them visually appealing / attractive）来拉动销售增长（boost / bolster sales）。故选B。A项正是胡萝卜推广案例特意避开的传统无效做法。",
+          "start": 272.3,
+          "answerSentenceIndices": [
+            25
+          ]
+        },
+        {
+          "num": 19,
+          "stem": "What does the speaker say about the cleaning products industry in recent years?",
+          "options": [
+            "It has witnessed a spectacular surge in demand.",
+            "It has met much criticism from environmentalists.",
+            "It has seen more small businesses offering environment-friendly products.",
+            "It has experienced increasingly fierce competition among global companies."
+          ],
+          "stemZh": "讲话者指出近年来家居清洁用品行业呈现出怎样的发展态势？",
+          "optionsZh": [
+            "市场对各类清洁产品的总需求量呈现爆发式增长。",
+            "行业整体生产模式遭遇了环保主义者的尖锐批评。",
+            "涌现出越来越多推出主打环保概念产品的小微企业。",
+            "跨国大型巨头企业之间的市场竞争愈发白热化。"
+          ],
+          "answer": "C",
+          "analysis": "讲话者在梳理清洁行业格局演变时强调，尽管传统跨国巨头依然庞大，但近年来显著的新趋势是环保型小微企业如雨后春笋般激增（witnessed a surge in the number of small businesses... offering more environment-friendly cleaning products）。选项C与原文描述完全一致，为正确答案。A项泛化为整体需求激增；B、D项在文中均无依据。",
+          "start": 454.6,
+          "answerSentenceIndices": [
+            34
+          ]
+        },
+        {
+          "num": 20,
+          "stem": "Why are newly developed cleaning products selling well?",
+          "options": [
+            "Consumers now know much more about technology.",
+            "Their mass production has sharply reduced the price.",
+            "Consumers tend to favor all that is novel.",
+            "Their quality has been greatly improved."
+          ],
+          "stemZh": "为什么这些新研发的清洁产品能够持续畅销？",
+          "optionsZh": [
+            "消费者如今对科学技术的认知与理解大为增进。",
+            "规模化量产使得此类产品的零售价格大幅下调。",
+            "当代消费者普遍对一切新奇前沿事物盲目追捧。",
+            "新产品的整体清洁工艺与质量较以往有了质的飞跃。"
+          ],
+          "answer": "A",
+          "analysis": "讲话者分析新产品热销的三大归因时着重阐述了第三点：公众的科技素养与认知广度空前提升（knowledge about technology has never been greater），不再怀疑仅用水与专利布料能达到去污杀菌效果。选项A准确对应了这一消费者心理转变，为正确选项。B、C、D项在文中均未被列为促成热销的论据。",
+          "start": 473.6,
+          "answerSentenceIndices": [
+            37,
+            38
+          ]
+        },
+        {
+          "num": 21,
+          "stem": "What are some customers doing to help promote non-traditional cleaning products?",
+          "options": [
+            "Purchasing only this kind of products for home cleaning.",
+            "Writing positive comments about them on social media.",
+            "Demonstrating on TV how effective these products are.",
+            "Telling one another about their incomparable virtues."
+          ],
+          "stemZh": "一些消费者正在通过什么方式助力推广非传统清洁产品？",
+          "optionsZh": [
+            "在家庭日常清洁中彻底只采购此类环保产品。",
+            "在社交媒体平台上公开发表称赞产品的正面评价。",
+            "亲自登上电视节目现场演示此类产品的神奇功效。",
+            "走街串巷向邻里亲友口口相传其无与伦比的优势。"
+          ],
+          "answer": "B",
+          "analysis": "原文指出这类新创品牌很少做传统硬广，其强劲增长很大程度上得益于消费者的自发安利——在社交平台上跟帖留言盛赞产品优点（leaving threads of comments on social media, praising their virtues）。选项B中 writing positive comments 完美重合原文 praising their virtues，故选B。C项把大众看的电视家务节目与普通消费者的行为相混淆。",
+          "start": 491.7,
+          "answerSentenceIndices": [
+            43
+          ]
+        },
+        {
+          "num": 22,
+          "stem": "What problem might be caused by the growing piles of coins in fountains?",
+          "options": [
+            "Increasing cleaners' workload.",
+            "Blocking the fountains' works.",
+            "Breaking a time-honored ritual.",
+            "Polluting the fountains' water."
+          ],
+          "stemZh": "喷泉水池中越积越多的硬币可能会造成什么隐患？",
+          "optionsZh": [
+            "极大加重环卫清洁工人的日常劳动作业负担。",
+            "导致喷泉底部的机械运转循环系统发生堵塞。",
+            "彻底破坏向水池许愿这一历经久远的传统仪式。",
+            "严重腐蚀并污染喷泉内部循环的整体水质。"
+          ],
+          "answer": "B",
+          "analysis": "讲话者引出喷泉硬币清理话题时指出，如果放任投掷的硬币日积月累，大量金属硬币将“卡死并堵塞喷泉的机械运转系统”（clog up the fountain's works）。选项B中的 blocking 与原文动词短语 clog up 构成精准替换，故选B。A、C、D项均属凭空臆造的非直接因果项。",
+          "start": 700.4,
+          "answerSentenceIndices": [
+            54,
+            55
+          ]
+        },
+        {
+          "num": 23,
+          "stem": "What does the speaker say about the coins collected from New York City's park fountains?",
+          "options": [
+            "They are occasionally retrieved by curious tourists.",
+            "They are regularly donated to charity organizations.",
+            "They are mostly used for the fountains' maintenance.",
+            "They are usually used as wages for fountain cleaners."
+          ],
+          "stemZh": "关于从纽约市公园喷泉中打捞上来的硬币，讲话者谈到了什么？",
+          "optionsZh": [
+            "它们偶有散落，常被好奇的观光游客悄悄捞走。",
+            "它们会被市政部门定期全额捐赠给慈善救助机构。",
+            "它们绝大部分被重新投入用于喷泉自身的维护修缮。",
+            "它们通常作为额外劳务津贴直接发放给清洁工。"
+          ],
+          "answer": "C",
+          "analysis": "讲话者以纽约市公共公园喷泉为例，说明官方定期清捞出的硬币主要去向是直接用于支持喷泉本身的维护保养（fountain's maintenance itself）。C选项如实再现了这一资金流向，为正确选项。A项偷换概念（私自捞钱的是本地有投机头脑的人而非游客）；B项混淆了后文迪士尼喷泉的做法；D项与文意不符。",
+          "start": 720.3,
+          "answerSentenceIndices": [
+            58
+          ]
+        },
+        {
+          "num": 24,
+          "stem": "What do we learn about the money collected from Rome's Trevi fountain?",
+          "options": [
+            "It is invested in a series of businesses.",
+            "It is used exclusively for its maintenance.",
+            "It is used to run a supermarket for the needy.",
+            "It is estimated to be about $ 40,000 a month."
+          ],
+          "stemZh": "关于从罗马特莱维喷泉打捞出的钱款，我们可以了解到什么？",
+          "optionsZh": [
+            "这笔资金被用于投资兴办一系列商业盈利项目。",
+            "这笔资金被严格专款专用于喷泉本体的修缮维护。",
+            "这笔资金被用于资助运营一家扶助弱势群体的平价超市。",
+            "据官方估算该喷泉每月被打捞出的款项约合4万美元。"
+          ],
+          "answer": "C",
+          "analysis": "讲话者介绍世界著名的罗马特莱维喷泉（少女喷泉）时透露，由于游客如织，官方每晚组织清捞，打捞出的巨额款项绝大部分被专款拨付给一家面向困难群众的救济超市（running a supermarket for the needy）。选项C原词重现，为正确答案。D项张冠李戴（原文为每天近4000美元，而非每月4万美元）。",
+          "start": 741,
+          "answerSentenceIndices": [
+            65
+          ]
+        },
+        {
+          "num": 25,
+          "stem": "What does the speaker say about Thomas Morgan?",
+          "options": [
+            "He was arrested for stealing money from four fountain cleaners.",
+            "He was sentenced to 34 years' imprisonment.",
+            "He collected rare coins from around the world.",
+            "He stole a lot of money from a fountain with a magnetic stick."
+          ],
+          "stemZh": "讲话者关于托马斯·摩根（Thomas Morgan）讲述了什么？",
+          "optionsZh": [
+            "他因从四名喷泉清洁工手中盗窃财物而遭到逮捕。",
+            "他因长期盗窃公共财物被法院判处了34年监禁。",
+            "他多年来痴迷于收集散落于世界各地的珍稀硬币。",
+            "他曾长期利用一根带磁性的长杆从喷泉中偷盗大量钱款。"
+          ],
+          "answer": "D",
+          "analysis": "讲话者在列举喷泉盗窃奇闻时提到托马斯·摩根，指出他在长达34年的作案跨度中，利用一根吸铁石长杆（magnetic stick）源源不断从水池中打捞偷窃了数千美元硬币（fished out thousands of dollars in change）。D项精准概括了其作案手段与事实，故选D。B项把34年的作案时长曲解为刑期，A项把2005年抓捕四名涉案清洁工的独立事件与摩根案杂糅在一起，均为干扰项。",
+          "start": 761,
+          "answerSentenceIndices": [
+            69
+          ]
+        }
+      ],
+      "sentences": [
+        {
+          "en": "Section C",
+          "cn": "C 节",
+          "start": 0,
+          "end": 1.34
+        },
+        {
+          "en": "Directions: In this section, you will hear three recordings of lectures or talks followed by three or four questions. The recordings will be played only once. After you hear a question, you must choose the best answer from the four choices marked A) , B) , C) and D) . Then mark the corresponding letter on Answer Sheet 1 with a single line through the center.",
+          "cn": "考试说明：在这一部分，你将听到三段演讲或者谈话录音，之后有三到四个问题。每段录音只读一遍。听到问题后从 A、B、C、D 四个选项中选出最佳答案。然后在答题纸 1 上相应的字母中间划上横线（涂满）。",
+          "start": 1.34,
+          "end": 25.99
+        },
+        {
+          "en": "Recording One",
+          "cn": "录音 一",
+          "start": 26,
+          "end": 28.19
+        },
+        {
+          "en": "In last week's lecture, we talked about the problems caused by poor eating habits, focusing on how medical professionals are trying to solve these problems.",
+          "cn": "在上周的讲座中，我们讨论了不良饮食习惯导致的问题，重点是医学专业人士如何试图解决这些问题。",
+          "start": 28.2,
+          "end": 38.49
+        },
+        {
+          "en": "Today we'll continue with the topic, but focus on research from a different field — marketing.",
+          "cn": "今天我们将继续讨论这个话题，但将重点放在一个不同领域的研究——市场营销。",
+          "start": 38.5,
+          "end": 46.49
+        },
+        {
+          "en": "Now, what can marketing tell us about improving nutrition?",
+          "cn": "关于改善营养，市场营销能告诉我们什么？",
+          "start": 46.49,
+          "end": 50.89
+        },
+        {
+          "en": "Well, a team of marketing professors has studied the importance of the visual aspect of food and how that influences food choices.",
+          "cn": "一个市场营销学教授团队研究了食物视觉方面的重要性，以及它是如何影响食物选择的。",
+          "start": 50.9,
+          "end": 60.49
+        },
+        {
+          "en": "Those marketing experts assert that the impact of the appearance of food is greater than we might presume, and might hold the key to encouraging better eating.",
+          "cn": "这些营销专家断言，食物外观的影响比我们想象的要大，而且可能是鼓励人们更好饮食的关键。",
+          "start": 60.49,
+          "end": 71.39
+        },
+        {
+          "en": "So how important is the appearance of food?",
+          "cn": "那么，食物的外观有多重要呢？",
+          "start": 71.4,
+          "end": 75.92
+        },
+        {
+          "en": "Research shows that just seen an appealing photograph of a hamburger in an advertisement, for example, can cause individuals to imagine the taste or smell of that hamburger.",
+          "cn": "例如，研究表明，只要在广告中看到一张吸引人的汉堡照片，就能让人想象出汉堡的味道或气味。",
+          "start": 75.93,
+          "end": 88.49
+        },
+        {
+          "en": "This can make them more likely to purchase and consume it.",
+          "cn": "这可以让他们更有可能购买和消费它。",
+          "start": 88.5,
+          "end": 92.89
+        },
+        {
+          "en": "Of course, that's the point of advertisements. So isn't that a good thing?",
+          "cn": "当然，这就是广告的意义所在。这难道不是一件好事吗？",
+          "start": 92.9,
+          "end": 98.99000000000001
+        },
+        {
+          "en": "Well, the marketing professors argued that this is actually a problem, because the combination of pleasing aesthetics of and easy access to unhealthy foods, such as hamburgers and pizza, may be contributing to a worldwide health crisis.",
+          "cn": "嗯，营销学教授认为这实际上是一个问题，因为令人愉悦的美学和容易获得的不健康食品，如汉堡和披萨，可能会导致全球健康危机。",
+          "start": 99,
+          "end": 115.69
+        },
+        {
+          "en": "In fact, statistics show that 39% of all adults in the world weigh too much and another 13% are obese.",
+          "cn": "事实上，统计数据显示，世界上 39% 的成年人体重过重，另有 13% 的人肥胖。",
+          "start": 115.7,
+          "end": 126.69
+        },
+        {
+          "en": "Now as we discussed last time, medical professionals have tried to fight the obesity epidemic by focusing on the nutrients found in different foods, emphasizing things like carbohydrate, fat, sugar and calorie content.",
+          "cn": "如我们上次讨论的，医学专业人士试图通过关注不同食物中的营养成分来对抗肥胖，强调碳水化合物，脂肪，糖和卡路里含量。",
+          "start": 126.7,
+          "end": 142.99
+        },
+        {
+          "en": "But they've had limited success.",
+          "cn": "但他们取得的成果有限。",
+          "start": 143,
+          "end": 145.8
+        },
+        {
+          "en": "The marketing professors believe that the real solution to obesity is making food look appealing and focusing on the pleasure of both looking at and eating that food.",
+          "cn": "营销教授们认为，解决肥胖问题的真正方法是使食物看起来诱人，并专注于观看和食用食物的愉悦。",
+          "start": 145.8,
+          "end": 158.29
+        },
+        {
+          "en": "That pleasure can be used as a tool to promote healthy food choices.",
+          "cn": "这种快乐可以作为促进健康食品选择的工具。",
+          "start": 158.3,
+          "end": 163.79
+        },
+        {
+          "en": "In fact, the research done by the team showed that associating healthy food with pleasant images, experiences and emotions led to greater interest in purchasing or eating it.",
+          "cn": "事实上，该团队的研究表明，将健康食品与愉快的图像、经历和情绪联系起来，会让人更有兴趣购买或食用它。",
+          "start": 163.79,
+          "end": 177.59
+        },
+        {
+          "en": "This is a better strategy, they claim, than reminding consumers that a certain food is good for them.",
+          "cn": "他们声称，这是一个比提醒消费者某种食物对他们有好处更好的策略。",
+          "start": 177.6,
+          "end": 184.59
+        },
+        {
+          "en": "But are they right?",
+          "cn": "但他们是对的吗？",
+          "start": 184.6,
+          "end": 187.19
+        },
+        {
+          "en": "Well, the researchers cited a marketing campaign designed to reverse the sales decline of carrots.",
+          "cn": "研究人员引用了一项旨在扭转胡萝卜销量下降趋势的营销活动。",
+          "start": 187.19,
+          "end": 193.71
+        },
+        {
+          "en": "The campaign didn't emphasize the carrots' healthy qualities, but embraced their beauty and the pleasure derived from eating them.",
+          "cn": "这个宣传活动没有强调胡萝卜的健康特性，而是强调它们的美丽和食用所带来的愉悦感。",
+          "start": 193.71,
+          "end": 203.09
+        },
+        {
+          "en": "For example, the ads focused on the bright, beautiful orange color and crisp texture of the carrots.",
+          "cn": "例如，广告集中在胡萝卜明亮、美丽的橙色和脆脆的质地上。",
+          "start": 203.1,
+          "end": 210.88
+        },
+        {
+          "en": "The campaign led to an impressive increase in product sales of more than 10%.",
+          "cn": "该活动使产品销量惊人地增长了 10% 以上。",
+          "start": 210.88,
+          "end": 217.09
+        },
+        {
+          "en": "The researchers believe that other companies could bolster sales of healthy foods with similar ads — depicting their products as attractive and a source of pleasure.",
+          "cn": "研究人员认为，其他公司也可以通过类似的广告来促进健康食品的销售——将他们的产品描述为具有吸引力和快乐的来源。",
+          "start": 217.1,
+          "end": 229.09
+        },
+        {
+          "en": "Questions 16 to 18 are based on the recording you have just heard.",
+          "cn": "请根据所听录音回答第 16-18 题。",
+          "start": 229.1,
+          "end": 234.29
+        },
+        {
+          "en": "16. What does the speaker say a team of marketing professors has studied?",
+          "cn": "16. 发言者说一组营销学教授研究了什么？",
+          "start": 234.3,
+          "end": 241.59
+        },
+        {
+          "en": "17. How have medical professionals tried to fight obesity?",
+          "cn": "17. 医学专家是如何对抗肥胖的？",
+          "start": 253.6,
+          "end": 260.59
+        },
+        {
+          "en": "18. What can other companies learn from the example of the carrot promotion campaign?",
+          "cn": "18. 其他公司能从胡萝卜促销活动中学到什么？",
+          "start": 272.3,
+          "end": 281.79
+        },
+        {
+          "en": "Recording Two",
+          "cn": "录音 二",
+          "start": 292.08,
+          "end": 294.39
+        },
+        {
+          "en": "The household cleaning products industry really began to take off in the 1950s.",
+          "cn": "家庭清洁产品行业在 20 世纪 50 年代真正开始腾飞。",
+          "start": 294.4,
+          "end": 300.69
+        },
+        {
+          "en": "Prior to that resourceful housewives, who had grown up in a less prosperous era, relied on substances that they used in their kitchens such as vinegar used to clean windows.",
+          "cn": "在此之前，那些在不太繁荣时代长大的足智多谋的家庭主妇们依赖于他们在厨房中使用的东西，比如用来清洗窗户的醋。",
+          "start": 300.7,
+          "end": 313.19
+        },
+        {
+          "en": "Today, the household cleaning products industry is worth billions of dollars a year and is dominated by large global companies.",
+          "cn": "如今，家庭清洁产品行业每年价值数十亿美元，由大型全球公司主导。",
+          "start": 313.2,
+          "end": 322.59
+        },
+        {
+          "en": "In recent years, however, many countries have witnessed a surge in the number of small businesses and companies offering more environment-friendly cleaning products, and they're doing good business, too.",
+          "cn": "然而，近年来，许多国家的小企业和公司数量激增，他们提供更环保的清洁产品，生意也很好。",
+          "start": 322.6,
+          "end": 336.69
+        },
+        {
+          "en": "One reason for this is that consumers are becoming more aware of environment and sustainability issues.",
+          "cn": "这其中的一个原因是消费者对环境和可持续发展问题越来越关注。",
+          "start": 336.7,
+          "end": 343.89
+        },
+        {
+          "en": "They also want to make their home a safe place, free from toxic chemicals.",
+          "cn": "他们还希望自己的家成为一个没有有毒化学品的安全场所。",
+          "start": 343.9,
+          "end": 349.99
+        },
+        {
+          "en": "The third reason is people's awareness of a knowledge about technology has never been greater.",
+          "cn": "第三个原因是人们对技术知识的认识从未如此广泛。",
+          "start": 350,
+          "end": 357.79
+        },
+        {
+          "en": "In the past, people might have been skeptical of a new product claimed to be able to achieve amazing cleaning results, but they now have faith in technology's ability to do what was once thought impossible.",
+          "cn": "过去，人们可能对一种声称能够达到惊人清洁效果的新产品持怀疑态度，但现在他们相信技术能够实现曾经被认为是不可能的事情。",
+          "start": 357.8,
+          "end": 372.69
+        },
+        {
+          "en": "There is perhaps no better example of this than a patented cloth sold by one company, which remarkably uses only water rather than traditional cleaning products.",
+          "cn": "也许没有比这个公司所售的一种专利布更好的例子了，它令人惊讶地只使用水而不是传统的清洁产品。",
+          "start": 372.7,
+          "end": 384.19
+        },
+        {
+          "en": "The company claims its cloth lifts, traps and removes dirt and bacteria.",
+          "cn": "该公司声称，其布能够吸附、捕获并去除污垢和细菌。",
+          "start": 384.2,
+          "end": 390.79
+        },
+        {
+          "en": "And considering that people don't see these products in shops, or advertised on TV or in the press, it has been a pretty steep rise.",
+          "cn": "考虑到人们在商店、电视或报纸上看不到这些产品的广告，这算是一个相当陡峭的上升。",
+          "start": 390.8,
+          "end": 400.69
+        },
+        {
+          "en": "Many of the people behind these companies began testing the viability of their products by selling them at local markets.",
+          "cn": "许多这些公司背后的人通过在当地市场出售他们的产品来测试其可行性。",
+          "start": 400.7,
+          "end": 408.69
+        },
+        {
+          "en": "Then, in many cases, customers are doing the marketing for these products by leaving threads of comments on social media, praising their virtues.",
+          "cn": "然后，在许多情况下，顾客通过在社交媒体上留下评论，赞扬这些产品的优点，为这些产品进行营销。",
+          "start": 408.7,
+          "end": 419.19
+        },
+        {
+          "en": "There are also TV shows and books dedicated to maintaining home tidiness and cleanliness and the benefits of having a clean home.",
+          "cn": "还有一些电视节目和书籍专门讲述保持家庭整洁和清洁的好处以及拥有一个干净的家。",
+          "start": 419.2,
+          "end": 429.79
+        },
+        {
+          "en": "Having a safe and clean home might be one thing people feel they can control in an increasingly out-of-control world.",
+          "cn": "在这个日益失控的世界里，拥有一个安全、干净的家可能是人们觉得自己可以控制的一件事。",
+          "start": 429.8,
+          "end": 438.49
+        },
+        {
+          "en": "And there are social media celebrities.",
+          "cn": "还有一些社交媒体名人（的影响）。",
+          "start": 438.5,
+          "end": 441.59
+        },
+        {
+          "en": "One woman in Britain has become a social media sensation with more than two million followers for her cleaning tips page.",
+          "cn": "英国的一位女士凭借她的清洁贴士页面成为了社交媒体上的名人，拥有超过两百万粉丝。",
+          "start": 441.6,
+          "end": 449.59
+        },
+        {
+          "en": "Questions 19 to 21 are based on the recording you have just heard.",
+          "cn": "请根据所听录音回答第 19-21 题。",
+          "start": 449.6,
+          "end": 454.59000000000003
+        },
+        {
+          "en": "19. What does the speaker say about the cleaning products industry in recent years?",
+          "cn": "19. 发言者对近年来的清洁用品行业有何评价？",
+          "start": 454.6,
+          "end": 462.59000000000003
+        },
+        {
+          "en": "20. Why are newly developed cleaning products selling well?",
+          "cn": "20. 为什么新开发的清洁产品畅销？",
+          "start": 473.6,
+          "end": 479.59000000000003
+        },
+        {
+          "en": "21. What are some customers doing to help promote non-traditional cleaning products?",
+          "cn": "21. 一些客户正在做什么来帮助推广非传统清洁产品？",
+          "start": 491.7,
+          "end": 499.59
+        },
+        {
+          "en": "Recording Three",
+          "cn": "录音 三",
+          "start": 511.54,
+          "end": 513.49
+        },
+        {
+          "en": "Throwing spare change into a fountain is a time-honored ritual: throw a penny into the water, and your wish might come true.",
+          "cn": "向喷泉中扔零钱是一个历史悠久的传统：把一枚硬币扔进水中，你的愿望可能就会实现。",
+          "start": 513.5,
+          "end": 522.53
+        },
+        {
+          "en": "But all that money has to go somewhere.",
+          "cn": "但是所有这些钱都得去往某个地方。",
+          "start": 522.53,
+          "end": 525.04
+        },
+        {
+          "en": "Otherwise, the growing piles of pennies, quarters and euros could clog up the fountain's works.",
+          "cn": "否则，越来越多的硬币、角币和欧元可能会堵塞喷泉的机械装置。",
+          "start": 525.04,
+          "end": 531.76
+        },
+        {
+          "en": "Today, I'm going to talk about where all the coins go.",
+          "cn": "今天，我要谈谈所有这些硬币去了哪里。",
+          "start": 531.76,
+          "end": 536.09
+        },
+        {
+          "en": "Well, the coins collected can go to all sorts of different places —from fountain maintenance to charity or public service.",
+          "cn": "好吧，收集到的硬币可以用于各种不同的地方——从喷泉维护到慈善或公共服务。",
+          "start": 536.1,
+          "end": 544.59
+        },
+        {
+          "en": "In New York City, for example, coins collected from fountains in public parks often go towards the fountains' maintenance itself, though entrepreneurs who don't mind getting their hands wet often get to it first.",
+          "cn": "例如，在纽约市，从公共公园喷泉中收集到的硬币通常用于喷泉本身的维护，尽管不介意弄湿手的企业家们通常会先动手。",
+          "start": 544.59,
+          "end": 558.96
+        },
+        {
+          "en": "There are over 50 beautiful, decorative display fountains in New York City parks.",
+          "cn": "纽约市公园内有 50 多个美丽的装饰性喷泉。",
+          "start": 558.96,
+          "end": 564.96
+        },
+        {
+          "en": "They are cleaned by the parks' staff every few weeks.",
+          "cn": "他们每隔几周就会被公园员工清洗。",
+          "start": 564.96,
+          "end": 568.79
+        },
+        {
+          "en": "But most of the coins have already been removed by entrepreneurial New Yorkers and there is not a significant amount left to be collected.",
+          "cn": "但是大部分硬币已经被有创业精神的纽约人取走了，剩下的收集到的数量并不多。",
+          "start": 568.8,
+          "end": 577.99
+        },
+        {
+          "en": "Other cities, though, can pull in a much more serious haul.",
+          "cn": "然而，其他城市的收益可能会更为可观。",
+          "start": 578,
+          "end": 582.81
+        },
+        {
+          "en": "Take for example, Rome's famous Trevi fountain: for hundreds of years, visitors have thrown coins over their shoulder into the fountain to ensure that they will return.",
+          "cn": "以罗马著名的特莱维喷泉为例：数百年来，游客们一直在把硬币抛到喷泉中，希望这样可以保佑他们实现某个心愿。",
+          "start": 582.81,
+          "end": 595.17
+        },
+        {
+          "en": "So many tourists toss in coins that Roman officials have the fountain cleaned every night, reportedly getting as much as $4,000 in loose change from around the world each day.",
+          "cn": "游客扔进的硬币如此之多，以至于罗马官员每天晚上都要清洗喷泉，据报道每天能收集来自世界各地的零钱高达 4000 美元。",
+          "start": 595.17,
+          "end": 608.79
+        },
+        {
+          "en": "Most of the money collected each night goes towards running a supermarket for the needy.",
+          "cn": "每天晚上收集到的大部分钱都用于为有需要的人开设超市。",
+          "start": 608.8,
+          "end": 614.38
+        },
+        {
+          "en": "And collecting that cash is serious business.",
+          "cn": "收集这些现金是一项严肃的业务。",
+          "start": 614.38,
+          "end": 618.07
+        },
+        {
+          "en": "Roman officials have been known to be tough on anyone caught skimming coins from the fountain.",
+          "cn": "一旦有人被发现从喷泉中捞取硬币，罗马官员会采取严厉的措施。",
+          "start": 618.07,
+          "end": 623.58
+        },
+        {
+          "en": "In one case in 2005, police arrested four fountain cleaners after they were spotted slipping coins into their own pockets after collecting them.",
+          "cn": "2005 年的一起事件中，警方逮捕了四名喷泉清洁工，因为他们在收集硬币后被发现将硬币塞进自己的口袋里。",
+          "start": 623.58,
+          "end": 635.69
+        },
+        {
+          "en": "Authorities finally caught one notorious thief named Thomas Morgan and banned him from the fountain after he fished out thousands of dollars in change over 34 years using a magnetic stick.",
+          "cn": "当局终于抓住了一个臭名昭著的小偷托马斯·摩根，他用磁性棒在 34 年里捞出了成千上万美元的零钱，后来被禁止靠近喷泉。",
+          "start": 635.69,
+          "end": 650.29
+        },
+        {
+          "en": "For the most part, money collected from privately-owned fountains in the United States also goes to charity.",
+          "cn": "在美国，从私人拥有的喷泉中收集到的钱大部分也会用于慈善事业。",
+          "start": 650.3,
+          "end": 658.14
+        },
+        {
+          "en": "The fountain in New York City's Bryant Park is owned and operated by a not-for-profit corporation, which puts the cash collected by cleaners towards the fountain's own maintenance.",
+          "cn": "纽约市布莱恩特公园的喷泉由一个非营利公司拥有和运营，这些公司将清洁工收集到的现金用于喷泉的维护。",
+          "start": 658.14,
+          "end": 670.79
+        },
+        {
+          "en": "Tens of thousands of dollars in coins removed from wishing wells, fountains and ponds in Florida's Walt Disney World are donated each year to support foster children living in the state.",
+          "cn": "佛罗里达州的华特迪士尼世界中，每年从许愿井、喷泉和池塘中取出的数万美元硬币都会捐赠给该州的寄养儿童。",
+          "start": 670.8,
+          "end": 683.99
+        },
+        {
+          "en": "Whether or not your wish comes true after tossing a coin into a fountain, you can rest assured knowing that the change is likely going to someone who needs it.",
+          "cn": "无论你在向喷泉扔硬币后愿望是否实现，你都可以放心地知道这些零钱很可能会被用于帮助需要它的人。",
+          "start": 684,
+          "end": 694.79
+        },
+        {
+          "en": "Questions 22 to 25 are based on the recording you have just heard.",
+          "cn": "请根据所听录音回答第 22-25 题。",
+          "start": 694.8,
+          "end": 700.39
+        },
+        {
+          "en": "22. What problem might be caused by the growing piles of coins in fountains?",
+          "cn": "22. 喷泉中越来越多的硬币可能会导致什么问题？",
+          "start": 700.4,
+          "end": 709.59
+        },
+        {
+          "en": "23. What does the speaker say about the coins collected from New York City's park fountains?",
+          "cn": "23. 发言者对从纽约市公园喷泉收集的硬币有何看法？",
+          "start": 720.3,
+          "end": 730.59
+        },
+        {
+          "en": "24. What do we learn about the money collected from Rome's Trevi Fountain?",
+          "cn": "24. 关于从罗马特莱维喷泉收集的钱，我们了解到什么？",
+          "start": 741,
+          "end": 750.59
+        },
+        {
+          "en": "25. What does the speaker say about Thomas Morgan?",
+          "cn": "25. 发言者如何评价托马斯·摩根？",
+          "start": 761,
+          "end": 768.59
+        },
+        {
+          "en": "That's the end of Listening Comprehension.",
+          "cn": "听力理解到此结束。",
+          "start": 778.9,
+          "end": 782.24
+        }
+      ],
+      "questionCount": 10,
+      "audioPath": "/static/cet6/cet6_2022_12_set1_lecture.m4a"
+    },
+    {
+      "id": "cet6-conversation-202212-s1",
+      "exam": "cet6",
+      "scope": "section",
+      "category": "conversation",
+      "categoryName": "长对话",
+      "title": "2022 年 12 月 · 第 1 套",
+      "duration": 433.69,
+      "questions": [
+        {
+          "num": 1,
+          "stem": "What does the woman say about her dissertation?",
+          "options": [
+            "She hasn't started writing it.",
+            "She hasn't decided on a topic.",
+            "She is proofreading the first draft.",
+            "She is working on the references."
+          ],
+          "stemZh": "关于毕业论文，这位女士说了什么？",
+          "optionsZh": [
+            "她还没有动笔写。",
+            "她还没有定下选题。",
+            "她正在校对初稿。",
+            "她正在整理参考文献。"
+          ],
+          "answer": "A",
+          "analysis": "男士表示自己已在校对初稿，而女士明确回应称自己“甚至还没开始动笔写”（haven't even started writing mine yet），后文进一步说明因资料匮乏“仍无法进入写作阶段”（can't get to the writing yet）。A项与文意高度吻合，为正确答案。C项混淆了男士的进度；B项与女士已选定主题的事实相悖；D项在文中未提及。",
+          "start": 158.09,
+          "answerSentenceIndices": [
+            6
+          ]
+        },
+        {
+          "num": 2,
+          "stem": "What does the man say about his professor?",
+          "options": [
+            "He lent many books to the man for reference.",
+            "He offered the man advice on resource hunting.",
+            "He published a lot in a number of reputable journals.",
+            "He told the man to be selective when using e-resources."
+          ],
+          "stemZh": "关于自己的导师，男士提到了什么？",
+          "optionsZh": [
+            "借给男士很多参考书籍。",
+            "为男士搜寻学术资料提供指导。",
+            "在多家权威期刊上发表了诸多论著。",
+            "告诫男士在使用电子资源时要有所甄选。"
+          ],
+          "answer": "B",
+          "analysis": "男士在分享文献检索经验时提到，自己最初曾向导师请教“从何处寻找资料”（where to look for information），并在其指引下顺利查找到图书与期刊论文。B项中的 resource hunting 恰当概括了文献资料搜寻的过程，为正确选项。A、C、D项均属于对原文个别词汇（books、reputable journals、internet）的无端拼凑与曲解。",
+          "start": 175.29,
+          "answerSentenceIndices": [
+            10,
+            11
+          ]
+        },
+        {
+          "num": 3,
+          "stem": "What does the woman say about her professor?",
+          "options": [
+            "He didn't think her dissertation topic viable.",
+            "He wasn't interested in her dissertation topic.",
+            "He didn't want her to rush through her dissertation.",
+            "He wasn't specific about the length of her dissertation."
+          ],
+          "stemZh": "关于自己的导师，女士提到了什么？",
+          "optionsZh": [
+            "导师起初认为她的论文选题不可行。",
+            "导师对她的论文选题并不感兴趣。",
+            "导师不希望她匆忙赶写论文。",
+            "导师对论文篇幅没有明确要求。"
+          ],
+          "answer": "A",
+          "analysis": "女士反思论文推进受阻的原因时指出，导师在开题之初就曾预警该课题可能无法搜集到充足资料（warn me... might not be able to find enough material），即导师早就认定该选题在实操层面不可行（not viable）。选项A准确传达了导师的判断，为正确答案。B项张冠李戴（女士本人对课题极有兴趣）；C、D项在对话中均未提及。",
+          "start": 192.79,
+          "answerSentenceIndices": [
+            13,
+            14
+          ]
+        },
+        {
+          "num": 4,
+          "stem": "What do we learn the woman will do to complete her dissertation?",
+          "options": [
+            "Change her research methodology.",
+            "Narrow down her dissertation topic.",
+            "Consult her professor more.",
+            "Follow the man's advice."
+          ],
+          "stemZh": "女士接下来会采取什么办法来推进完成论文？",
+          "optionsZh": [
+            "改变目前的研究方法。",
+            "缩小毕业论文的选题范围。",
+            "更加频繁地请教导师。",
+            "采纳男士给出的建议。"
+          ],
+          "answer": "D",
+          "analysis": "男士针对女士资料匮乏的困境建议其拓宽选题视野（made the topic broader），女士对此深表赞同（Broadening the topic is a great idea），并随即决定将研究范围从南部局部地区扩展至全国其他区域，即欣然采纳了男士的建议。B项“缩小选题范围”（Narrow down）与女士实际要采取的“拓宽选题”（Broadening）截然相反；A、C项文中并未提及，故选D。",
+          "start": 210.39,
+          "answerSentenceIndices": [
+            20
+          ]
+        },
+        {
+          "num": 5,
+          "stem": "What does the woman say about the man in her introduction?",
+          "options": [
+            "He has translated 12 books.",
+            "He is a well-known nutritionist.",
+            "His books sell well worldwide.",
+            "His latest book sold a million copies."
+          ],
+          "stemZh": "女士在开场介绍中提到了男士的什么情况？",
+          "optionsZh": [
+            "他翻译了12本著作。",
+            "他是一位知名营养学家。",
+            "他的著作畅销全球。",
+            "他的最新力作销量达百万册。"
+          ],
+          "answer": "C",
+          "analysis": "主持人在介绍嘉宾时盛赞其成就，指出其出版的四本著作在全球累计销量达700万册（sold a total of seven million copies worldwide）。C选项是对其作品全球畅销的精准概括。A项偷换主被动（是其作品被翻译成12种语言，而非他翻译了12本书）；D项混淆了四部作品的总销量与最新一部的销量，故选C。",
+          "start": 361.99,
+          "answerSentenceIndices": [
+            30,
+            31
+          ]
+        },
+        {
+          "num": 6,
+          "stem": "What has motivated the man to write his books?",
+          "options": [
+            "The desire of Americans to try exotic cuisines.",
+            "The demand for information about food safety.",
+            "The fact that over half of Americans are overweight.",
+            "The fact that science books are difficult to read."
+          ],
+          "stemZh": "是什么促使男士提笔创作这些书籍？",
+          "optionsZh": [
+            "美国人尝试异域美食的强烈愿望。",
+            "公众对食品安全资讯的迫切需求。",
+            "超过半数美国人体重视重这一现状。",
+            "科学类书籍晦涩难懂的客观事实。"
+          ],
+          "answer": "C",
+          "analysis": "男士在解释其创作初衷与读者广泛共鸣的原因时强调，关键在于当下有超过60%的美国人受到超重或肥胖困扰（more than 60% of Americans are overweight or obese）。选项C将原文的“超过60%”巧妙同义替换为“超过半数”（over half），契合题意。A、B两项属于无中生有的虚假干扰；D项虽提及科普难度，但并非其写作的驱动力，故选C。",
+          "start": 380.19,
+          "answerSentenceIndices": [
+            33,
+            34
+          ]
+        },
+        {
+          "num": 7,
+          "stem": "Who does the man say his last book was mainly written for?",
+          "options": [
+            "The general public.",
+            "Those who are overweight.",
+            "Those who want to lose weight.",
+            "The medical community."
+          ],
+          "stemZh": "男士表示他的上一本书主要是为谁撰写的？",
+          "optionsZh": [
+            "普通大众。",
+            "体重超重的人群。",
+            "有减重需求的人群。",
+            "医学界专业人士。"
+          ],
+          "answer": "D",
+          "analysis": "男士在谈及新旧作品定位差异时明确交代，新书面向普通大众，而上一部著作“主要是为医学界同行所写”（written primarily for the medical community）。D选项直接对应原文核心词块，为正确答案。A、B、C项描述的均为其最新著作的目标读者群。",
+          "start": 397.89,
+          "answerSentenceIndices": [
+            37,
+            38
+          ]
+        },
+        {
+          "num": 8,
+          "stem": "What does the man recommend people do?",
+          "options": [
+            "Switch to a vegetarian diet.",
+            "Follow a personalized diet.",
+            "Adhere to doctors' advice.",
+            "Cut carbohydrate intake."
+          ],
+          "stemZh": "男士建议人们在饮食方面应该怎么做？",
+          "optionsZh": [
+            "转向纯素食饮食模式。",
+            "遵循因人而异的个性化饮食方案。",
+            "严格恪守医生的医嘱。",
+            "大幅削减碳水化合物摄入量。"
+          ],
+          "answer": "B",
+          "analysis": "男士重申其饮食核心理念时指出，个体代谢存在差异，应依据个人体质摄入适宜的营养（eat what suits their body's needs），并坚决反对推行统一固化的食谱。选项B中的 personalized diet（个性化饮食）精准提炼了男士的主张。A项素食与D项盲目控碳均违背了其因人而异的核心逻辑，C项在文未提及，故选B。",
+          "start": 416.29,
+          "answerSentenceIndices": [
+            40,
+            41,
+            42
+          ]
+        }
+      ],
+      "sentences": [
+        {
+          "en": "College English Test Band 6",
+          "cn": "大学英语等级考试（六级）",
+          "start": 0.69,
+          "end": 3.69
+        },
+        {
+          "en": "Part II Listening Comprehension",
+          "cn": "第二部分 听力理解",
+          "start": 3.69,
+          "end": 6.09
+        },
+        {
+          "en": "Section A",
+          "cn": "A 节",
+          "start": 6.09,
+          "end": 7.29
+        },
+        {
+          "en": "Directions: In this section, you will hear two long conversations. At the end of each conversation, you will hear four questions. Both the conversation and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A) , B) , C) and D) . Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.",
+          "cn": "考试说明：在这一部分，你将听到两个长对话。每段对话结尾会有四个问题。对话和问题都只读一遍。听到问题后从 A、B、C、D 四个选项中选出最佳答案。然后在答题纸 1 上相应的字母中间划上横线（涂满）。",
+          "start": 7.29,
+          "end": 33.89
+        },
+        {
+          "en": "Conversation One",
+          "cn": "对话 一",
+          "start": 33.89,
+          "end": 35.99
+        },
+        {
+          "en": "M: How's your dissertation going? I'm proofreading my first draft and will submit it to my professor tomorrow.",
+          "cn": "你的论文写得怎么样了？我正在校对我的初稿，明天交给教授。",
+          "start": 35.99,
+          "end": 42.89
+        },
+        {
+          "en": "W: Oh. I haven't even started writing mine yet, so I'm really worried about finishing by the end of next semester.",
+          "cn": "哦。我还没开始写，我真的很担心下学期结束前可不可以写完。",
+          "start": 42.89,
+          "end": 50.59
+        },
+        {
+          "en": "M: You mean you haven't even begun yours yet? The final draft is due in five months.",
+          "cn": "你是说你的工作还没开始？最终稿将在五个月内提交。",
+          "start": 50.59,
+          "end": 56.09
+        },
+        {
+          "en": "W: Of course, I've started it, but I can't get to the writing yet, as I haven't found enough resources to use, so I'm still researching the topic.",
+          "cn": "我当然已经开始了，但我还没开始写，因为我还没有找到足够的资源来使用，所以我还在研究这个主题。",
+          "start": 56.09,
+          "end": 65.49
+        },
+        {
+          "en": "M: Maybe the problem is the way you're doing your research.",
+          "cn": "也许问题出在你做研究的方式上。",
+          "start": 65.49,
+          "end": 69.18
+        },
+        {
+          "en": "I started by talking to my professor about where to look for information.",
+          "cn": "我开始和我的教授谈论去哪里寻找信息。",
+          "start": 69.18,
+          "end": 73.49
+        },
+        {
+          "en": "And based on that, I found books in the library and a lot of reputable journal articles on the Internet.",
+          "cn": "在此基础上，我在图书馆里找到了很多书，在互联网上找到了很多有名望的期刊文章。",
+          "start": 73.49,
+          "end": 81.09
+        },
+        {
+          "en": "W: I've tried all that, but don't have enough to write the dissertation, as my department's minimum length is seventy pages.",
+          "cn": "这些我都试过了，但是不够写论文，因为我们系要求的最短要 70 页。",
+          "start": 81.09,
+          "end": 89.73
+        },
+        {
+          "en": "I think the problem is that my topic isn't viable and honestly, my professor did warn me at the beginning that I might not be able to find enough material.",
+          "cn": "我认为问题是我的主题不可行，老实说，我的教授一开始就警告过我，我可能找不到足够的材料。",
+          "start": 89.74,
+          "end": 100.61
+        },
+        {
+          "en": "But I was so interested in the topic that I didn't let his advice deter me.",
+          "cn": "但我对这个话题非常感兴趣，所以我没有被他的建议吓倒。",
+          "start": 100.61,
+          "end": 105.59
+        },
+        {
+          "en": "M: Well, I suggest you find a new topic. After all, our professors are here to guide us, so it's best to listen to them.",
+          "cn": "我建议你换个话题。毕竟，我们的教授是来指导我们的，所以最好还是听他们的。",
+          "start": 105.59,
+          "end": 113.99000000000001
+        },
+        {
+          "en": "W: In retrospect, I wish I had listened to him. But I didn't and now I don't want to give up my topic as I've already invested so much time and energy.",
+          "cn": "现在回想起来，我真希望我当时听了他的话。但我没有，现在我不想放弃我的主题，因为我已经投入了这么多时间和精力。",
+          "start": 113.99000000000001,
+          "end": 124.49
+        },
+        {
+          "en": "M: If you're committed to your current topic, maybe you could make some adjustments rather than abandoning it completely. What is your topic?",
+          "cn": "如果你致力于当前的主题，也许你可以做一些调整，而不是完全放弃它。你的话题是什么？",
+          "start": 124.49,
+          "end": 132.79
+        },
+        {
+          "en": "W: It's depictions of femininity in folklore from the south of the country.",
+          "cn": "是国家南部民间传说中对女性气质的描述。",
+          "start": 132.79,
+          "end": 137.99
+        },
+        {
+          "en": "M: That's pretty narrow. You could find more material if you made the topic broader. Maybe by including other kinds of depictions.",
+          "cn": "这个范围很窄。如果你把话题扩大，你就能找到更多的材料。也许可以加入其他类型的描述。",
+          "start": 137.99,
+          "end": 146.19
+        },
+        {
+          "en": "W: Broadening the topic is a great idea. I'll start by including folklore from other regions of the country.",
+          "cn": "拓宽话题是个好主意。我将从国家其他地区的民间传说开始。",
+          "start": 146.19,
+          "end": 153.29
+        },
+        {
+          "en": "Questions 1 to 4 are based on the conversation you have just heard.",
+          "cn": "请根据所听对话回答第 1-4 题。",
+          "start": 153.29,
+          "end": 158.09
+        },
+        {
+          "en": "1. What does the woman say about her dissertation?",
+          "cn": "1. 这位女士对她的论文怎么说？",
+          "start": 158.09,
+          "end": 162.99
+        },
+        {
+          "en": "2. What does the man say about his professor?",
+          "cn": "2. 这位男士怎么说他的教授？",
+          "start": 175.29,
+          "end": 179.99
+        },
+        {
+          "en": "3. What does the woman say about her professor?",
+          "cn": "3. 这位女士怎么说他的教授？",
+          "start": 192.79,
+          "end": 198.09
+        },
+        {
+          "en": "4. What do we learn the woman will do to complete her dissertation?",
+          "cn": "4. 我们了解到这位女士将做什么来完成她的论文？",
+          "start": 210.39,
+          "end": 217.99
+        },
+        {
+          "en": "Conversation Two",
+          "cn": "对话 二",
+          "start": 228.79,
+          "end": 230.99
+        },
+        {
+          "en": "W: Today on Book Talk, we are lucky enough to host John Robbins and discuss his new book Why Americans are fat and how we can lose weight.",
+          "cn": "在今天的 “书谈” 节目中，我们有幸邀请到约翰·罗宾斯，和大家一起讨论他的新书《美国人为什么胖以及我们如何减肥》。",
+          "start": 230.99,
+          "end": 241.74
+        },
+        {
+          "en": "John isn't just a respected writer, he's also one of the rare celebrity authors writing about science today.",
+          "cn": "约翰不仅是一位受人尊敬的作家，他还是当今少有的撰写科学题材的名人作家之一。",
+          "start": 241.74,
+          "end": 249.99
+        },
+        {
+          "en": "M: Thanks for having me, Rebecca. But I'm hardly a celebrity.",
+          "cn": "谢谢你邀请我，丽贝卡。但我算不上名人。",
+          "start": 249.99,
+          "end": 253.99
+        },
+        {
+          "en": "W: That's very modest of you to say considering that your four books have sold a total of seven million copies worldwide.",
+          "cn": "考虑到你的四本书在全球共销售了七百万册，你这么说还真是谦虚。",
+          "start": 253.99,
+          "end": 261.72
+        },
+        {
+          "en": "And they've been translated into 12 different languages.",
+          "cn": "它们被翻译成 12 种不同的语言。",
+          "start": 261.72,
+          "end": 265.92
+        },
+        {
+          "en": "What makes people so fascinated with your work?",
+          "cn": "是什么让人们对你的作品如此着迷？",
+          "start": 265.92,
+          "end": 269.19
+        },
+        {
+          "en": "M: Well, people read my books because more than sixty percent of Americans are overweight or obese and other countries are facing similar problems.",
+          "cn": "人们读我的书是因为超过 60% 的美国人超重或肥胖，其他国家也面临着类似的问题。",
+          "start": 269.19,
+          "end": 279.69
+        },
+        {
+          "en": "Basically, we all want to know how to fix things.",
+          "cn": "基本上，我们都想知道如何解决问题。",
+          "start": 279.69,
+          "end": 283.09000000000003
+        },
+        {
+          "en": "W: We certainly do. I've read your new book and it's fabulous, especially when it comes to the way you make difficult science easy for laymen to understand. That's no small achievement.",
+          "cn": "我们当然有。我读了你的新书，非常棒，尤其是你把难懂的科学讲得通俗易懂。这是一个不小的成就。",
+          "start": 283.09000000000003,
+          "end": 295.69
+        },
+        {
+          "en": "M: I'm glad to hear you find my work accessible, because I was worried when I wrote it that discussing the science might make the book more suited for a specialist audience.",
+          "cn": "我很高兴听到你觉得我的作品很容易理解，因为我在写这本书的时候担心，讨论科学可能会让这本书更适合专业读者。",
+          "start": 295.69,
+          "end": 306.79
+        },
+        {
+          "en": "My last book was written primarily for the medical community.",
+          "cn": "我上一本书主要是为医学界写的。",
+          "start": 306.8,
+          "end": 310.52
+        },
+        {
+          "en": "But this time, I want to help ordinary people take control of their weight.",
+          "cn": "但这一次，我想帮助普通人控制他们的体重。",
+          "start": 310.52,
+          "end": 316.19
+        },
+        {
+          "en": "W: And how do you suggest they do that? Can you give us the basics of your advice for people who want to lose weight?",
+          "cn": "你建议他们怎么做？你能给那些想减肥的人一些基本的建议吗？",
+          "start": 316.19,
+          "end": 323.19
+        },
+        {
+          "en": "M: Briefly, I argue that every person needs to consider their metabolism and eat what suits their body's needs.",
+          "cn": "简单地说，我认为每个人都需要考虑他们的新陈代谢，吃适合他们身体需要的东西。",
+          "start": 323.19,
+          "end": 331.29
+        },
+        {
+          "en": "I don't advocate one single diet.",
+          "cn": "我不提倡单一的饮食。",
+          "start": 331.29,
+          "end": 334.22
+        },
+        {
+          "en": "Some people should eat more carbohydrates than others and different people need different amounts of protein and fat.",
+          "cn": "有些人应该比其他人吃更多的碳水化合物，不同的人需要不同数量的蛋白质和脂肪。",
+          "start": 334.22,
+          "end": 340.99
+        },
+        {
+          "en": "W: But you do have some recommendations for everyone, including eating ten servings of vegetables and three of fruit a day.",
+          "cn": "但你确实对每个人都有一些建议，包括每天吃十份蔬菜和三份水果。",
+          "start": 340.99,
+          "end": 349.74
+        },
+        {
+          "en": "We'll talk about those recommendations next.",
+          "cn": "我们接下来会讨论这些建议。",
+          "start": 349.74,
+          "end": 352.48
+        },
+        {
+          "en": "But now we need to take a short break for a message from our sponsor.",
+          "cn": "但现在我们需要稍作休息听听赞助商的消息。",
+          "start": 352.48,
+          "end": 357.49
+        },
+        {
+          "en": "Questions 5 to 8 are based on the conversation you have just heard.",
+          "cn": "请根据所听对话回答第 5-8 题。",
+          "start": 357.49,
+          "end": 361.99
+        },
+        {
+          "en": "5. What does the woman say about the man in her introduction?",
+          "cn": "5. 关于这位男士，该女士在介绍中说了什么？",
+          "start": 361.99,
+          "end": 368.99
+        },
+        {
+          "en": "6. What has motivated the man to write his books?",
+          "cn": "6. 该男士写书的动机是什么？",
+          "start": 380.19,
+          "end": 385.99
+        },
+        {
+          "en": "7. Who does the man say his last book was mainly written for?",
+          "cn": "7. 该男士说他上一本书主要是为谁写的？",
+          "start": 397.89,
+          "end": 403.99
+        },
+        {
+          "en": "8. What does the man recommend people do?",
+          "cn": "8. 该男士推荐大家做什么？",
+          "start": 416.29,
+          "end": 422.19
+        }
+      ],
+      "questionCount": 8,
+      "audioPath": "/static/cet6/cet6_2022_12_set1_long_dialogue.m4a"
+    }
+  ]
+}

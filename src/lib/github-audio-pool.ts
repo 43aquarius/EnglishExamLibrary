@@ -9,7 +9,7 @@
 export interface GitHubAudioResource {
   exam: 'cet4' | 'cet6'
   year: number
-  month: 6 | 12
+  month: 6 | 9 | 12
   set: 1 | 2 | 3
   audioUrl: string       // jsdelivr CDN URL
   lrcUrl?: string        // LRC 字幕 URL（如果有）

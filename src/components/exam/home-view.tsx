@@ -1,8 +1,15 @@
 'use client'
 
+import { useEffect, useMemo, useState } from 'react'
 import { useExamStore } from '@/lib/store'
 import { categoryMeta, getAllExamsForCategory, getTotalExamCount } from '@/lib/exam-data'
 import type { ExamCategory } from '@/lib/types'
+import {
+  getRecentRecords,
+  formatRecordDate,
+  type PracticeRecord,
+} from '@/lib/practice-records'
+import { getStudySummary, subscribeStudyStats, type StudySummary } from '@/lib/study-tracker'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -23,6 +30,10 @@ import {
   CheckCircle2,
   ChevronRight,
   Github,
+  RotateCcw,
+  PenLine,
+  FolderOpen,
+  Activity,
 } from 'lucide-react'
 
 const iconMap: Record<ExamCategory, typeof BookOpen> = {
@@ -32,10 +43,45 @@ const iconMap: Record<ExamCategory, typeof BookOpen> = {
   kaoyan2: Target,
 }
 
+// 首页栏目 tabs（参照 NanguaEnglish home-tabs）
+type HomeTab = 'listening' | 'written' | 'intensive' | 'resources'
+
+const homeTabs: Array<{ id: HomeTab; label: string; icon: typeof Headphones }> = [
+  { id: 'listening', label: '听力训练', icon: Headphones },
+  { id: 'written', label: '笔试训练', icon: PenLine },
+  { id: 'intensive', label: '逐句精听', icon: Activity },
+  { id: 'resources', label: '真题资料', icon: FolderOpen },
+]
+
 export function HomeView() {
   const selectCategory = useExamStore((s) => s.selectCategory)
+  const goIntensiveLibrary = useExamStore((s) => s.goIntensiveLibrary)
+  const goToPdfLibrary = useExamStore((s) => s.goToPdfLibrary)
+  const goRank = useExamStore((s) => s.goRank)
+  const openRecordReview = useExamStore((s) => s.openRecordReview)
   const categories = Object.values(categoryMeta)
   const totalExams = getTotalExamCount()
+
+  const [tab, setTab] = useState<HomeTab>('listening')
+
+  // 最近练习记录
+  const [records, setRecords] = useState<PracticeRecord[]>([])
+  const [recentCat, setRecentCat] = useState<'cet4' | 'cet6'>('cet6')
+
+  // 学习统计（排行榜入口）
+  const [stats, setStats] = useState<StudySummary | null>(null)
+
+  useEffect(() => {
+    setRecords(getRecentRecords())
+    const unsub = subscribeStudyStats(() => setStats(getStudySummary()))
+    setStats(getStudySummary())
+    return unsub
+  }, [])
+
+  const recentForCat = useMemo(
+    () => records.filter((r) => r.category === recentCat).slice(0, 3),
+    [records, recentCat],
+  )
 
   // 模拟"本周新增章节" - 取最新的几套
   const newThisWeek = [
@@ -63,9 +109,6 @@ export function HomeView() {
           <div className="flex items-center gap-1 sm:gap-2">
             <a href="#series-library" className="hidden sm:block">
               <Button variant="ghost" size="sm">题库</Button>
-            </a>
-            <a href="#new-this-week" className="hidden sm:block">
-              <Button variant="ghost" size="sm">本周新增</Button>
             </a>
             <a
               href="https://github.com/43aquarius/EnglishExamLibrary"
@@ -95,27 +138,21 @@ export function HomeView() {
         </div>
         <div className="absolute -top-32 -right-32 w-96 h-96 bg-emerald-300/20 dark:bg-emerald-800/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="container relative mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div className="container relative mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             {/* 左侧：标题+描述+按钮 */}
             <div className="max-w-2xl">
-              <Badge variant="outline" className="mb-4 gap-1.5 py-1.5 font-mono-tabular text-xs">
-                <Sparkles className="w-3 h-3 text-emerald-600" />
-                <span>v2.0 · 教程系列式刷题体验</span>
-              </Badge>
-
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4 sm:mb-6 leading-tight">
-                从真题开始，
+                听见世界，
                 <br />
                 <span className="bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-teal-400 bg-clip-text text-transparent">
-                  通关英语考试
+                  也听见更好的自己
                 </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-prose max-w-2xl mb-6 sm:mb-8">
-                四六级、考研英语一 / 二，近 22 年完整真题按"系列 / 章节"结构组织。
-                支持触控笔手写笔记、荧光笔标记，平板横屏体验媲美 GoodNotes。
-                像阅读一本结构清晰的学习手册一样，系统化备考。
+                           <p className="text-base sm:text-lg text-muted-foreground leading-relaxed font-prose max-w-2xl mb-6 sm:mb-8">
+                Better listening, a bigger you.
+                四六级、考研英语近 22 年真题完整听力，句级时间戳同步、逐句精听听写、双语精学、真题 PDF 一站式备考。
               </p>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -124,11 +161,14 @@ export function HomeView() {
                   浏览题库 <ArrowRight className="w-4 h-4" />
                 </Button>
               </a>
-              <a href="#new-this-week">
-                <Button variant="outline" size="lg" className="gap-1.5 h-11 sm:h-12 px-5 sm:px-6">
-                  本周新增 <Sparkles className="w-4 h-4" />
-                </Button>
-              </a>
+              <Button
+                variant="outline"
+                size="lg"
+                onClick={() => goIntensiveLibrary()}
+                className="gap-1.5 h-11 sm:h-12 px-5 sm:px-6"
+              >
+                <Activity className="w-4 h-4" /> 逐句精听
+              </Button>
             </div>
 
             {/* 数据统计条 */}
@@ -167,6 +207,159 @@ export function HomeView() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 首页栏目 Tabs（参照 NanguaEnglish home-tabs） */}
+      <nav className="sticky top-14 sm:top-16 z-30 border-b border-border/60 bg-background/90 backdrop-blur-md" aria-label="首页栏目">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 flex gap-1 overflow-x-auto scrollbar-none">
+          {homeTabs.map((t) => {
+            const Icon = t.icon
+            const isActive = tab === t.id
+            return (
+              <button
+                key={t.id}
+                onClick={() => {
+                  setTab(t.id)
+                  if (t.id === 'listening' || t.id === 'written') {
+                    document.getElementById('series-library')?.scrollIntoView({ behavior: 'smooth' })
+                  } else if (t.id === 'intensive') {
+                    goIntensiveLibrary()
+                  } else if (t.id === 'resources') {
+                    goToPdfLibrary()
+                  }
+                }}
+                className={`flex items-center gap-1.5 px-4 py-3 text-sm font-medium whitespace-nowrap border-b-2 transition-colors ${
+                  isActive
+                    ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400'
+                    : 'border-transparent text-muted-foreground hover:text-foreground'
+                }`}
+                role="tab"
+                aria-selected={isActive}
+              >
+                <Icon className="w-4 h-4" /> {t.label}
+              </button>
+            )
+          })}
+        </div>
+      </nav>
+
+      {/* 学习双排行榜入口 + 最近练习（参照 NanguaEnglish dashboard） */}
+      <section className="py-8 sm:py-10 border-b border-border/60 bg-muted/20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-5">
+          {/* 排行榜入口 */}
+          <Card
+            role="button"
+            tabIndex={0}
+            onClick={goRank}
+            onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && goRank()}
+            className="p-5 cursor-pointer transition-all hover:shadow-md hover:-translate-y-0.5 group"
+          >
+            <div className="flex items-center gap-2 mb-3">
+              <Trophy className="w-4 h-4 text-amber-500" />
+              <span className="font-bold text-sm">学习双排行榜</span>
+              <Badge variant="outline" className="ml-auto text-[9px] gap-1 border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400">
+                真实数据
+              </Badge>
+              <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:translate-x-0.5 transition-transform" />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="text-center p-3 rounded-xl bg-background/70">
+                <div className="text-2xl font-bold font-mono-tabular text-emerald-700 dark:text-emerald-400">
+                  {stats ? stats.todayMinutes : 0}
+                </div>
+                <div className="text-[10px] text-muted-foreground mt-0.5">今日有效学习（分钟）</div>
+              </div>
+              <div className="text-center p-3 rounded-xl bg-background/70">
+                <div className="text-2xl font-bold font-mono-tabular text-emerald-700 dark:text-emerald-400">
+                  {stats ? stats.qualifiedDays : 0}
+                </div>
+                <div className="text-[10px] text-muted-foreground mt-0.5">累计达标天数（≥5 分钟）</div>
+              </div>
+            </div>
+            <p className="text-[11px] text-muted-foreground font-prose mt-3">
+              听音频、精听、答题都算有效学习 · 每一分钟都算数
+            </p>
+          </Card>
+
+          {/* 最近练习 */}
+          <Card className="p-5">
+            <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
+              <span className="font-bold text-sm flex items-center gap-2">
+                <Activity className="w-4 h-4 text-emerald-600" /> 最近练习
+              </span>
+              <div className="flex rounded-lg border overflow-hidden">
+                {(['cet6', 'cet4'] as const).map((c) => (
+                  <button
+                    key={c}
+                    onClick={() => setRecentCat(c)}
+                    className={`px-3 py-1 text-xs font-medium transition-colors ${
+                      recentCat === c ? 'bg-emerald-600 text-white' : 'hover:bg-muted'
+                    }`}
+                  >
+                    {c === 'cet4' ? '四级' : '六级'}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {recentForCat.length === 0 ? (
+              <div className="py-6 text-center">
+                <p className="text-sm text-muted-foreground font-medium mb-1">还没有{recentCat === 'cet4' ? '四级' : '六级'}练习记录</p>
+                <p className="text-xs text-muted-foreground font-prose mb-3">完成并提交后，在这里查看结果。</p>
+                <a href="#series-library">
+                  <Button variant="outline" size="sm" className="gap-1">
+                    去选一套 <ArrowRight className="w-3.5 h-3.5" />
+                  </Button>
+                </a>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {recentForCat.map((r) => (
+                  <div key={r.id} className="p-3 rounded-xl border bg-background/70">
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs font-semibold truncate">{r.title}</p>
+                        <p className="text-[10px] text-muted-foreground font-mono-tabular mt-0.5">
+                          {formatRecordDate(r.date)} · 用时 {Math.max(1, Math.round(r.durationSec / 60))} 分钟
+                        </p>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <div className={`text-xl font-bold font-mono-tabular ${
+                          r.accuracy >= 60 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'
+                        }`}>
+                          {r.accuracy}%
+                        </div>
+                        <div className="text-[9px] text-muted-foreground">正确率 {r.correctCount}/{r.totalCount}</div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 mt-2.5">
+                      <Badge variant="outline" className="text-[9px] gap-0.5 border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400">
+                        <CheckCircle2 className="w-2.5 h-2.5" /> 已提交
+                      </Badge>
+                      <div className="flex-1" />
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-7 text-xs gap-1"
+                        onClick={() => useExamStore.getState().selectExam(r.category, r.year, r.season, r.set)}
+                      >
+                        <RotateCcw className="w-3 h-3" /> 再练一次
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="h-7 text-xs gap-1"
+                        onClick={() => openRecordReview(r)}
+                      >
+                        查看复盘 <ChevronRight className="w-3 h-3" />
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Card>
         </div>
       </section>
 

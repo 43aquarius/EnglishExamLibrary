@@ -1,9 +1,11 @@
 {
   "cet6-2026-June-s2": [
+    "cet6-conversation-202606-s2",
     "cet6-passage-202606-s2",
     "cet6-lecture-202606-s2"
   ],
   "cet6-2026-June-s1": [
+    "cet6-conversation-202606-s1",
     "cet6-passage-202606-s1",
     "cet6-lecture-202606-s1"
   ],
@@ -54,11 +56,8 @@
   ],
   "cet6-2023-December-s1": [
     "cet6-passage-202312-s1",
-    "cet6-passage-202303-s1",
     "cet6-lecture-202312-s1",
-    "cet6-lecture-202303-s1",
-    "cet6-conversation-202312-s1",
-    "cet6-conversation-202303-s1"
+    "cet6-conversation-202312-s1"
   ],
   "cet6-2023-June-s2": [
     "cet6-passage-202306-s2",
@@ -77,11 +76,8 @@
   ],
   "cet6-2022-December-s1": [
     "cet6-passage-202212-s1",
-    "cet6-passage-202209-s1",
     "cet6-lecture-202212-s1",
-    "cet6-lecture-202209-s1",
-    "cet6-conversation-202212-s1",
-    "cet6-conversation-202209-s1"
+    "cet6-conversation-202212-s1"
   ],
   "cet6-2022-June-s1": [
     "cet6-passage-202206-s1",

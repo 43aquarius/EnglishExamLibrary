@@ -9,6 +9,8 @@ import type {
   Question,
   VocabularyItem,
   GoodSentence,
+  TranscriptSentence,
+  IntensivePaper,
 } from './types'
 import { categoryMeta, buildExam } from './exam-data'
 import { findGitHubAudio, parseLRC } from './github-audio-pool'
@@ -75,7 +77,7 @@ const CATEGORY_TITLES: Record<string, string> = {
 }
 
 // 把 NanguaPaper 转换为我们的 ListeningPassage
-function convertPaper(paper: NanguaPaper): ListeningPassage {
+function convertPaper(paper: NanguaPaper, paperKey?: string): ListeningPassage {
   const questions: Question[] = paper.questions.map((q) => {
     // 中文翻译拼入解析（仅交卷后解析模式可见）
     const zhParts: string[] = []
@@ -101,6 +103,10 @@ function convertPaper(paper: NanguaPaper): ListeningPassage {
       explanation,
       keywords: [],
       points: 7.1,
+      stemZh: q.stemZh,
+      optionsZh: q.optionsZh,
+      audioStart: typeof q.start === 'number' ? q.start : undefined,
+      answerSentenceIndices: q.answerSentenceIndices,
     }
   })
 
@@ -156,6 +162,11 @@ function convertPaper(paper: NanguaPaper): ListeningPassage {
     })
   }
 
+  // 保留逐句时间戳（精确到 0.01 秒），供同步高亮 / 点击跳转 / 逐句精听使用
+  const sentences: TranscriptSentence[] = (paper.sentences || []).map((s) =>
+    typeof s === 'string' ? { en: s } : { en: s.en, cn: s.cn, start: s.start, end: s.end }
+  )
+
   return {
     id: paper.id,
     title: `${CATEGORY_TITLES[paper.category] || paper.categoryName}: ${paper.title}`,
@@ -165,6 +176,11 @@ function convertPaper(paper: NanguaPaper): ListeningPassage {
     questions,
     vocabulary: vocab,
     goodSentences,
+    sentences,
+    category: paper.category,
+    categoryName: paper.categoryName,
+    paperKey,
+    paperId: paper.id,
   }
 }
 
@@ -232,12 +248,13 @@ export async function buildExamWithRealListening(
   // 重新编号题目
   let qNum = 1
   const listeningPassages: ListeningPassage[] = []
+  const setKey = `${examKey}-${year}-${season}-s${setNumber}`
   for (const paper of sortedPapers) {
     const adjustedPaper: NanguaPaper = {
       ...paper,
       questions: paper.questions.map((q) => ({ ...q, num: qNum++ })),
     }
-    listeningPassages.push(convertPaper(adjustedPaper))
+    listeningPassages.push(convertPaper(adjustedPaper, setKey))
   }
 
   // 用模板填充阅读/选词/匹配/翻译/写作部分
@@ -306,7 +323,15 @@ async function buildExamWithGitHubAudio(
 }
 
 // 同步检查是否有真实数据（基于 index.json 预加载）
-let indexCache: Array<{ exam: string; year: number; season: string; set: number }> | null = null
+interface NanguaIndexEntry {
+  exam: string
+  year: number
+  season: string
+  set: number
+  categories?: string[]
+  paperCount?: number
+}
+let indexCache: NanguaIndexEntry[] | null = null
 
 export async function getRealDataStats(): Promise<{
   totalSets: number
@@ -342,4 +367,84 @@ export function hasRealListeningSync(
   if (!indexCache) return true // 还没加载 index 时乐观返回 true
   const examKey = category as 'cet4' | 'cet6'
   return indexCache.some((s) => s.exam === examKey && s.year === year && s.season === season)
+}
+
+// ============================================================
+// 逐句精听：直接加载一套题的原始 papers（含逐句时间戳）
+// ============================================================
+
+export async function loadIntensivePapers(
+  exam: 'cet4' | 'cet6',
+  year: number,
+  season: 'June' | 'December',
+  set: 1 | 2 | 3
+): Promise<IntensivePaper[]> {
+  const key = `${exam}-${year}-${season}-s${set}`
+  const papers = await loadSet(exam, year, season, set)
+  if (!papers) return []
+  return papers.map((p, idx) => {
+    const sentences: TranscriptSentence[] = (p.sentences || []).map((s) =>
+      typeof s === 'string' ? { en: s } : { en: s.en, cn: s.cn, start: s.start, end: s.end }
+    )
+    const questions: Question[] = p.questions.map((q) => ({
+      id: `iq-${key}-${idx}-${q.num}`,
+      type: 'listening' as const,
+      number: q.num,
+      stem: q.stem,
+      options: q.options.map((text, j) => ({ key: String.fromCharCode(65 + j), text })),
+      answer: q.answer,
+      explanation: q.analysis || '',
+      points: 7.1,
+      stemZh: q.stemZh,
+      optionsZh: q.optionsZh,
+      audioStart: typeof q.start === 'number' ? q.start : undefined,
+      answerSentenceIndices: q.answerSentenceIndices,
+    }))
+    return {
+      key,
+      paperId: p.id,
+      exam,
+      year,
+      season,
+      set,
+      category: p.category,
+      categoryName: p.categoryName,
+      title: p.title,
+      duration: p.duration || 0,
+      audioUrl: resolveAudioUrl(p.audioPath),
+      sentences,
+      questions,
+    }
+  })
+}
+
+// 精听素材库列表（基于 index.json）
+export interface IntensiveSetInfo {
+  key: string
+  exam: 'cet4' | 'cet6'
+  year: number
+  season: 'June' | 'December'
+  set: 1 | 2 | 3
+  categories: string[]
+  paperCount: number
+}
+
+export async function listIntensiveSets(): Promise<IntensiveSetInfo[]> {
+  if (!indexCache) {
+    try {
+      const res = await fetch('/nangua-data/index.json')
+      if (res.ok) indexCache = await res.json()
+    } catch {
+      indexCache = []
+    }
+  }
+  return (indexCache || []).map((s) => ({
+    key: `${s.exam}-${s.year}-${s.season}-s${s.set}`,
+    exam: s.exam as 'cet4' | 'cet6',
+    year: s.year,
+    season: s.season as 'June' | 'December',
+    set: s.set as 1 | 2 | 3,
+    categories: s.categories || [],
+    paperCount: s.paperCount || 3,
+  }))
 }
