@@ -13,20 +13,21 @@ import type {
   GoodSentence,
 } from './types'
 
-// ============================================================
 // 分类元信息
-// ============================================================
+// 注意：本站「真题」仅指听力部分（2016-06 → 2026-06 的原卷音频与逐句原文）；
+// 阅读/选词/匹配/翻译/写作均为专项题库（非某年真题），页面上会明确标注。
 export const categoryMeta: Record<ExamCategory, CategoryMeta> = {
   cet4: {
     id: 'cet4',
     title: '大学英语四级',
     shortTitle: 'CET-4',
     subtitle: 'College English Test Band 4',
-    description: '面向非英语专业本科生的全国统一考试，词汇量约 4500，是大学阶段最普及的英语能力认证。本系列覆盖 2005-2026 全部真题，2018 年起每年 6 套（6/12 月各 3 套）。',
+    description: '面向非英语专业本科生的全国统一考试，词汇量约 4500。本站收录 2016–2026 年四级听力真题原卷（含真实音频、逐句原文与答案解析），并配套阅读、选词填空、长篇阅读、翻译、写作专项训练。',
     difficulty: '基础',
-    tags: ['听力', '阅读', '翻译', '写作', '选词填空', '匹配'],
+    tags: ['听力真题', '逐句原文', '阅读', '翻译', '写作'],
     prerequisites: [],
-    startYear: 2005,
+    startYear: 2016,
+    listeningRange: '2016–2026',
     accent: 'text-emerald-700 dark:text-emerald-400',
     bgGradient: 'from-emerald-500 to-teal-600',
   },
@@ -35,11 +36,12 @@ export const categoryMeta: Record<ExamCategory, CategoryMeta> = {
     title: '大学英语六级',
     shortTitle: 'CET-6',
     subtitle: 'College English Test Band 6',
-    description: '四级之后的高级阶段认证，词汇量约 6000，听力语速更快、阅读篇幅更长。本系列完整收录近 20 年真题，2018 年起每年 6 套，覆盖所有题型变化。',
+    description: '四级之后的高级阶段认证，词汇量约 6000，听力语速更快、阅读篇幅更长。本站收录 2016–2026 年六级听力真题原卷（真实音频 + 逐句原文），并提供 2015–2026 年六级真题与解析 PDF 在线阅读。',
     difficulty: '进阶',
-    tags: ['听力', '阅读', '翻译', '写作', '选词填空', '匹配'],
+    tags: ['听力真题', '逐句原文', '真题 PDF', '阅读', '翻译', '写作'],
     prerequisites: ['cet4'],
-    startYear: 2005,
+    startYear: 2016,
+    listeningRange: '2016–2026',
     accent: 'text-amber-700 dark:text-amber-400',
     bgGradient: 'from-amber-500 to-orange-600',
   },
@@ -48,11 +50,12 @@ export const categoryMeta: Record<ExamCategory, CategoryMeta> = {
     title: '考研英语（一）',
     shortTitle: '英语一',
     subtitle: 'National Graduate Entrance Exam English I',
-    description: '学术型硕士入学考试英语科目，难度最高。含完形填空、阅读理解 A/B、翻译与写作。本系列覆盖 2005-2026 共 22 套真题。',
+    description: '学术型硕士入学考试英语科目，难度最高。含完形填空、阅读理解 A/B、翻译与写作。本站提供按题型组织的专项训练题库（非某年真题原卷），用于分项突破。',
     difficulty: '高级',
     tags: ['完形填空', '阅读A', '阅读B', '翻译', '写作'],
     prerequisites: ['cet6'],
-    startYear: 2005,
+    startYear: null,
+    listeningRange: null,
     accent: 'text-rose-700 dark:text-rose-400',
     bgGradient: 'from-rose-500 to-pink-600',
   },
@@ -61,26 +64,21 @@ export const categoryMeta: Record<ExamCategory, CategoryMeta> = {
     title: '考研英语（二）',
     shortTitle: '英语二',
     subtitle: 'National Graduate Entrance Exam English II',
-    description: '专业型硕士入学考试英语科目，难度略低于英语一，侧重应用文写作与图表作文。本系列覆盖 2010-2026 共 17 套真题。',
+    description: '专业型硕士入学考试英语科目，难度略低于英语一，侧重应用文写作与图表作文。本站提供按题型组织的专项训练题库（非某年真题原卷）。',
     difficulty: '高级',
     tags: ['完形填空', '阅读A', '阅读B', '翻译', '写作'],
     prerequisites: ['cet6'],
-    startYear: 2010,
+    startYear: null,
+    listeningRange: null,
     accent: 'text-violet-700 dark:text-violet-400',
     bgGradient: 'from-violet-500 to-purple-600',
   },
 }
 
 // ============================================================
-// 真实音频 URL 池 —— LibriVox 公版英语有声书录音
-// 这些是真实的英语朗读音频（公共领域），来自 archive.org
-// 每段听力从中选取一个 URL，确保有真实可播放的音频
+// 听力音频 URL 池（仅供 exam-data 内置的「模板听力」兜底使用；
+// 页面上展示的真题听力全部来自 nangua-data 的真实篇章，不走这个池）
 // ============================================================
-// ============================================================
-// 真实音频 URL 池 —— 当 NanguaEnglish 真实数据不可用时的兜底
-// 使用 NanguaEnglish CDN 的真实 CET 听力音频
-// ============================================================
-// 真实音频 URL 池已按 CET-4/CET-6 分开，见下方 AUDIO_POOL_CET4/CET6
 
 // CET-4 和 CET-6 分开音频池，避免 CET-6 用了 CET-4 的音频
 const AUDIO_POOL_CET4: string[] = [
@@ -1544,43 +1542,63 @@ export function buildExam(
   }
 }
 
-export function getAllExamsForCategory(category: ExamCategory): ExamPaper[] {
-  const exams: ExamPaper[] = []
-  const meta = categoryMeta[category]
-  const currentYear = 2026
+// ============================================================
+// 笔试专项训练（按组轮换的专项题库，不对应某年真题）
+// ============================================================
+export const WRITTEN_PRACTICE_GROUPS: Record<ExamCategory, number> = {
+  cet4: 5,
+  cet6: 5,
+  kaoyan1: 2,
+  kaoyan2: 2,
+}
 
-  for (let year = currentYear; year >= meta.startYear; year--) {
-    if (category.startsWith('kaoyan')) {
-      exams.push(buildExam(category, year, 'December', 1))
-    } else {
-      const sets: Array<1 | 2 | 3> = year >= 2018 ? [1, 2, 3] : [1]
-      for (const season of ['June', 'December'] as const) {
-        for (const setNum of sets) {
-          exams.push(buildExam(category, year, season, setNum))
-        }
-      }
-    }
+export type WrittenSectionKey = 'cloze' | 'matching' | 'reading' | 'translation' | 'writing'
+
+export interface WrittenModuleInfo {
+  key: WrittenSectionKey
+  label: string
+  en: string
+  bankSize: number   // 题库中独立素材数量
+  perPaper: number   // 每组训练中出现的数量
+}
+
+export function getWrittenModules(category: ExamCategory): WrittenModuleInfo[] {
+  const isKaoyan = category === 'kaoyan1' || category === 'kaoyan2'
+  if (isKaoyan) {
+    return [
+      { key: 'cloze', label: '英语知识运用（完形填空）', en: 'Use of English', bankSize: clozeTestBank.length, perPaper: 1 },
+      { key: 'reading', label: '阅读理解 Part A', en: 'Reading Part A', bankSize: kaoyanReadingBank.length, perPaper: kaoyanReadingBank.length },
+      { key: 'matching', label: '阅读理解 Part B（新题型）', en: 'Reading Part B', bankSize: kaoyanNewTypeBank.length, perPaper: 1 },
+      { key: 'translation', label: '英译汉', en: 'Translation', bankSize: kaoyanTranslationBank1.length, perPaper: 1 },
+      { key: 'writing', label: '写作 Part A + Part B', en: 'Writing', bankSize: kaoyanWritingBank1.length, perPaper: 1 },
+    ]
   }
-
-  return exams
+  return [
+    { key: 'cloze', label: '选词填空', en: 'Banked Cloze', bankSize: clozeBank.length, perPaper: 1 },
+    { key: 'matching', label: '长篇阅读（段落匹配）', en: 'Section Matching', bankSize: matchingBank.length, perPaper: 1 },
+    { key: 'reading', label: '仔细阅读', en: 'Careful Reading', bankSize: readingBank.length, perPaper: 2 },
+    { key: 'translation', label: '段落翻译', en: 'Translation', bankSize: translationBank.length, perPaper: 1 },
+    { key: 'writing', label: '短文写作', en: 'Writing', bankSize: writingBank.length, perPaper: 1 },
+  ]
 }
 
-export function getYears(category: ExamCategory): number[] {
-  const meta = categoryMeta[category]
-  const years: number[] = []
-  for (let y = 2026; y >= meta.startYear; y--) years.push(y)
-  return years
+export function normalizeWrittenGroup(category: ExamCategory, group: number): number {
+  const max = WRITTEN_PRACTICE_GROUPS[category]
+  return Math.min(Math.max(1, Math.round(group)), max)
 }
 
-export function getSetsForYear(year: number, category: ExamCategory): Array<1 | 2 | 3> {
-  if (category.startsWith('kaoyan')) return [1]
-  return year >= 2018 ? [1, 2, 3] : [1]
-}
-
-export function getTotalExamCount(): number {
-  let count = 0
-  Object.keys(categoryMeta).forEach((cat) => {
-    count += getAllExamsForCategory(cat as ExamCategory).length
-  })
-  return count
+// 构建一组笔试专项训练：不含听力，各题型从专项题库中按组号取材（起始章节由 store 决定）
+export function buildWrittenPractice(category: ExamCategory, group: number): ExamPaper {
+  const g = normalizeWrittenGroup(category, group)
+  const base = buildExam(category, 2000 + g, 'June', 1)
+  const isKaoyan = category === 'kaoyan1' || category === 'kaoyan2'
+  return {
+    ...base,
+    id: `written-${category}-g${g}`,
+    title: `${categoryMeta[category].title} · 笔试专项训练 第 ${g} 组`,
+    practiceKind: 'written' as const,
+    variant: g,
+    durationMin: isKaoyan ? 150 : 110,
+    listening: [],
+  }
 }

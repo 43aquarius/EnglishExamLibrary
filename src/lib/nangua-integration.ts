@@ -13,23 +13,34 @@ import type {
   IntensivePaper,
 } from './types'
 import { categoryMeta, buildExam } from './exam-data'
-import { findGitHubAudio, parseLRC } from './github-audio-pool'
 
 // 真实音频 CDN 基地址
-// 2026 年真题音频在 bilibilitoy CDN（相对路径 audio/...）
-// 2016-2025 年真题音频在 nanguaenglish.top（绝对路径 /static/...）
-const AUDIO_BASE_BILIBILI = 'https://www.bilibilitoy.com/toy/NanguaEnglish/40626540251136-v23287'
+// 全部年份（2016-2026）的真题音频统一托管在 nanguaenglish.top/static/...，
+// 路径形如 /static/cet6/cet6_2026_06_set1_long_dialogue.m4a。
+// 数据源里 2026 年部分篇章写的是相对路径 audio/cet6-passage-202606-s2.m4a，
+// 在 bilibilitoy CDN 上已 404，这里统一映射到 /static/ 的真实文件名。
 const AUDIO_BASE_NANGUA = 'https://nanguaenglish.top'
+const CATEGORY_FILE_WORD: Record<string, string> = {
+  news: 'news',
+  conversation: 'long_dialogue',
+  passage: 'passage',
+  lecture: 'lecture',
+}
 
 // 根据 audioPath 格式返回完整 URL
-function resolveAudioUrl(audioPath: string): string {
+export function resolveAudioUrl(audioPath: string): string {
   if (!audioPath) return ''
   // 已经是完整 URL
   if (/^https?:\/\//.test(audioPath)) return audioPath
   // 绝对路径 /static/cet4/... → nanguaenglish.top
   if (audioPath.startsWith('/static/')) return `${AUDIO_BASE_NANGUA}${audioPath}`
-  // 相对路径 audio/... → bilibilitoy CDN（2026 年真题）
-  return `${AUDIO_BASE_BILIBILI}/${audioPath}`
+  // 相对路径 audio/cet4-news-202606-s1.m4a → /static/cet4/cet4_2026_06_set1_news.m4a
+  const m = audioPath.match(/^audio\/(cet[46])-(news|conversation|passage|lecture)-(\d{4})(\d{2})-s([123])\.m4a$/)
+  if (m) {
+    const [, exam, cat, yyyy, mm, setNo] = m
+    return `${AUDIO_BASE_NANGUA}/static/${exam}/${exam}_${yyyy}_${mm}_set${setNo}_${CATEGORY_FILE_WORD[cat]}.m4a`
+  }
+  return ''
 }
 
 interface NanguaQuestion {
@@ -76,57 +87,179 @@ const CATEGORY_TITLES: Record<string, string> = {
   lecture: 'Lecture',
 }
 
-// 把 NanguaPaper 转换为我们的 ListeningPassage
-function convertPaper(paper: NanguaPaper, paperKey?: string): ListeningPassage {
-  const questions: Question[] = paper.questions.map((q) => {
-    // 中文翻译拼入解析（仅交卷后解析模式可见）
-    const zhParts: string[] = []
-    if (q.stemZh) zhParts.push(`题干译文：${q.stemZh}`)
-    if (q.optionsZh && q.optionsZh.length > 0) {
-      zhParts.push('选项译文：' + q.optionsZh.map((t, j) => `${String.fromCharCode(65 + j)}. ${t}`).join('  '))
-    }
-    const baseAnalysis = q.analysis || `【答案】${q.answer}。根据听力原文可以判断答案。`
-    const explanation = zhParts.length > 0
-      ? `${baseAnalysis}\n\n【中文翻译】\n${zhParts.join('\n')}`
-      : baseAnalysis
+// ============================================================
+// 把一个 Section（如「长对话」整段音频）拆成「Conversation One / Two …」这样的单篇
+// 依据：原文中的篇章标题句（Conversation One / Passage Two / Recording Three …）
+//      以及题目提示句（Questions 16 to 18 are based on …）
+// 拆分后每篇拥有独立的音频时间窗口、原文与题目，页面上「一篇一个区域」。
+// ============================================================
+export interface ListeningPiece {
+  index: number          // 1-based
+  labelEn: string        // Conversation One
+  labelZh: string        // 长对话 1
+  sentenceStart: number  // sentences 数组下标（含标题句）
+  sentenceEnd: number    // sentences 数组下标（不含）
+  qFrom: number          // 题号范围（含）
+  qTo: number
+  start: number          // 音频绝对时间（秒）
+  end: number
+}
 
-    return {
-      id: `q-${q.num}`,
-      type: 'listening' as const,
-      number: q.num,
-      stem: q.stem,  // 题干不附加中文
-      options: q.options.map((text, j) => ({
-        key: String.fromCharCode(65 + j),
-        text,  // 选项不附加中文
-      })),
-      answer: q.answer,
-      explanation,
-      keywords: [],
-      points: 7.1,
-      stemZh: q.stemZh,
-      optionsZh: q.optionsZh,
-      audioStart: typeof q.start === 'number' ? q.start : undefined,
-      answerSentenceIndices: q.answerSentenceIndices,
+const PIECE_HEADER_RE = /^(news\s*reports?|conversations?|passages?|recordings?|lectures?|talks?)\s+(one|two|three|four|five|six|i|ii|iii|iv|v|vi|1|2|3|4|5|6)\s*[:：.]?\s*$/i
+const Q_CUE_RE = /^questions?\s+(\d+)(?:\s*(?:to|and|&|-|–|—|~|～)\s*(\d+)|\s+(\d+))?\s+(?:are\s+|is\s+)?based\s+on/i
+const Q_LINE_RE = /^question\s+(\d+)\b/i
+const WORD_TO_NUM: Record<string, number> = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6,
+  '1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6,
+}
+const PIECE_ZH: Record<string, string> = {
+  news: '新闻报道', conversation: '长对话', passage: '听力篇章', lecture: '讲座',
+}
+const PIECE_EN: Record<string, string[]> = {
+  news: ['News Report', '新闻报道'], conversation: ['Conversation', '长对话'], passage: ['Passage', '听力篇章'], lecture: ['Recording', '讲座'],
+}
+const NUM_WORD = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six']
+
+type NormalizedSentence = { en: string; cn?: string; start?: number; end?: number }
+
+function normalizeSentences(sentences: Array<NanguaSentence | string> | undefined): NormalizedSentence[] {
+  return (sentences || []).map((s) => (typeof s === 'string' ? { en: s } : { en: s.en, cn: s.cn, start: s.start, end: s.end }))
+}
+
+/**
+ * 识别一个 Section 内的单篇（返回空数组表示无法拆分，调用方按整段处理）
+ *
+ * 数据源里的原文并不统一：有的带「Conversation One / Passage 2 / Recording Three.」标题句，有的缺标题；
+ * 题目提示句也有「Questions 16 to 18 / 16—18 / 16~18 / Question 3 and 4 / Questions 12 15」等多种写法。
+ * 因此这里以题目提示句为主、标题句为辅来确定每篇的句子范围，再按题目的音频时间戳把题目归到对应篇。
+ */
+export function detectListeningPieces(paper: Pick<NanguaPaper, 'sentences' | 'duration' | 'questions' | 'category'>): ListeningPiece[] {
+  const sents = normalizeSentences(paper.sentences)
+  const duration = paper.duration || 0
+  if (sents.length === 0) return []
+
+  const headers: Array<{ idx: number; n: number }> = []
+  sents.forEach((s, i) => {
+    const m = s.en.trim().match(PIECE_HEADER_RE)
+    if (m) headers.push({ idx: i, n: WORD_TO_NUM[m[2].toLowerCase()] || headers.length + 1 })
+  })
+
+  const cues: Array<{ idx: number; from: number; to: number }> = []
+  sents.forEach((s, i) => {
+    const m = s.en.trim().match(Q_CUE_RE)
+    if (m) {
+      const a = Number(m[1])
+      const b = m[2] ? Number(m[2]) : m[3] ? Number(m[3]) : a
+      cues.push({ idx: i, from: Math.min(a, b), to: Math.max(a, b) })
     }
   })
 
-  // 规范化 sentences 为字符串数组（处理对象和字符串两种格式）
-  const sentenceList: string[] = (paper.sentences || []).map((s) =>
-    typeof s === 'string' ? s : s.en
-  )
-  // 拼接成段落式原文（每 3-4 句一段）
-  const paragraphs: string[] = []
-  for (let i = 0; i < sentenceList.length; i += 4) {
-    paragraphs.push(sentenceList.slice(i, i + 4).join(' '))
+  // 确定每篇的句子起点下标
+  const starts: Array<{ idx: number; headerN?: number }> = []
+  if (cues.length >= 2) {
+    // 以提示句为主：第 k 篇从「上一篇最后一道题之后」或「本篇标题句」开始
+    let prevEnd = 0
+    cues.forEach((c, k) => {
+      const header = headers.find((h) => h.idx >= prevEnd && h.idx < c.idx)
+      let idx = header ? header.idx : k === 0 ? 0 : prevEnd
+      // 跳过 Section 说明句
+      let guard = 0
+      while (idx < c.idx && guard++ < 200 && !header && /^section\b/i.test(sents[idx].en.trim())) idx++
+      idx = Math.min(idx, c.idx)
+      starts.push({ idx, headerN: header?.n })
+      // 下一篇的起点：本篇提示句之后的题目朗读句结束处
+      let e = c.idx + 1
+      guard = 0
+      while (e < sents.length && guard++ < 200 && Q_LINE_RE.test(sents[e].en.trim())) e++
+      prevEnd = Math.min(e, sents.length - 1)
+    })
+  } else if (headers.length >= 2) {
+    headers.forEach((h) => starts.push({ idx: h.idx, headerN: h.n }))
+  } else {
+    return []
   }
-  const transcript = paragraphs.join('\n\n')
 
-  // 从原文中提取"好词"（取较长的实义词）
+  const piecesRaw: Array<{
+    index: number; labelEn: string; labelZh: string; sentenceStart: number; sentenceEnd: number; startIdx: number; endIdx: number
+  }> = []
+  starts.forEach((s, i) => {
+    const endIdx = i + 1 < starts.length ? starts[i + 1].idx : sents.length
+    const labelN = s.headerN ?? i + 1
+    const [en, zh] = PIECE_EN[paper.category] || [paper.category, paper.category]
+    const headerText = sents[s.idx] ? sents[s.idx].en.trim() : ''
+    piecesRaw.push({
+      index: i + 1,
+      labelEn: PIECE_HEADER_RE.test(headerText) ? headerText.replace(/[:：.]+$/, '') : `${en} ${NUM_WORD[labelN] || labelN}`,
+      labelZh: `${zh} ${labelN}`,
+      sentenceStart: s.idx,
+      sentenceEnd: endIdx,
+      startIdx: s.idx,
+      endIdx,
+    })
+  })
+
+  // 每篇的音频窗口
+  const firstStart = (i: number) => sents[piecesRaw[i].startIdx]?.start
+  const windows = piecesRaw.map((_, i) => {
+    const start = firstStart(i)
+    const nextStart = i + 1 < piecesRaw.length ? firstStart(i + 1) : undefined
+    const firstQ = paper.questions[0]
+    const s0 = typeof start === 'number' ? start : (typeof firstQ?.start === 'number' ? Math.max(0, firstQ.start - 30) : 0)
+    const e0 = typeof nextStart === 'number' ? nextStart : (duration > s0 ? duration : s0 + 1)
+    return { start: s0, end: e0 }
+  })
+
+  // 题目归属：优先按题目音频时间戳落入窗口，其次按提示句题号范围
+  const assigned = new Map<number, number>() // question num -> piece index
+  paper.questions.forEach((q) => {
+    if (typeof q.start === 'number') {
+      const pi = windows.findIndex((w) => q.start! >= w.start && q.start! < w.end)
+      if (pi >= 0) assigned.set(q.num, pi)
+    }
+  })
+  cues.forEach((c) => {
+    // 提示句属于哪一篇：提示句下标落在该篇句子范围内
+    const pi = piecesRaw.findIndex((p) => c.idx >= p.startIdx && c.idx < p.endIdx)
+    if (pi < 0) return
+    for (let n = c.from; n <= c.to; n++) if (!assigned.has(n)) assigned.set(n, pi)
+  })
+  // 仍未归属的题目：按题号顺序放入题号最接近的篇
+  paper.questions.forEach((q) => {
+    if (assigned.has(q.num)) return
+    const nums = [...assigned.entries()].sort((a, b) => Math.abs(a[0] - q.num) - Math.abs(b[0] - q.num))
+    assigned.set(q.num, nums.length ? nums[0][1] : 0)
+  })
+
+  const pieces: ListeningPiece[] = piecesRaw.map((p, i) => {
+    const nums = paper.questions.filter((q) => assigned.get(q.num) === i).map((q) => q.num).sort((a, b) => a - b)
+    return {
+      index: i + 1,
+      labelEn: p.labelEn,
+      labelZh: p.labelZh,
+      sentenceStart: p.sentenceStart,
+      sentenceEnd: p.sentenceEnd,
+      qFrom: nums.length ? nums[0] : 0,
+      qTo: nums.length ? nums[nums.length - 1] : -1,
+      start: windows[i].start,
+      end: windows[i].end,
+    }
+  })
+  // 去掉没有题目的片段，并保证窗口单调
+  const kept = pieces.filter((p) => p.qTo >= p.qFrom)
+  for (let i = 0; i < kept.length; i++) {
+    if (i + 1 < kept.length && kept[i].end > kept[i + 1].start) kept[i].end = kept[i + 1].start
+    if (kept[i].end <= kept[i].start) kept[i].end = kept[i].start + 1
+  }
+  return kept.length >= 2 ? kept : []
+}
+
+/** 从原文句子中提取「好词」 */
+function extractVocabulary(sentenceList: string[]): VocabularyItem[] {
   const vocab: VocabularyItem[] = []
   const allText = sentenceList.join(' ')
   const wordSet = new Set<string>()
   const matches = allText.match(/\b[a-zA-Z]{7,}\b/g) || []
-  const stopWords = new Set(['because', 'should', 'would', 'could', 'about', 'before', 'after', 'through', 'between', 'against', 'without', 'something', 'nothing', 'anything', 'everything', 'however', 'although', 'another', 'themselves', 'researchers', 'research', 'Section'])
+  const stopWords = new Set(['because', 'should', 'would', 'could', 'about', 'before', 'after', 'through', 'between', 'against', 'without', 'something', 'nothing', 'anything', 'everything', 'however', 'although', 'another', 'themselves', 'researchers', 'research', 'Section', 'Questions', 'questions', 'recording', 'passage', 'conversation', 'according'])
   for (const w of matches) {
     const lower = w.toLowerCase()
     if (!stopWords.has(lower)) wordSet.add(lower)
@@ -134,54 +267,117 @@ function convertPaper(paper: NanguaPaper, paperKey?: string): ListeningPassage {
   }
   for (const w of wordSet) {
     const example = sentenceList.find((s) => s.toLowerCase().includes(w)) || ''
-    vocab.push({
-      word: w,
-      phonetic: '',
-      pos: '',
-      meaning: '（请查阅词典）',
-      example,
-    })
+    vocab.push({ word: w, phonetic: '', pos: '', meaning: '（请查阅词典）', example })
     if (vocab.length >= 5) break
   }
+  return vocab
+}
 
-  // 好句：取原文中较长的句子（跳过 "Section B" 之类的标记句）
+/** 从原文句子中提取「好句」 */
+function extractGoodSentences(sentenceList: string[]): GoodSentence[] {
   const goodSentences: GoodSentence[] = []
   const meaningful = sentenceList.filter((s) => s.length > 30)
   if (meaningful.length > 0) {
-    goodSentences.push({
-      en: meaningful[0],
-      cn: '（请对照听力原文理解）',
-      analysis: '注意句中的关键词汇和语法结构。',
-    })
+    goodSentences.push({ en: meaningful[0], cn: '（请对照听力原文理解）', analysis: '注意句中的关键词汇和语法结构。' })
   }
   if (meaningful.length > 2) {
-    goodSentences.push({
-      en: meaningful[meaningful.length - 1],
-      cn: '（请对照听力原文理解）',
-      analysis: '注意结尾句的语气和总结作用。',
-    })
+    goodSentences.push({ en: meaningful[meaningful.length - 1], cn: '（请对照听力原文理解）', analysis: '注意结尾句的语气和总结作用。' })
   }
+  return goodSentences
+}
 
-  // 保留逐句时间戳（精确到 0.01 秒），供同步高亮 / 点击跳转 / 逐句精听使用
-  const sentences: TranscriptSentence[] = (paper.sentences || []).map((s) =>
-    typeof s === 'string' ? { en: s } : { en: s.en, cn: s.cn, start: s.start, end: s.end }
-  )
-
+/** 把题目转换为本站 Question（中文译文拼入解析，仅交卷后解析模式可见） */
+function convertQuestion(q: NanguaQuestion, num: number): Question {
+  const zhParts: string[] = []
+  if (q.stemZh) zhParts.push(`题干译文：${q.stemZh}`)
+  if (q.optionsZh && q.optionsZh.length > 0) {
+    zhParts.push('选项译文：' + q.optionsZh.map((t, j) => `${String.fromCharCode(65 + j)}. ${t}`).join('  '))
+  }
+  const baseAnalysis = q.analysis || `【答案】${q.answer}。根据听力原文可以判断答案。`
+  const explanation = zhParts.length > 0
+    ? `${baseAnalysis}\n\n【中文翻译】\n${zhParts.join('\n')}`
+    : baseAnalysis
   return {
-    id: paper.id,
-    title: `${CATEGORY_TITLES[paper.category] || paper.categoryName}: ${paper.title}`,
+    id: `q-${num}`,
+    type: 'listening' as const,
+    number: num,
+    stem: q.stem,
+    options: q.options.map((text, j) => ({ key: String.fromCharCode(65 + j), text })),
+    answer: q.answer,
+    explanation,
+    keywords: [],
+    points: 7.1,
+    stemZh: q.stemZh,
+    optionsZh: q.optionsZh,
+    audioStart: typeof q.start === 'number' ? q.start : undefined,
+    answerSentenceIndices: q.answerSentenceIndices,
+  }
+}
+
+function joinParagraphs(sentenceList: string[]): string {
+  const paragraphs: string[] = []
+  for (let i = 0; i < sentenceList.length; i += 4) paragraphs.push(sentenceList.slice(i, i + 4).join(' '))
+  return paragraphs.join('\n\n')
+}
+
+/**
+ * 把一个 Section paper 转为 1..N 个 ListeningPassage：
+ * - 能识别出 ≥2 个篇章标题（Conversation One/Two …）时，按篇拆分，每篇带独立音频窗口
+ * - 否则整段作为一个 passage（旧行为）
+ * questionNumbers: 本 paper 内题目的新编号（按原 num 顺序一一对应）
+ */
+function convertPaper(paper: NanguaPaper, paperKey?: string, nextQuestionNumber?: () => number): ListeningPassage[] {
+  const sents = normalizeSentences(paper.sentences)
+  const pieces = detectListeningPieces(paper)
+
+  const base = {
     audioUrl: resolveAudioUrl(paper.audioPath),
-    transcript,
-    durationSec: Math.round(paper.duration || 300),
-    questions,
-    vocabulary: vocab,
-    goodSentences,
-    sentences,
     category: paper.category,
-    categoryName: paper.categoryName,
     paperKey,
     paperId: paper.id,
   }
+
+  if (pieces.length < 2) {
+    const sentenceList = sents.map((s) => s.en)
+    const questions = paper.questions.map((q) => convertQuestion(q, nextQuestionNumber ? nextQuestionNumber() : q.num))
+    return [{
+      ...base,
+      id: paper.id,
+      title: `${CATEGORY_TITLES[paper.category] || paper.categoryName}: ${paper.title}`,
+      categoryName: paper.categoryName,
+      transcript: joinParagraphs(sentenceList),
+      durationSec: Math.round(paper.duration || 300),
+      questions,
+      vocabulary: extractVocabulary(sentenceList),
+      goodSentences: extractGoodSentences(sentenceList),
+      sentences: sents,
+    }]
+  }
+
+  return pieces.map((piece) => {
+    const pieceSents = sents.slice(piece.sentenceStart, piece.sentenceEnd)
+    const sentenceList = pieceSents.map((s) => s.en)
+    const pieceQuestions = paper.questions
+      .filter((q) => q.num >= piece.qFrom && q.num <= piece.qTo)
+      .map((q) => convertQuestion(q, nextQuestionNumber ? nextQuestionNumber() : q.num))
+    const len = Math.max(1, Math.round(piece.end - piece.start))
+    return {
+      ...base,
+      id: `${paper.id}-p${piece.index}`,
+      title: `${piece.labelZh} · ${piece.labelEn}`,
+      categoryName: piece.labelZh,
+      transcript: joinParagraphs(sentenceList),
+      durationSec: len,
+      questions: pieceQuestions,
+      vocabulary: extractVocabulary(sentenceList),
+      goodSentences: extractGoodSentences(sentenceList),
+      sentences: pieceSents,
+      rangeStart: piece.start,
+      rangeEnd: piece.end,
+      pieceIndex: piece.index,
+      pieceCount: pieces.length,
+    }
+  })
 }
 
 // 缓存已加载的 sets
@@ -204,7 +400,84 @@ async function loadSet(exam: string, year: number, season: string, set: number):
   }
 }
 
-// 构建一套真题（异步加载真实听力数据）
+// ============================================================
+// 真题目录（index.json：78 套真实听力，2016-06 → 2026-06）
+// 页面只展示这里真实存在的套题，不再按年份枚举生成「未来场次」
+// ============================================================
+export interface ListeningSetInfo {
+  key: string                 // cet6-2026-June-s2
+  exam: 'cet4' | 'cet6'
+  year: number
+  season: 'June' | 'December'
+  set: 1 | 2 | 3
+  paperCount: number          // 篇章数（完整为 3）
+  questionCount: number       // 题目数（完整为 25）
+  categories: string[]        // news / conversation / passage / lecture
+  complete: boolean
+}
+
+let indexCache: ListeningSetInfo[] | null = null
+
+async function loadIndex(): Promise<ListeningSetInfo[]> {
+  if (indexCache) return indexCache
+  try {
+    const res = await fetch('/nangua-data/index.json')
+    if (res.ok) {
+      const raw = await res.json()
+      indexCache = (raw as Array<Record<string, unknown>>).map((s) => ({
+        key: String(s.key),
+        exam: s.exam as 'cet4' | 'cet6',
+        year: Number(s.year),
+        season: s.season as 'June' | 'December',
+        set: Number(s.set) as 1 | 2 | 3,
+        paperCount: Number(s.paperCount || 0),
+        questionCount: Number(s.questionCount || 0),
+        categories: Array.isArray(s.categories) ? (s.categories as string[]) : [],
+        complete: Boolean(s.complete),
+      }))
+      return indexCache
+    }
+  } catch {
+    /* fallthrough */
+  }
+  indexCache = []
+  return indexCache
+}
+
+export interface ListeningCatalogStats {
+  totalSets: number
+  cet4Sets: number
+  cet6Sets: number
+  totalPapers: number
+  totalQuestions: number
+  yearRange: string
+}
+
+export async function getListeningCatalogStats(): Promise<ListeningCatalogStats> {
+  const sets = await loadIndex()
+  const years = sets.map((s) => s.year)
+  return {
+    totalSets: sets.length,
+    cet4Sets: sets.filter((s) => s.exam === 'cet4').length,
+    cet6Sets: sets.filter((s) => s.exam === 'cet6').length,
+    totalPapers: sets.reduce((n, s) => n + s.paperCount, 0),
+    totalQuestions: sets.reduce((n, s) => n + s.questionCount, 0),
+    yearRange: years.length > 0 ? `${Math.min(...years)}–${Math.max(...years)}` : '—',
+  }
+}
+
+export function findListeningSet(exam: 'cet4' | 'cet6', year: number, season: 'June' | 'December', set: 1 | 2 | 3): ListeningSetInfo | null {
+  if (!indexCache) return null
+  return indexCache.find((s) => s.exam === exam && s.year === year && s.season === season && s.set === set) || null
+}
+
+// 同步判断某套题是否有真实听力数据（index 未加载时返回 null，表示未知）
+export function hasRealListening(exam: 'cet4' | 'cet6', year: number, season: 'June' | 'December', set: 1 | 2 | 3): boolean | null {
+  if (!indexCache) return null
+  return !!findListeningSet(exam, year, season, set)
+}
+
+// 构建一套真题（只接受 index 中真实存在的套题，不做任何跨套/跨季回退，避免「标签与内容不符」）
 export async function buildExamWithRealListening(
   category: ExamCategory,
   year: number,
@@ -215,158 +488,37 @@ export async function buildExamWithRealListening(
   if (category === 'kaoyan1' || category === 'kaoyan2') return null
 
   const examKey = category as 'cet4' | 'cet6'
+  await loadIndex()
+  const info = findListeningSet(examKey, year, season, setNumber)
+  if (!info) return null
 
-  // 尝试加载精确匹配的 set
-  let papers = await loadSet(examKey, year, season, setNumber)
-
-  // 找不到？尝试同年的任意 set
-  if (!papers) {
-    for (const s of [1, 2, 3] as const) {
-      papers = await loadSet(examKey, year, season, s)
-      if (papers) break
-    }
-  }
-  // 找不到？尝试同年另一 season
-  if (!papers) {
-    const altSeason = season === 'June' ? 'December' : 'June'
-    for (const s of [1, 2, 3] as const) {
-      papers = await loadSet(examKey, year, altSeason, s)
-      if (papers) break
-    }
-  }
-
-  if (!papers || papers.length === 0) {
-    // Nangua 数据不可用，尝试 GitHub 音频资源（2014-2015 早期年份）
-    return buildExamWithGitHubAudio(category, year, season, setNumber)
-  }
+  const papers = await loadSet(examKey, year, season, setNumber)
+  if (!papers || papers.length === 0) return null
 
   // 按 category 排序
   const sortedPapers = [...papers].sort((a, b) => {
     return CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category)
   })
 
-  // 重新编号题目
+  // 按题型顺序（新闻 → 长对话 → 篇章 → 讲座）逐篇展开，并跨篇连续编号题目
   let qNum = 1
+  const nextQuestionNumber = () => qNum++
   const listeningPassages: ListeningPassage[] = []
   const setKey = `${examKey}-${year}-${season}-s${setNumber}`
   for (const paper of sortedPapers) {
-    const adjustedPaper: NanguaPaper = {
-      ...paper,
-      questions: paper.questions.map((q) => ({ ...q, num: qNum++ })),
-    }
-    listeningPassages.push(convertPaper(adjustedPaper, setKey))
+    listeningPassages.push(...convertPaper(paper, setKey, nextQuestionNumber))
   }
 
-  // 用模板填充阅读/选词/匹配/翻译/写作部分
+  // 用专项题库填充阅读/选词/匹配/翻译/写作部分（非本年真题，页面会明确标注）
   const templateExam = buildExam(category, year, season, setNumber)
 
   return {
     ...templateExam,
     id: `${category}-${year}-${season}-${setNumber}-real`,
-    title: `${categoryMeta[category].title} ${year}年${season === 'June' ? '6' : '12'}月真题（第${setNumber}套）· 真实听力`,
+    title: `${categoryMeta[category].shortTitle} ${year}年${season === 'June' ? '6' : '12'}月真题 · 第${setNumber}套`,
+    practiceKind: 'real',
     listening: listeningPassages,
   }
-}
-
-// 使用 GitHub 音频资源构建真题（2014-2015 早期年份回退方案）
-async function buildExamWithGitHubAudio(
-  category: ExamCategory,
-  year: number,
-  season: 'June' | 'December',
-  setNumber: 1 | 2 | 3
-): Promise<ExamPaper | null> {
-  if (category === 'kaoyan1' || category === 'kaoyan2') return null
-
-  const examKey = category as 'cet4' | 'cet6'
-  const ghResource = findGitHubAudio(examKey, year, season, setNumber)
-  if (!ghResource) return null
-
-  // 获取模板真题（用于阅读/选词/翻译/写作等部分）
-  const templateExam = buildExam(category, year, season, setNumber)
-
-  // 尝试加载 LRC 原文（如果有）
-  let transcript = '（听力原文加载中...）'
-  if (ghResource.lrcUrl) {
-    try {
-      const res = await fetch(ghResource.lrcUrl)
-      if (res.ok) {
-        const lrc = await res.text()
-        transcript = parseLRC(lrc)
-      }
-    } catch {
-      transcript = '（听力原文暂不可用，请直接收听音频）'
-    }
-  } else {
-    transcript = '（本套真题为早期年份，听力原文暂不可用，请直接收听音频练习）'
-  }
-
-  // 把整卷音频作为一个 listening passage
-  // 题目用模板中听力部分的第一段题目（简化处理）
-  const templateListening = templateExam.listening[0]
-  const listeningPassage: ListeningPassage = {
-    id: `gh-${examKey}-${year}-${season}-s${setNumber}`,
-    title: `${categoryMeta[category].shortTitle} ${year}年${season === 'June' ? '6' : '12'}月 真题听力（完整版）`,
-    audioUrl: ghResource.audioUrl,
-    transcript,
-    durationSec: 1800, // 整卷听力约 30 分钟
-    questions: templateListening?.questions || [],
-    vocabulary: templateListening?.vocabulary || [],
-    goodSentences: templateListening?.goodSentences || [],
-  }
-
-  return {
-    ...templateExam,
-    id: `${category}-${year}-${season}-${setNumber}-github`,
-    title: `${categoryMeta[category].title} ${year}年${season === 'June' ? '6' : '12'}月真题（第${setNumber}套）· GitHub 真实音频`,
-    listening: [listeningPassage],
-  }
-}
-
-// 同步检查是否有真实数据（基于 index.json 预加载）
-interface NanguaIndexEntry {
-  exam: string
-  year: number
-  season: string
-  set: number
-  categories?: string[]
-  paperCount?: number
-}
-let indexCache: NanguaIndexEntry[] | null = null
-
-export async function getRealDataStats(): Promise<{
-  totalSets: number
-  cet4Sets: number
-  cet6Sets: number
-  yearRange: string
-}> {
-  if (!indexCache) {
-    try {
-      const res = await fetch('/nangua-data/index.json')
-      if (res.ok) indexCache = await res.json()
-    } catch {
-      indexCache = []
-    }
-  }
-  const sets = indexCache || []
-  const years = sets.map((s) => s.year)
-  return {
-    totalSets: sets.length,
-    cet4Sets: sets.filter((s) => s.exam === 'cet4').length,
-    cet6Sets: sets.filter((s) => s.exam === 'cet6').length,
-    yearRange: years.length > 0 ? `${Math.min(...years)}-${Math.max(...years)}` : 'N/A',
-  }
-}
-
-// 同步检查（基于已加载的 index）
-export function hasRealListeningSync(
-  category: ExamCategory,
-  year: number,
-  season: 'June' | 'December'
-): boolean {
-  if (category === 'kaoyan1' || category === 'kaoyan2') return false
-  if (!indexCache) return true // 还没加载 index 时乐观返回 true
-  const examKey = category as 'cet4' | 'cet6'
-  return indexCache.some((s) => s.exam === examKey && s.year === year && s.season === season)
 }
 
 // ============================================================
@@ -418,33 +570,9 @@ export async function loadIntensivePapers(
   })
 }
 
-// 精听素材库列表（基于 index.json）
-export interface IntensiveSetInfo {
-  key: string
-  exam: 'cet4' | 'cet6'
-  year: number
-  season: 'June' | 'December'
-  set: 1 | 2 | 3
-  categories: string[]
-  paperCount: number
-}
+// 精听素材库列表（基于 index.json，与真题目录同源）
+export type IntensiveSetInfo = ListeningSetInfo
 
 export async function listIntensiveSets(): Promise<IntensiveSetInfo[]> {
-  if (!indexCache) {
-    try {
-      const res = await fetch('/nangua-data/index.json')
-      if (res.ok) indexCache = await res.json()
-    } catch {
-      indexCache = []
-    }
-  }
-  return (indexCache || []).map((s) => ({
-    key: `${s.exam}-${s.year}-${s.season}-s${s.set}`,
-    exam: s.exam as 'cet4' | 'cet6',
-    year: s.year,
-    season: s.season as 'June' | 'December',
-    set: s.set as 1 | 2 | 3,
-    categories: s.categories || [],
-    paperCount: s.paperCount || 3,
-  }))
+  return loadIndex()
 }

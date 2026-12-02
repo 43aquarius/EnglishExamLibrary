@@ -3,7 +3,7 @@
 // 真题资料页（参照 NanguaEnglish resources 页完整实现）
 // - 免费资料：本站已收录的 53 份六级真题 PDF（2015-2026，真题/解析/合并版），
 //   站内流式在线阅读 + 下载，并保留夸克网盘原始分享链接（复制/在浏览器打开）
-// - 店铺资料：南瓜英语精听讲义（B 站会员购外链）
+// - 资料来源说明：PDF / 音频 / 笔试题库的出处与版权提示
 
 import { useMemo, useState } from 'react'
 import { useExamStore } from '@/lib/store'
@@ -29,8 +29,6 @@ import {
   Copy,
   CheckCircle2,
   FolderOpen,
-  ShoppingBag,
-  Headphones,
   RefreshCcw,
 } from 'lucide-react'
 
@@ -253,55 +251,27 @@ export function PdfLibraryView() {
             </div>
           </section>
 
-          {/* 店铺资料 */}
+          {/* 资料与数据来源说明 */}
           <section>
-            <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
-              <h2 className="flex items-center gap-2 font-bold">
-                <ShoppingBag className="w-5 h-5 text-amber-600" />
-                店铺资料 · 精听讲义
-              </h2>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 text-[10px] font-semibold border border-amber-200 dark:border-amber-800">
-                精选内容
-              </span>
+            <div className="mb-3">
+              <div className="eyebrow mb-1.5">SOURCES · 资料来源</div>
+              <h2 className="display text-[22px] sm:text-[26px]">资料从哪里来</h2>
             </div>
-            <div className="grid sm:grid-cols-2 gap-3">
+            <div className="grid gap-3 sm:grid-cols-3">
               {[
-                {
-                  title: '大学英语四级听力真题精听讲义',
-                  desc: '中英双语 2016–2026 · 44 份 PDF · 重难点单词词组',
-                  tag: '适合四级',
-                  url: 'https://mall.bilibili.com/neul-next/detailuniversal/detail.html?isMerchant=1&page=detailuniversal_detail&itemsId=42042054&noTitleBar=1&channel=COPY&share_mid=39973020#noReffer=true',
-                  hot: '热销',
-                  gradient: 'from-orange-400 to-amber-500',
-                },
-                {
-                  title: '大学英语六级听力真题精听讲义',
-                  desc: '中英双语 2016–2026 · 46 份 PDF · 重难点单词词组',
-                  tag: '适合六级',
-                  url: 'https://mall.bilibili.com/neul-next/detailuniversal/detail.html?isMerchant=1&page=detailuniversal_detail&itemsId=42041803&noTitleBar=1&channel=COPY&share_mid=39973020#noReffer=true',
-                  hot: '精品',
-                  gradient: 'from-violet-400 to-purple-500',
-                },
+                { title: '六级真题与解析 PDF', desc: '来自夸克网盘公开分享「英语六级历年真题答案更新至 2026 年 6 月」，共 53 份，站内流式阅读。' },
+                { title: '听力音频与逐句原文', desc: '来自公开学习数据源「南瓜英语」，2016–2026 年每场真题的真实音频与小数秒级逐句时间戳。' },
+                { title: '笔试专项题库', desc: '阅读 / 选词 / 匹配 / 翻译 / 写作为本站专项训练素材，按组轮换，不对应某一年真题原卷。' },
               ].map((item) => (
-                <Card key={item.title} className="p-4 flex gap-3">
-                  <div className={`w-16 h-20 rounded-lg bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center text-white shrink-0 relative`}>
-                    <span className="absolute -top-1.5 -right-1.5 px-1.5 py-0.5 rounded-full bg-red-500 text-[9px] font-bold">{item.hot}</span>
-                    <Headphones className="w-6 h-6 mb-1" />
-                    <span className="text-[10px] font-bold">精听</span>
-                    <span className="text-[10px]">讲义</span>
-                  </div>
-                  <div className="flex-1 min-w-0 flex flex-col">
-                    <h3 className="font-semibold text-sm leading-snug">{item.title}</h3>
-                    <p className="text-xs text-muted-foreground mt-1 font-prose flex-1">{item.desc}</p>
-                    <a href={item.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex">
-                      <Button size="sm" variant="outline" className="gap-1">
-                        <ExternalLink className="w-3.5 h-3.5" /> 小店购买
-                      </Button>
-                    </a>
-                  </div>
+                <Card key={item.title} className="gap-2 p-4">
+                  <h3 className="text-[14px] font-[630] leading-snug">{item.title}</h3>
+                  <p className="text-[12px] leading-[1.7] text-muted-foreground font-prose">{item.desc}</p>
                 </Card>
               ))}
             </div>
+            <p className="mt-3 text-[11px] leading-[1.7] text-muted-foreground">
+              所有真题内容仅用于学习交流，版权归原作者与出版机构所有；如有异议请联系删除。
+            </p>
           </section>
         </div>
       </div>

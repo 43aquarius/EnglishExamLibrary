@@ -73,6 +73,9 @@ export function ExamView() {
     startTime,
     completedSections,
     markSectionComplete,
+    examLoadError,
+    practiceKind,
+    goHome,
   } = useExamStore()
 
   const [annotationMode, setAnnotationMode] = useState(false)
@@ -126,8 +129,8 @@ export function ExamView() {
     if (!currentExam) return []
     const isKaoyan = currentExam.category === 'kaoyan1' || currentExam.category === 'kaoyan2'
     const list: Array<{ key: SectionKey; label: string; en: string; icon: typeof Headphones; count: number }> = []
-    // 听力（仅四六级）
-    if (!isKaoyan) {
+    // 听力（仅有真实听力篇章的试卷；笔试专项不显示空的听力章节）
+    if (!isKaoyan && currentExam.listening.some((p) => p.questions.length > 0)) {
       list.push({
         key: 'listening',
         label: '听力',
@@ -180,11 +183,25 @@ export function ExamView() {
   }, [currentExam])
 
   if (!currentExam) {
+    if (examLoadError) {
+      return (
+        <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-6 text-center">
+          <div className="grid h-12 w-12 place-items-center rounded-2xl border border-border bg-surface text-[20px] font-semibold text-fg-3">!</div>
+          <p className="text-[15px] font-[600]">这套试卷暂不可用</p>
+          <p className="max-w-[36em] text-[13px] leading-[1.7] text-fg-3">{examLoadError}</p>
+          <div className="mt-2 flex gap-2">
+            <Button onClick={() => { goHome(); useExamStore.getState().selectCategory(useExamStore.getState().selectedCategory || 'cet6', 'listening') }} className="h-9 rounded-full px-4">
+              返回题库目录
+            </Button>
+            <Button variant="outline" onClick={exitExam} className="h-9 rounded-full px-4">回首页</Button>
+          </div>
+        </div>
+      )
+    }
     return (
-      <div className="h-screen flex flex-col items-center justify-center gap-4 bg-background">
-        <div className="w-12 h-12 rounded-full border-4 border-emerald-500/30 border-t-emerald-500 animate-spin" />
-        <p className="text-sm text-muted-foreground font-mono-tabular">加载真题中...</p>
-        <p className="text-xs text-muted-foreground/60">正在获取真实听力数据</p>
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background">
+        <div className="breathe-dot" />
+        <p className="font-mono-tabular text-sm text-fg-3">加载真题中...</p>
       </div>
     )
   }
@@ -214,7 +231,7 @@ export function ExamView() {
             <div className="flex-1 min-w-0 text-center">
               <h1 className="text-xs sm:text-sm font-semibold truncate">{currentExam.title}</h1>
               <p className="text-[10px] sm:text-xs text-muted-foreground font-mono-tabular hidden sm:block">
-                CHAPTER · {answeredCount}/{totalObjective} answered · {completedCount}/{totalSections} sections
+                {practiceKind === 'written' ? 'WRITTEN PRACTICE · 专项题库轮换' : 'REAL EXAM · 听力真题原卷'} · {answeredCount}/{totalObjective} answered · {completedCount}/{totalSections} sections
               </p>
             </div>
 
@@ -225,8 +242,8 @@ export function ExamView() {
                 <Clock className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${isLowTime ? 'animate-pulse' : ''}`} />
                 {formatDuration(remaining)}
               </div>
-              {/* 真题 PDF 快速入口 */}
-              {(() => {
+              {/* 真题 PDF 快速入口（仅真题听力模式；笔试专项不对应某年 PDF） */}
+              {practiceKind !== 'written' && (() => {
                 const pdfs = findPdfsForExam(
                   currentExam.year,
                   currentExam.season === 'June' ? 'June' : currentExam.season === 'December' ? 'December' : 'March',
@@ -419,6 +436,17 @@ export function ExamView() {
                 </div>
               </div>
 
+              {/* 数据来源说明：非听力部分均为专项题库，避免误认为本年真题 */}
+              {activeSection !== 'listening' && (
+                <div className="mb-4 flex items-start gap-2 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-[12px] leading-[1.6] text-fg-3">
+                  <span className="chip mt-0.5 shrink-0">{practiceKind === 'written' ? '笔试专项' : '专项题库'}</span>
+                  <span>
+                    本部分素材来自专项题库{practiceKind === 'written' ? `（第 ${currentExam.variant} 组）` : ''}，<span className="text-fg-2">不对应某一年真题原卷</span>；
+                    {practiceKind === 'written' ? '如需真题原卷，请前往「真题资料」阅读 PDF。' : '本套真题原卷仅听力部分，六级可在右上角打开真题 / 解析 PDF。'}
+                  </span>
+                </div>
+              )}
+
               {activeSection === 'listening' && <ListeningSection />}
               {activeSection === 'reading' && <ReadingSection />}
               {activeSection === 'cloze' && currentExam.bankedCloze && <ClozeSection />}
@@ -555,62 +583,100 @@ function ListeningSection() {
         </span>
       </div>
 
-      {currentExam.listening.map((passage, idx) => (
-        <div key={passage.id} className="space-y-3">
-          <div className="flex items-center gap-2 flex-wrap">
-            <Badge variant="outline" className="text-xs font-mono-tabular">
-              SECTION {String.fromCharCode(65 + idx)}
-            </Badge>
-            <h3 className="font-semibold text-sm sm:text-base flex-1 min-w-0 truncate">{passage.title}</h3>
-            {passage.paperKey && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() =>
-                  startIntensive(
-                    currentExam.category === 'cet4' ? 'cet4' : 'cet6',
-                    passage.paperKey!,
-                    'full',
-                    passage.paperId,
-                  )
-                }
-                className="gap-1 text-emerald-700 dark:text-emerald-400"
-                title="逐句精听本段：挖空听写、逐句重听"
-              >
-                <HeadphonesIcon className="w-4 h-4" /> 转精学
-              </Button>
-            )}
-          </div>
+      {/* 按 Section 分组，组内「一篇一个区域」：六级 7 篇（2 长对话 + 2 篇章 + 3 讲座），四级 8 篇 */}
+      {(() => {
+        const groups: Array<{ paperId: string; category?: string; passages: typeof currentExam.listening }> = []
+        for (const p of currentExam.listening) {
+          const key = p.paperId || p.id
+          const last = groups[groups.length - 1]
+          if (last && last.paperId === key) last.passages.push(p)
+          else groups.push({ paperId: key, category: p.category, passages: [p] })
+        }
+        const SECTION_ZH: Record<string, string> = { news: '短篇新闻', conversation: '长对话', passage: '听力篇章', lecture: '讲座 / 讲话' }
+        return groups.map((g, gi) => (
+          <div key={g.paperId} className="space-y-3" data-section={g.paperId}>
+            {/* Section 标题行 */}
+            <div className="flex items-center gap-2 flex-wrap pt-1">
+              <Badge variant="outline" className="text-xs font-mono-tabular">
+                SECTION {String.fromCharCode(65 + gi)}
+              </Badge>
+              <h3 className="font-semibold text-sm sm:text-base">
+                {SECTION_ZH[g.category || ''] || '听力'}
+                <span className="ml-2 text-xs font-normal text-muted-foreground">{g.passages.length} 篇 · Q{g.passages[0]?.questions[0]?.number}–Q{g.passages[g.passages.length - 1]?.questions[g.passages[g.passages.length - 1].questions.length - 1]?.number}</span>
+              </h3>
+              {g.passages[0]?.paperKey && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() =>
+                    startIntensive(
+                      currentExam.category === 'cet4' ? 'cet4' : 'cet6',
+                      g.passages[0].paperKey!,
+                      'full',
+                      g.paperId,
+                    )
+                  }
+                  className="gap-1 ml-auto"
+                  title="逐句精听本节：挖空听写、逐句重听"
+                >
+                  <HeadphonesIcon className="w-4 h-4" /> 本节转精学
+                </Button>
+              )}
+            </div>
 
-          <AudioPlayer
-            passageId={passage.id}
-            audioUrl={passage.audioUrl}
-            title={passage.title}
-            transcript={passage.transcript}
-            durationSec={passage.durationSec}
-            showTranscript={!!showTranscript[passage.id]}
-            onToggleTranscript={() => toggleTranscript(passage.id)}
-            vocabulary={passage.vocabulary}
-            goodSentences={passage.goodSentences}
-            sentences={passage.sentences}
-            questions={passage.questions}
-            showTranslation={showTranslation}
-            showAnswerSentences={showAnswerSentences}
-            onToggleTranslation={toggleTranslation}
-            onToggleAnswerSentences={toggleAnswerSentences}
-          />
+            {/* 每篇一个区域 */}
+            {g.passages.map((passage, pi) => {
+              const total = passage.pieceCount || g.passages.length
+              const qList = passage.questions
+              const qLabel = qList.length ? `Q${qList[0].number}${qList.length > 1 ? `–Q${qList[qList.length - 1].number}` : ''}` : ''
+              return (
+                <div key={passage.id} className="rounded-2xl border border-border bg-card/60 p-3 sm:p-4" data-piece={passage.id}>
+                  {/* 篇章标题行 */}
+                  <div className="mb-3 flex items-center gap-2 flex-wrap">
+                    <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-full bg-foreground px-2 font-mono-tabular text-[11px] font-semibold text-background">
+                      {passage.pieceIndex || pi + 1}/{total}
+                    </span>
+                    <h4 className="text-[14px] font-[630] tracking-[-0.01em]">{passage.title}</h4>
+                    <span className="chip">{qLabel}</span>
+                    <span className="chip">{`${Math.floor(passage.durationSec / 60)}:${String(passage.durationSec % 60).padStart(2, '0')}`}</span>
+                    {passage.sentences?.some((s) => typeof s.start === 'number') && <span className="chip">逐句时间戳</span>}
+                  </div>
 
-          <div className="space-y-3">
-            {passage.questions.map((q) =>
-              showQuestionStem ? (
-                <QuestionCard key={q.id} question={q} passageId={passage.id} />
-              ) : (
-                <QuestionCard key={q.id} question={{ ...q, stem: '（题干已隐藏 · 纯听音作答）', stemZh: undefined }} passageId={passage.id} />
-              ),
-            )}
+                  <AudioPlayer
+                    passageId={passage.id}
+                    audioUrl={passage.audioUrl}
+                    title={passage.title}
+                    transcript={passage.transcript}
+                    durationSec={passage.durationSec}
+                    rangeStart={passage.rangeStart}
+                    rangeEnd={passage.rangeEnd}
+                    showTranscript={!!showTranscript[passage.id]}
+                    onToggleTranscript={() => toggleTranscript(passage.id)}
+                    vocabulary={passage.vocabulary}
+                    goodSentences={passage.goodSentences}
+                    sentences={passage.sentences}
+                    questions={passage.questions}
+                    showTranslation={showTranslation}
+                    showAnswerSentences={showAnswerSentences}
+                    onToggleTranslation={toggleTranslation}
+                    onToggleAnswerSentences={toggleAnswerSentences}
+                  />
+
+                  <div className="mt-3 space-y-3">
+                    {passage.questions.map((q) =>
+                      showQuestionStem ? (
+                        <QuestionCard key={q.id} question={q} passageId={passage.id} />
+                      ) : (
+                        <QuestionCard key={q.id} question={{ ...q, stem: '（题干已隐藏 · 纯听音作答）', stemZh: undefined }} passageId={passage.id} />
+                      ),
+                    )}
+                  </div>
+                </div>
+              )
+            })}
           </div>
-        </div>
-      ))}
+        ))
+      })()}
     </div>
   )
 }

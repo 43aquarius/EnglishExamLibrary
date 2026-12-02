@@ -1,1 +1,1827 @@
-{"key":"cet4-2026-June-s1","papers":[{"id":"cet4-passage-202606-s1","exam":"cet4","scope":"section","category":"passage","categoryName":"短文理解","title":"2026 年 06 月 · 第 1 套","duration":588.51,"questions":[{"num":16,"stem":"What does research indicate about many consumers when they evaluate a purchase?","options":["They do not tell marketers their feeling about a product.","They do not compare competing brands and prices.","They are not hesitant to contradict themselves.","They are not sure what they really like to buy."],"stemZh":"研究表明许多消费者在评估购物决策时存在何种实际情况？","optionsZh":["他们不愿向营销人员透露自己对产品的真实感受。","他们实际上并未对比同类竞品及其价格。","他们往往毫不犹豫地展现出言行自相矛盾。","他们并不清楚自己内心真正渴望购买什么。"],"answer":"B","analysis":"短文破除了常规认知：消费者往往自我宣称在购物时会精打细算、对比竞品与价格，但科学研究证实这根本不符合实际（not actually the case），即消费者实际上并未进行理性比价。选项 B 准确反推出了研究揭示的真相。C项将“无意识的前后矛盾”曲解为主观意愿上的毫不犹豫，属于概念偷换。","start":144.99,"answerSentenceIndices":[8,9]},{"num":17,"stem":"What do good marketers keep in mind all the time?","options":["Consumers are often attracted by new products.","Consumers tend to make decisions on the spot.","Consumers find it hard to resist temptation.","Consumers are actually driven by emotion."],"stemZh":"优秀的营销人员始终牢记哪一核心事实？","optionsZh":["消费者往往容易被新奇产品所吸引。","消费者倾向于在消费现场冲动决策。","消费者通常难以抵挡诱人的促销诱惑。","消费者的购买决策实质上受情感驱动。"],"answer":"D","analysis":"论述中强调，驱使消费者买单以及做出决策的底层心理实质上是情感力量（Emotion is what really drives...），高明的营销专家无时无刻不在铭记这一真理。选项 D 准确提炼了该核心观点。","start":167.39,"answerSentenceIndices":[12,13]},{"num":18,"stem":"What should marketers do besides stressing the features of a product?","options":["Draw consumers' attention to the luxury goods symbolizing quality life.","Leave consumers the impression they are doing nothing manipulative.","Highlight the emotional response it will trigger in the consumer.","Remind consumers of the wide connections it can help to build."],"stemZh":"营销人员除了强调产品功能特性外还应当做些什么？","optionsZh":["引诱消费者关注象征高品质生活的奢侈商品。","给消费者营造一种营销毫无操控痕迹的心理印象。","重点突出该产品将在消费者内心激发的情感共鸣。","提醒消费者该产品有助于搭建广泛的社交人脉网络。"],"answer":"C","analysis":"篇章明确给出了营销策略的着力点：除了介绍产品本身的特性（features），更要售卖生活方式与感受，重中之重是强化使用产品所带来的情感反馈（highlight the emotional response）。选项 C 完美契合原文的核心主张。","start":187.47,"answerSentenceIndices":[20]},{"num":19,"stem":"What does the passage say about Americans?","options":["They are taking in a lot of plastic.","They are polluting the environment.","They consume much processed food.","They make everything with plastics."],"stemZh":"关于美国人的生活现状，短文指出了什么？","optionsZh":["他们正在不知不觉中摄入大量微塑料。","他们的生活方式正在急剧污染自然环境。","他们在日常饮食中消费了过多的深度加工食品。","他们周围的一切生活用品均由塑料制成。"],"answer":"A","analysis":"篇章聚焦微塑料危机，核心论点指出美国人每年在不知不觉中通过饮食和呼吸摄入了惊人数额的塑料颗粒（taking in a lot of plastic）。选项 A 精准提炼了这一事实。B、C、D 项均属于过度泛化或偏离核心主题的非主旨选项。","start":320.99,"answerSentenceIndices":[32,33]},{"num":20,"stem":"What counted as the biggest sources for Americans breathing in or consuming microplastics?","options":["Beer, salts and added sugars.","Tap water and take-away food.","Food packages and plastic bags.","Air, bottled water and seafood."],"stemZh":"美国人吸入或摄入微塑料的最大来源是什么？","optionsZh":["啤酒、食盐和各类添加糖。","自来水与打包外卖食品。","食品包装材料与塑料袋。","空气、瓶装水和海鲜食品。"],"answer":"D","analysis":"针对微塑料的摄入途径，数据明确指出排名前三的最大来源分别是空气、瓶装水和海鲜（air, bottled water, and seafood）。选项 D 属于原文事实细节的直接复现。","start":340.75,"answerSentenceIndices":[40]},{"num":21,"stem":"What does the passage say is still unknown?","options":["How much plastic there is in the remaining 85% of Americans' typical diet.","What measures can be taken to prevent plastic objects from fragmenting.","What harm microplastics may actually do to the average Americans.","How many ways there are for microplastics to get into food and air."],"stemZh":"短文中指出目前哪一情况仍然未知？","optionsZh":["美国人日常饮食其余85%的构成中含有多少微塑料。","究竟可以采取何种措施来防止塑料物品风化碎裂。","微塑料到底会对普通美国人的健康产生何种实质危害。","微塑料渗透进食物与空气之中的具体途径究竟有多少种。"],"answer":"A","analysis":"文章在结尾说明了当前估算的局限性：现存数据仅涵盖了日常饮食构成的15%，至于其余85%的饮食中到底隐藏了多少塑料，科学界目前尚未探明（not yet known）。选项 A 准确呼应了这一科学留白。","start":364.27,"answerSentenceIndices":[44]},{"num":22,"stem":"What did over half of the respondents say in the survey?","options":["They planned to adopt a pet animal.","They kept not only a dog but a cat.","They had at least one pet.","They liked cats more than dogs."],"stemZh":"调查中超过半数的受访者给出了什么反馈？","optionsZh":["他们正打算领养一只宠物动物。","他们家中既养了狗也养了猫。","他们身边至少饲养了一只宠物。","相比于狗，他们更喜欢猫。"],"answer":"C","analysis":"调查统计数据清晰表明，在接受调查的老年群体中有55%（即超过半数）拥有至少一只宠物（owned at least one pet）。选项 C 精准转述了该数据结论。","start":501.79,"answerSentenceIndices":[51,52]},{"num":23,"stem":"What did most older pet owners in the survey say their pets provided?","options":["A sense of pride.","A sense of duty.","A sense of purpose.","A sense of security."],"stemZh":"调查中绝大多数老年宠物主人表示宠物为他们带来了什么？","optionsZh":["强烈的自豪感。","踏实的责任感。","生活的目标感。","满满的安全感。"],"answer":"C","analysis":"原文列举了宠物给老年人带来的积极心理影响，其中近四分之三（大多数）的老年受访者明确反馈宠物赋予了他们“生活目标与意义”（a sense of purpose）。选项 C 与原文关键词高度一致。","start":522.59,"answerSentenceIndices":[57]},{"num":24,"stem":"What does the passage say people did report in the survey?","options":["A few problems with keeping big animals.","Some disadvantages related to pet ownership.","A few cases of getting attacked by pet animals.","Some conflicts with neighbors due to pet keeping."],"stemZh":"文章指出人们在调查中确实反映了什么问题？","optionsZh":["饲养大型宠物所带来的一些麻烦。","与养宠相伴而生的一些客观弊端。","几起被宠物动物意外袭击的事件。","因饲养宠物而与邻里产生的矛盾纠纷。"],"answer":"B","analysis":"报道客观呈现了养宠物的双刃剑效应，指出部分受访者确实提到了随之而来的弊端与困扰（disadvantages to pet ownership），比如出行不便和经济压力。选项 B 准确对应了这一转折内容。","start":544.19,"answerSentenceIndices":[58,59]},{"num":25,"stem":"What does research show interacting with pets can do?","options":["Reduce as many symptoms of depression as medical help.","Improve people's health as much as physical activities.","Lower older people's stress as effectively as exercising.","Bring many of the same benefits as human social support."],"stemZh":"研究表明与宠物互动能够产生什么益处？","optionsZh":["能够像专业医疗援助一样缓解抑郁症状。","能够像体育锻炼一样显著改善身体健康。","能够像运动健身一样有效减轻老年人的压力。","能够带来许多与人类社交支持相同的健康益处。"],"answer":"D","analysis":"篇章在末尾进行了类比总结，指出人际社交支持能带来多项身心健康红利，而研究证实与宠物建立互动同样能收获诸多完全相同的健康益处（bring many of the same benefits）。选项 D 准确概括了这一跨维度类比结论。","start":564.91,"answerSentenceIndices":[65,66]}],"sentences":[{"en":"Section C","cn":"C节","start":0,"end":1.36},{"en":"Directions: In this section, you will hear three passages.","cn":"考试说明：本节你将听到三篇短文。","start":1.95,"end":6},{"en":"At the end of each passage, you will hear three or four questions.","cn":"每篇短文结束后会设置三至四道问题。","start":6.03,"end":9.92},{"en":"Both the passage and the questions will be spoken only once.","cn":"短文与所有问题均只读一遍。","start":10.03,"end":13.84},{"en":"After you hear a question, you must choose the best answer from the four choices marked A) ,B) , C) and D) .","cn":"听到问题后，请从A、B、C、D四个选项中选出最佳答案。","start":13.95,"end":21.52},{"en":"Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.","cn":"随后在答题纸1上对应选项字母的中间划一条横线。","start":21.71,"end":28.08},{"en":"Passage One","cn":"短文一","start":28.91,"end":30},{"en":"Contrary to popular belief, consumers aren't as smart as they like to believe.","cn":"和大众固有认知不同，消费者并没有自己想象中那么理性。","start":30.83,"end":36.24},{"en":"Many consumers report comparing multiple competing brands and prices when evaluating a purchase.","cn":"很多消费者称自己选购商品时，会对比多个竞品品牌与价格。","start":36.51,"end":43.2},{"en":"However, research indicates that this is not actually the case.","cn":"但研究表明，实际情况并非如此。","start":43.47,"end":48.4},{"en":"What consumers really think or feel often contradicts what they say.","cn":"消费者内心真实的想法与感受，往往和他们嘴上说的完全不符。","start":48.83,"end":53.84},{"en":"A big reason is that they are driven by unconscious urges, the biggest of which is emotion.","cn":"核心原因是人的消费行为受潜意识驱使，其中影响最大的就是情绪。","start":54.03,"end":60.64},{"en":"Emotion is what really drives the purchasing behaviors, and also decision-making in general.","cn":"真正左右消费行为、乃至所有决策的核心因素是情绪。","start":60.91,"end":67.44},{"en":"Good marketers keep in mind this important fact all the time.","cn":"优秀的营销从业者始终牢记这一关键点。","start":67.87,"end":72.24},{"en":"And examples of emotion-based campaigns are everywhere.","cn":"主打情感共鸣的营销案例随处可见。","start":72.59,"end":76.4},{"en":"Think for a moment, what is actually being sold in most marketing campaigns?","cn":"不妨想一想，绝大多数营销活动真正售卖的是什么？","start":76.67,"end":81.6},{"en":"Luxury goods target our feelings of self-worth, acceptance, and status in the world.","cn":"奢侈品抓住人们对自我价值、他人认可、社会身份的心理需求。","start":82.03,"end":88.24},{"en":"Communication devices excite us by offering a connection to friends, family, and a broader network of people.","cn":"通讯设备能满足我们与亲友、更广人群建立联结的渴望，打动消费者。","start":88.67,"end":96.24000000000001},{"en":"And many other products, such as rings, target emotions related to love and relationships.","cn":"还有戒指等众多商品，主打爱情与亲密关系相关的情感诉求。","start":96.50999999999999,"end":103.2},{"en":"As marketers, we should focus on the features of the product, but we must also sell the lifestyle and the feeling.","cn":"作为营销人员，我们既要介绍产品功能，更要售卖产品承载的生活方式与情绪体验。","start":103.63,"end":112.08},{"en":"The key is to highlight the emotional response a consumer will have by using the product.","cn":"核心是突出消费者使用产品后所能获得的情绪满足。","start":112.43,"end":118.4},{"en":"To achieve the highest emotional response, we should target our consumer through many different senses.","cn":"想要最大化调动消费者情绪，就要从多种感官维度触达受众。","start":118.75,"end":125.44},{"en":"A lot of what drives consumers is subconscious behavior.","cn":"消费者的多数消费行为都源于潜意识。","start":125.87,"end":130},{"en":"But this isn't a bad thing.","cn":"但这并非负面现象。","start":130.27,"end":132.16},{"en":"There's nothing manipulative about helping consumers achieve desired states of emotion.","cn":"帮助消费者获得想要的情绪体验，并非刻意操控人心。","start":132.43,"end":138.64},{"en":"Questions 16 to 18 are based on the passage you have just heard.","cn":"基于刚才听到的这篇短文回答第16至18题。","start":139.55,"end":144.56},{"en":"Question 16: What does research indicate about many consumers when they evaluate a purchase?","cn":"问题16：研究表明消费者选购商品时存在什么实际情况？","start":144.99,"end":166.24},{"en":"Question 17: What do good marketers keep in mind all the time?","cn":"问题17：优秀的营销人员始终牢记什么核心事实？","start":167.39,"end":173.28},{"en":"Question 18: What should marketers do besides stressing the features of a product?","cn":"问题18：除了介绍产品功能，营销人员还应该做什么？","start":187.47,"end":195.68},{"en":"Passage Two","cn":"短文二","start":208.82999999999998,"end":209.84},{"en":"Plastics have for years been used to make nearly everything that surrounds us.","cn":"多年来，塑料制品充斥在我们日常生活的方方面面。","start":210.67000000000002,"end":215.92000000000002},{"en":"But along the way, they escaped the confines of packaging and objects and settled in the environment, the food we eat, and the air we breathe.","cn":"但大量塑料脱离包装与制品形态，扩散到自然环境、我们食用的食物与呼吸的空气中。","start":216.19,"end":225.52},{"en":"Americans are consuming and breathing in a lot of plastic.","cn":"美国人日常会摄入、吸入大量塑料微粒。","start":225.87,"end":230.07999999999998},{"en":"Based on available data, Americans take in an estimated 74,000 to 121,000 microplastic particles every year.","cn":"现有数据估算，美国人每年会摄入七万四千至十二万一千颗微塑料颗粒。","start":230.19,"end":240.56},{"en":"Scientists believe the true number is probably much higher, because for some likely sources of microplastics, there was no strong data available.","cn":"科学家认为真实数值远高于此，部分微塑料潜在来源暂无完整统计数据。","start":241.87,"end":250.96},{"en":"Microplastics get into food and air in several ways.","cn":"微塑料通过多种途径进入食物与空气。","start":251.23,"end":255.68},{"en":"Many start off as part of larger plastic objects, which over time fragment into smaller and smaller pieces, until they become tiny, 5mm or less in diameter.","cn":"多数微塑料源自大型塑料制品，长期风化碎裂后，分解成直径不超过五毫米的细小颗粒。","start":255.95,"end":268.4},{"en":"They are breathed in or consumed by animals that then become our food.","cn":"这些微粒会被动物吸入或吃下，而这些动物最终会成为人类的食物。","start":268.59,"end":273.52},{"en":"The particles float through the air until people breathe them in.","cn":"微粒悬浮在空气中，被人体吸入。","start":273.79,"end":278.08},{"en":"They also settle on the food that people eat.","cn":"微粒也会附着在人们食用的食物表面。","start":278.35,"end":281.52},{"en":"Data shows that for Americans, air, bottled water and seafood were the biggest sources for breathed in or consumed microplastics.","cn":"数据显示，对美国人而言，空气、瓶装水与海鲜是人体摄入微塑料的三大主要来源。","start":281.87,"end":291.44},{"en":"Added sugars accounted for less, and salts, tap water, and beer contributed minimal amounts.","cn":"含糖加工食品中的微塑料含量次之，食盐、自来水、啤酒中的含量极少。","start":291.63,"end":299.52},{"en":"These estimates are conservative.","cn":"以上估算数值偏保守。","start":300.03,"end":302.32},{"en":"The included foods only make up about 15% of the average American diet.","cn":"本次统计覆盖的食物，仅占美国人日常饮食总量的15%。","start":302.59,"end":308},{"en":"It's not yet known how much plastic is contained in the remaining 85% of the typical diet.","cn":"剩余85%的日常食物中含有多少微塑料，目前尚无确切数据。","start":308.19,"end":315.2},{"en":"Questions 19 to 21 are based on the passage you have just heard.","cn":"基于刚才听到的这篇短文回答第19至21题。","start":315.71,"end":320.72},{"en":"Question 19: What does the passage say about Americans?","cn":"问题19：短文介绍了美国人面临的什么塑料相关问题？","start":320.99,"end":325.76},{"en":"Question 20: What counted as the biggest sources for Americans breathing in or consuming microplastics?","cn":"问题20：美国人摄入、吸入微塑料的最主要来源是什么？","start":340.75,"end":363.36},{"en":"Question 21: What does the passage say is still unknown?","cn":"问题21：文中提到目前还有哪项数据尚不明确？","start":364.27,"end":384.24},{"en":"Passage Three","cn":"短文三","start":384.59,"end":385.76},{"en":"People looking to stay well as they age may want to adopt a pet animal, according to new data from the University of Michigan National Poll on Healthy Aging.","cn":"密歇根大学全国健康老龄化调查的最新数据显示，想要老年保持身心健康的人，可以考虑饲养宠物。","start":386.59,"end":397.68},{"en":"For the survey, researchers polled about 2,000 U.S. adults from ages 50 to 80.","cn":"研究人员面向两千名50至80岁美国成年人开展问卷调查。","start":398.27,"end":405.36},{"en":"Fifty-five percent said they owned at least one pet.","cn":"55%的受访者表示家中至少饲养一只宠物。","start":405.71,"end":409.76},{"en":"Dogs were the most common pet, followed by cats.","cn":"养狗的人数最多，其次是养猫。","start":410.19,"end":413.68},{"en":"But whatever the type of animal, the vast majority of owners said their pets boosted their mental and physical health.","cn":"无论饲养哪种宠物，绝大多数饲主都表示宠物改善了自己的身心健康。","start":413.87,"end":421.52},{"en":"Nearly 90% of older pet owners said their animals helped them enjoy life and feel loved.","cn":"近九成老年饲主称，宠物让自己更热爱生活，感受到陪伴与关爱。","start":421.79,"end":428.88},{"en":"Roughly 80% said their pets reduced stress.","cn":"约八成受访者表示宠物能缓解自身压力。","start":429.23,"end":433.12},{"en":"And almost three-quarters said their pets provided a sense of purpose.","cn":"近四分之三的人认为宠物让自己找到了生活寄托。","start":433.31,"end":437.92},{"en":"However, people did report a few disadvantages to pet ownership.","cn":"不过受访者也提到了饲养宠物带来的一些不便。","start":438.35,"end":443.04},{"en":"These included difficulty traveling and financial strains.","cn":"主要是出行受限、经济开销增加。","start":443.31,"end":447.36},{"en":"Six percent of pet owners said they'd fallen or injured themselves as a result of having a pet.","cn":"6%的饲主表示曾因宠物摔倒、受伤。","start":447.63,"end":454.24},{"en":"Still, plenty of research has shown that just about anyone can benefit from their pet,","cn":"大量研究证实，几乎所有人都能从饲养宠物中获益：","start":454.51,"end":459.92},{"en":"since animals can lower stress, reduce symptoms of depression and anxiety, and encourage physical activity.","cn":"宠物可以缓解压力、减轻抑郁焦虑情绪，还能督促人们多运动。","start":459.95,"end":467.68},{"en":"The new poll suggests that pet ownership may be especially beneficial for older adults,","cn":"本次新调查表明，老年人普遍容易孤独、缺乏社交，","start":468.11,"end":474.32},{"en":"given how common loneliness and social isolation are within this age group.","cn":"饲养宠物对他们的益处尤为突出。","start":474.43,"end":480.08},{"en":"Human social support comes with a host of health benefits, less stress, lower rates of long-term disease, and more.","cn":"来自他人的社交陪伴能带来诸多健康利好：压力降低、慢性病患病风险下降等。","start":480.75,"end":489.6},{"en":"And research shows that interacting with pets can bring many of the same benefits.","cn":"研究表明，与宠物相伴也能带来许多同等的健康益处。","start":489.79,"end":495.44},{"en":"Questions 22 to 25 are based on the passage you have just heard.","cn":"基于刚才听到的这篇短文回答第22至25题。","start":496.27,"end":501.6},{"en":"Question 22: What did over half of the respondents say in the survey?","cn":"问题22：超过半数的受访者在调查中给出了什么回答？","start":501.79,"end":508.88},{"en":"Question 23: What did most older pet owners in the survey say their pets provided?","cn":"问题23：调查中多数老年饲主表示宠物带给自己什么？","start":522.59,"end":544.16},{"en":"Question 24: What does the passage say people did report in the survey?","cn":"问题24：短文提到受访者在调查中反馈了饲养宠物的哪些弊端？","start":544.19,"end":551.52},{"en":"Question 25: What does research show interacting with pets can do?","cn":"问题25：研究表明和宠物互动能够带来哪些好处？","start":564.91,"end":571.68},{"en":"That's the end of listening comprehension.","cn":"听力理解部分到此结束。","start":585.15,"end":588.16}],"questionCount":10,"audioPath":"audio/cet4-passage-202606-s1.m4a"},{"id":"cet4-conversation-202606-s1","exam":"cet4","scope":"section","category":"conversation","categoryName":"长对话","title":"2026 年 06 月 · 第 1 套","duration":400.56,"questions":[{"num":8,"stem":"What exhibit does the man like best in the museum he visited?","options":["The coin collection.","The primitive tools.","The ancient ornaments.","The 2,000-year-old clothes."],"stemZh":"男士在参观的博物馆中最喜欢哪一部分展品？","optionsZh":["硬币藏品。","原始工具。","古代饰品。","拥有两千年历史的服饰。"],"answer":"A","analysis":"对话中男士在点评博物馆藏品时明确使用转折表达个人偏好：虽然原始工具引人入胜，但他最钟爱的展品当属硬币收藏（my favorite is the coin collection）。选项 A 将 favorite 与 like best 进行同义置换，精准契合题意。","start":136.59,"answerSentenceIndices":[10]},{"num":9,"stem":"What does the woman say about the old city center?","options":["It is charming with narrow but beautiful streets.","It attracts visitors from every corner of the world.","It has flowers displayed around the Trevi Fountain.","It is more attractive than the pictures in guidebooks."],"stemZh":"女士对老城中心有何评价？","optionsZh":["街道狭窄却景色宜人，极具韵味。","吸引了来自世界各地的八方来客。","特莱维喷泉周边摆满了鲜花装饰。","比旅游指南中的插图更加引人入胜。"],"answer":"A","analysis":"女士分享当天的游览体验时赞叹道，老城区的街道虽窄却格外美丽且韵味十足（narrow but beautiful, with plenty of charm）。选项 A 高度还原了这一感官评价。B项将全球游客汇聚概括全城现状而非仅评老城；C项移花接木了西班牙阶梯的鲜花；D项无中生有。","start":157.15,"answerSentenceIndices":[16]},{"num":10,"stem":"What does the man say about the square with the Spanish Steps?","options":["It is covered with wild grass.","It is very famous and pretty.","It is located away from an old church.","It is surrounded by Spanish-style houses."],"stemZh":"男士对西班牙阶梯所在的广场作何评价？","optionsZh":["广场上长满了丛生的杂草。","它名扬天下且风光旖旎。","它坐落在远离古老教堂的地方。","它的四周环绕着西班牙风格的住宅。"],"answer":"B","analysis":"针对西班牙阶梯广场，男士强调该景点知名度极高，登上了所有旅游指南，且“十分出名且优美”（very famous and pretty）。选项 B 原词重现了男士的评价，为正确答案。","start":176.75,"answerSentenceIndices":[30,31]},{"num":11,"stem":"What does the woman say she is going to do first?","options":["Ask Kathy what her plan is.","Tell Kathy Mike will join them.","Ask Kathy if she'd like to see the square.","Tell Kathy Mike would like to have a change."],"stemZh":"女士表示自己首先会做什么？","optionsZh":["询问凯茜的想法与计划。","告诉凯茜迈克将加入她们。","询问凯茜是否想去参观广场。","告诉凯茜迈克想要换个游览方式。"],"answer":"A","analysis":"在提出与男士结伴同行的提议并得到应允后，女士客气地补充道自己得先征询同伴凯茜的意见（Let me ask her first）。选项 A 准确概括了“先过问同伴想法与安排”的意图，故选 A。","start":196.99,"answerSentenceIndices":[38]},{"num":12,"stem":"What advice does the man want to get from the woman?","options":["How to fit into the bigger picture.","How to get on with colleagues.","How to create a solid first impression.","How to succeed in a new job."],"stemZh":"男士希望从女士那里获得哪方面的建议？","optionsZh":["如何融入企业宏观大局。","如何与职场同事融洽相处。","如何树立良好的第一印象。","如何在新工作中立足并取得成功。"],"answer":"D","analysis":"对话开篇男士便阐明请教目的，直奔主题询问在新岗位上如何取得成功（being successful at a new job）。选项 D 运用动词 succeed 替换名词短语 being successful，句意完全对应。","start":323.23,"answerSentenceIndices":[45,46]},{"num":13,"stem":"What does the woman say is the most important thing for the man to do at first?","options":["Get familiar with all the details of his job description.","Learn about the relations within the organization.","Recognize his own limitations and weaknesses.","Understand his role from various perspectives."],"stemZh":"女士指出男士初入职场最关键的事情是什么？","optionsZh":["熟记岗位职责说明书的所有细节。","摸清组织内部复杂的人际关系。","认清自身的局限性与薄弱环节。","从多重视角全面理解自身岗位角色。"],"answer":"D","analysis":"女士针对职场起步阶段提出了核心建议，强调重中之重是从多重维度审视自己的角色定位（understand your role from multiple perspectives）。选项 D 巧妙将 multiple perspectives 替换为 various perspectives，为正确答案。A项与女士所言“工作不仅限于岗位说明书”恰好相反。","start":342.99,"answerSentenceIndices":[53]},{"num":14,"stem":"What does the man say he is feeling a bit uneasy about?","options":["Learning history.","Meeting his boss.","Creating reports for other departments to use.","Leaving his coworkers in the present company."],"stemZh":"男士坦言自己对哪件事感到有些忐忑不安？","optionsZh":["了解公司历史。","拜见直属上司。","编写供其他部门使用的报告。","告别现任公司的同事。"],"answer":"B","analysis":"男士在对话后半段吐露了内心的顾虑，表示自己对于“会见老板”（meeting my boss）感到有些焦虑和不安（feeling a bit uneasy）。选项 B 是男士原话心理状态的直接映射。","start":364.75,"answerSentenceIndices":[64]},{"num":15,"stem":"What does the woman suggest the man do to gain insight about the running of the business?","options":["Get to know the decision-makers.","Acquire decision-making authority.","Promote its products and services.","Observe its overall management."],"stemZh":"女士建议男士如何做以洞悉企业的整体商业运作？","optionsZh":["主动结识拥有决策权的人士。","积极争取业务决策权。","深入推广公司的产品与服务。","悉心观摩企业的宏观管理流程。"],"answer":"A","analysis":"女士在支招时特别指出，若想摸清公司业务运作机制，至关重要的一步是结识握有决策权的关键人物（people who have decision-making authority）。选项 A 将该短语凝练改写为 decision-makers，准确传递了核心建议。","start":385.63,"answerSentenceIndices":[66]}],"sentences":[{"en":"Section B","cn":"B节","start":0.43,"end":1.28},{"en":"Directions: In this section, you will hear two long conversations.","cn":"考试说明：本节你将听到两段长对话。","start":1.95,"end":7.2},{"en":"At the end of each conversation, you will hear four questions.","cn":"每段对话结束后会设置四道问题。","start":7.47,"end":11.52},{"en":"Both the conversation and the questions will be spoken only once.","cn":"对话内容与所有问题均只读一遍。","start":11.87,"end":16.4},{"en":"After you hear a question, you must choose the best answer from the four choices marked A), B), C) and D).","cn":"听到问题后，请从A、B、C、D四个选项中选出最佳答案。","start":16.83,"end":25.36},{"en":"Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.","cn":"随后在答题纸1上对应选项字母的中间划一条横线。","start":25.63,"end":31.44},{"en":"Conversation One","cn":"对话一","start":32.19,"end":33.52},{"en":"Hey Mike, what do you think of the museum you visited today?","cn":"迈克，你今天去的博物馆感觉怎么样？","start":34.27,"end":37.76},{"en":"Hey Sue, the museum is great, very interesting.","cn":"苏，博物馆特别棒，内容很有意思。","start":37.95,"end":41.84},{"en":"They have loads of stuff there on display.","cn":"馆内展出了大量展品。","start":41.95,"end":44.56},{"en":"The primitive tools early humans used tell a lot about their life, but my favorite is the coin collection.","cn":"远古人类使用的原始工具能让我们了解他们的生活，但我最喜欢钱币收藏展区。","start":44.83,"end":51.84},{"en":"They have some coins that are over 2,000 years old.","cn":"馆里收藏了两千多年前的古钱币。","start":51.95,"end":55.28},{"en":"That sounds cool.","cn":"听起来很不错。","start":55.55,"end":56.64},{"en":"Yeah.","cn":"确实。","start":56.91,"end":57.36},{"en":"What did you do today?","cn":"你今天去哪玩了？","start":57.47,"end":58.88},{"en":"Kathy and I just wandered through the old city center.","cn":"我和凯西在老城区随便逛了逛。","start":59.07,"end":62.56},{"en":"The streets are narrow but beautiful, with plenty of charm.","cn":"街道虽窄，但风景优美，充满复古韵味。","start":62.67,"end":66.48},{"en":"We saw the Trevi Fountain, which is in all the guidebooks.","cn":"我们去看了所有旅游攻略都会推荐的特莱维喷泉。","start":66.51,"end":69.84},{"en":"How do you like it?","cn":"你觉得喷泉怎么样？","start":70.03,"end":70.96000000000001},{"en":"It's very pretty, but it was overcrowded with tourists.","cn":"景色很美，但挤满了游客。","start":71.47,"end":75.28},{"en":"Yeah, well, it's crowded everywhere.","cn":"是啊，到处人都很多。","start":75.63,"end":78.16},{"en":"It is August after all, the busiest month of the year.","cn":"毕竟现在是八月，一年中旅游旺季。","start":78.19,"end":81.6},{"en":"Yes, it's like the whole world is here on holiday, including us.","cn":"没错，仿佛全世界的人都来这边度假了，我们也不例外。","start":81.95,"end":85.92},{"en":"What will you do tomorrow?","cn":"你明天打算去哪？","start":86.03,"end":87.44},{"en":"I haven't decided yet.","cn":"我还没确定。","start":87.78999999999999,"end":89.6},{"en":"I was thinking of doing what you did today, wandering the old streets and taking pictures.","cn":"我想像你今天一样，逛老街拍照。","start":89.71000000000001,"end":95.2},{"en":"I was also thinking of visiting the square with the Spanish steps.","cn":"我还想去有西班牙阶梯的那个广场。","start":95.31,"end":99.03999999999999},{"en":"What is that?","cn":"那是什么地方？","start":99.22999999999999,"end":100},{"en":"I haven't heard of it.","cn":"我从没听说过。","start":100.03,"end":101.28},{"en":"It's a square where, on one side, there are some very wide steps with flowers that go up to a church.","cn":"那是一处广场，一侧有宽阔的阶梯，阶梯两侧摆满鲜花，一直通向一座教堂。","start":101.39,"end":108.32},{"en":"It's also in all the tourist guidebooks.","cn":"所有旅游攻略里都有这个景点。","start":108.43,"end":110.96000000000001},{"en":"It's very famous and pretty.","cn":"名气很大，风景十分漂亮。","start":110.99000000000001,"end":112.96000000000001},{"en":"I was also thinking of seeing that tomorrow.","cn":"我明天也想去那里看看。","start":113.07,"end":115.36},{"en":"It sounds very nice.","cn":"听着很不错。","start":115.55,"end":116.88},{"en":"Do you mind if Kathy and I join you tomorrow?","cn":"我和凯西明天跟你一起去方便吗？","start":116.99000000000001,"end":119.6},{"en":"Not at all.","cn":"完全没问题。","start":119.71000000000001,"end":120.64},{"en":"I spent the whole day today pretty much alone.","cn":"我今天一整天都是独自游玩。","start":120.67,"end":123.52},{"en":"Doing tourist stuff with others would be a welcome change.","cn":"有人结伴游览会好很多。","start":123.63,"end":126.88},{"en":"Let me ask her first, but I'm sure she'll be up for it.","cn":"我先问下凯西，她肯定愿意一起去。","start":126.91,"end":130.56},{"en":"Questions 8 to 11 are based on the conversation you have just heard.","cn":"第8至11小题基于刚才听到的这段对话。","start":131.31,"end":136.4},{"en":"Question 8: What exhibit does the man like best in the museum he visited?","cn":"问题8：男士在参观的博物馆里最喜欢哪个展区？","start":136.59,"end":144.24},{"en":"Question 9: What does the woman say about the old city centre?","cn":"问题9：女士如何描述老城区？","start":157.15,"end":162.64},{"en":"Question 10: What does the man say about the square with the Spanish steps?","cn":"问题10：男士介绍了西班牙阶梯广场的哪些信息？","start":176.75,"end":184.08},{"en":"Question 11: What does the woman say she is going to do first?","cn":"问题11：女士说她第一件事要做什么？","start":196.99,"end":202.48},{"en":"Conversation Two","cn":"对话二","start":216.75,"end":218.16},{"en":"Can you give me advice about being successful at a new job?","cn":"下周我就要入职新工作了，你能给我一些职场顺利立足的建议吗？","start":219.15,"end":222.96},{"en":"I start mine next week.","cn":"我下周正式上岗。","start":222.99,"end":224.48},{"en":"Sure.","cn":"当然可以。","start":225.07,"end":225.6},{"en":"It's important not to undermine the significance of the first few days of your job,","cn":"千万不要忽视入职前几天的重要性，","start":225.63,"end":230.64},{"en":"since this is the best time to create a solid first impression.","cn":"这是给同事和领导留下良好第一印象的最佳时机。","start":230.75,"end":234.8},{"en":"That's a good point.","cn":"说得很有道理。","start":234.99,"end":236.16},{"en":"I'll need to collaborate with my co-workers, and I'm very aware of just how important others are for my success at work.","cn":"我需要和同事配合协作，我很清楚同事对我职场发展至关重要。","start":236.27,"end":243.52},{"en":"It's also important to understand your role thoroughly to gain a comprehensive picture of your job.","cn":"同时要彻底吃透自己的岗位职责，全面了解本职工作。","start":243.71,"end":249.92},{"en":"The most important thing for you to do at first is to understand your role from multiple perspectives.","cn":"入职初期最重要的一件事，就是从多个角度认清自己的岗位定位。","start":250.19,"end":256.32},{"en":"Why is that?","cn":"为什么要这么做？","start":256.83,"end":257.52},{"en":"Well, what you do at work is not just limited to your job description.","cn":"你的工作内容并不局限于岗位说明书上写的职责。","start":258.03,"end":262.16},{"en":"You need to consider how your work relates to other people within the organization.","cn":"你要明白自己的工作会对接公司里哪些同事。","start":262.35,"end":266.88},{"en":"Oh, right.","cn":"有道理。","start":267.31,"end":268.24},{"en":"So, for example, certain reports that I create at the end of the month may be used by a team in another department.","cn":"举个例子，我每月月底整理的报表，其他部门的团队会拿来使用。","start":268.43,"end":275.76},{"en":"That's right.","cn":"没错。","start":276.19,"end":276.88},{"en":"And in that respect, it's also important to learn about the business to see the big picture.","cn":"正因如此，你还要熟悉公司整体业务，建立全局思维。","start":276.90999999999997,"end":282.4},{"en":"You mean like knowing about the history of the company?","cn":"你的意思是要了解公司发展史吗？","start":282.75,"end":285.76},{"en":"Kind of, but more like knowing the details of the products and services that the company exists to deliver.","cn":"算是一部分，但更核心的是弄懂公司主营产品与服务的全部细节。","start":286.27,"end":292.96},{"en":"Learning about the business will give you a chance to understand how your role fits into the bigger picture.","cn":"熟悉整体业务，你才能明白自己的岗位在整个业务链条中起到什么作用。","start":293.23,"end":299.2},{"en":"OK. I'm feeling a bit uneasy about meeting my boss as well.","cn":"明白了。另外，一想到要见直属领导，我还有点紧张。","start":299.55,"end":303.76},{"en":"That's to be expected.","cn":"这种心情很正常。","start":304.27,"end":305.6},{"en":"However, it's crucial that you get to know the people who have decision-making authority to gain insight regarding how the business is run and decisions are made.","cn":"但你一定要主动熟悉拥有决策权的管理层，了解公司运营模式与决策流程。","start":305.63,"end":314.96},{"en":"Great advice. Thanks.","cn":"建议太有用了，谢谢你。","start":315.55,"end":317.36},{"en":"Questions 12 to 15 are based on the conversation you have just heard.","cn":"基于刚才听到的这段对话回答第12至15小题。","start":317.95,"end":322.88},{"en":"Question 12: What advice does the man want to get from the woman?","cn":"问题12：男士想向女士求取哪方面的建议？","start":323.23,"end":342.08},{"en":"Question 13: What does the woman say is the most important thing for the man to do at first?","cn":"问题13：女士称男士入职初期最重要的事是什么？","start":342.99,"end":349.84000000000003},{"en":"Question 14: What does the man say he is feeling a bit uneasy about?","cn":"问题14：男士表示自己对什么事感到忐忑不安？","start":364.75,"end":370.8},{"en":"Question 15: What does the woman suggest the man do to gain insight about the running of the business?","cn":"问题15：女士建议男士做什么，才能了解公司运营模式？","start":385.63,"end":400.56}],"questionCount":8,"audioPath":"audio/cet4-conversation-202606-s1.m4a"}]}
+{
+  "key": "cet4-2026-June-s1",
+  "papers": [
+    {
+      "id": "cet4-passage-202606-s1",
+      "exam": "cet4",
+      "scope": "section",
+      "category": "passage",
+      "categoryName": "短文理解",
+      "title": "2026 年 06 月 · 第 1 套",
+      "duration": 588.51,
+      "questions": [
+        {
+          "num": 16,
+          "stem": "What does research indicate about many consumers when they evaluate a purchase?",
+          "options": [
+            "They do not tell marketers their feeling about a product.",
+            "They do not compare competing brands and prices.",
+            "They are not hesitant to contradict themselves.",
+            "They are not sure what they really like to buy."
+          ],
+          "stemZh": "研究表明许多消费者在评估购物决策时存在何种实际情况？",
+          "optionsZh": [
+            "他们不愿向营销人员透露自己对产品的真实感受。",
+            "他们实际上并未对比同类竞品及其价格。",
+            "他们往往毫不犹豫地展现出言行自相矛盾。",
+            "他们并不清楚自己内心真正渴望购买什么。"
+          ],
+          "answer": "B",
+          "analysis": "短文破除了常规认知：消费者往往自我宣称在购物时会精打细算、对比竞品与价格，但科学研究证实这根本不符合实际（not actually the case），即消费者实际上并未进行理性比价。选项 B 准确反推出了研究揭示的真相。C项将“无意识的前后矛盾”曲解为主观意愿上的毫不犹豫，属于概念偷换。",
+          "start": 144.99,
+          "answerSentenceIndices": [
+            8,
+            9
+          ]
+        },
+        {
+          "num": 17,
+          "stem": "What do good marketers keep in mind all the time?",
+          "options": [
+            "Consumers are often attracted by new products.",
+            "Consumers tend to make decisions on the spot.",
+            "Consumers find it hard to resist temptation.",
+            "Consumers are actually driven by emotion."
+          ],
+          "stemZh": "优秀的营销人员始终牢记哪一核心事实？",
+          "optionsZh": [
+            "消费者往往容易被新奇产品所吸引。",
+            "消费者倾向于在消费现场冲动决策。",
+            "消费者通常难以抵挡诱人的促销诱惑。",
+            "消费者的购买决策实质上受情感驱动。"
+          ],
+          "answer": "D",
+          "analysis": "论述中强调，驱使消费者买单以及做出决策的底层心理实质上是情感力量（Emotion is what really drives...），高明的营销专家无时无刻不在铭记这一真理。选项 D 准确提炼了该核心观点。",
+          "start": 167.39,
+          "answerSentenceIndices": [
+            12,
+            13
+          ]
+        },
+        {
+          "num": 18,
+          "stem": "What should marketers do besides stressing the features of a product?",
+          "options": [
+            "Draw consumers' attention to the luxury goods symbolizing quality life.",
+            "Leave consumers the impression they are doing nothing manipulative.",
+            "Highlight the emotional response it will trigger in the consumer.",
+            "Remind consumers of the wide connections it can help to build."
+          ],
+          "stemZh": "营销人员除了强调产品功能特性外还应当做些什么？",
+          "optionsZh": [
+            "引诱消费者关注象征高品质生活的奢侈商品。",
+            "给消费者营造一种营销毫无操控痕迹的心理印象。",
+            "重点突出该产品将在消费者内心激发的情感共鸣。",
+            "提醒消费者该产品有助于搭建广泛的社交人脉网络。"
+          ],
+          "answer": "C",
+          "analysis": "篇章明确给出了营销策略的着力点：除了介绍产品本身的特性（features），更要售卖生活方式与感受，重中之重是强化使用产品所带来的情感反馈（highlight the emotional response）。选项 C 完美契合原文的核心主张。",
+          "start": 187.47,
+          "answerSentenceIndices": [
+            20
+          ]
+        },
+        {
+          "num": 19,
+          "stem": "What does the passage say about Americans?",
+          "options": [
+            "They are taking in a lot of plastic.",
+            "They are polluting the environment.",
+            "They consume much processed food.",
+            "They make everything with plastics."
+          ],
+          "stemZh": "关于美国人的生活现状，短文指出了什么？",
+          "optionsZh": [
+            "他们正在不知不觉中摄入大量微塑料。",
+            "他们的生活方式正在急剧污染自然环境。",
+            "他们在日常饮食中消费了过多的深度加工食品。",
+            "他们周围的一切生活用品均由塑料制成。"
+          ],
+          "answer": "A",
+          "analysis": "篇章聚焦微塑料危机，核心论点指出美国人每年在不知不觉中通过饮食和呼吸摄入了惊人数额的塑料颗粒（taking in a lot of plastic）。选项 A 精准提炼了这一事实。B、C、D 项均属于过度泛化或偏离核心主题的非主旨选项。",
+          "start": 320.99,
+          "answerSentenceIndices": [
+            32,
+            33
+          ]
+        },
+        {
+          "num": 20,
+          "stem": "What counted as the biggest sources for Americans breathing in or consuming microplastics?",
+          "options": [
+            "Beer, salts and added sugars.",
+            "Tap water and take-away food.",
+            "Food packages and plastic bags.",
+            "Air, bottled water and seafood."
+          ],
+          "stemZh": "美国人吸入或摄入微塑料的最大来源是什么？",
+          "optionsZh": [
+            "啤酒、食盐和各类添加糖。",
+            "自来水与打包外卖食品。",
+            "食品包装材料与塑料袋。",
+            "空气、瓶装水和海鲜食品。"
+          ],
+          "answer": "D",
+          "analysis": "针对微塑料的摄入途径，数据明确指出排名前三的最大来源分别是空气、瓶装水和海鲜（air, bottled water, and seafood）。选项 D 属于原文事实细节的直接复现。",
+          "start": 340.75,
+          "answerSentenceIndices": [
+            40
+          ]
+        },
+        {
+          "num": 21,
+          "stem": "What does the passage say is still unknown?",
+          "options": [
+            "How much plastic there is in the remaining 85% of Americans' typical diet.",
+            "What measures can be taken to prevent plastic objects from fragmenting.",
+            "What harm microplastics may actually do to the average Americans.",
+            "How many ways there are for microplastics to get into food and air."
+          ],
+          "stemZh": "短文中指出目前哪一情况仍然未知？",
+          "optionsZh": [
+            "美国人日常饮食其余85%的构成中含有多少微塑料。",
+            "究竟可以采取何种措施来防止塑料物品风化碎裂。",
+            "微塑料到底会对普通美国人的健康产生何种实质危害。",
+            "微塑料渗透进食物与空气之中的具体途径究竟有多少种。"
+          ],
+          "answer": "A",
+          "analysis": "文章在结尾说明了当前估算的局限性：现存数据仅涵盖了日常饮食构成的15%，至于其余85%的饮食中到底隐藏了多少塑料，科学界目前尚未探明（not yet known）。选项 A 准确呼应了这一科学留白。",
+          "start": 364.27,
+          "answerSentenceIndices": [
+            44
+          ]
+        },
+        {
+          "num": 22,
+          "stem": "What did over half of the respondents say in the survey?",
+          "options": [
+            "They planned to adopt a pet animal.",
+            "They kept not only a dog but a cat.",
+            "They had at least one pet.",
+            "They liked cats more than dogs."
+          ],
+          "stemZh": "调查中超过半数的受访者给出了什么反馈？",
+          "optionsZh": [
+            "他们正打算领养一只宠物动物。",
+            "他们家中既养了狗也养了猫。",
+            "他们身边至少饲养了一只宠物。",
+            "相比于狗，他们更喜欢猫。"
+          ],
+          "answer": "C",
+          "analysis": "调查统计数据清晰表明，在接受调查的老年群体中有55%（即超过半数）拥有至少一只宠物（owned at least one pet）。选项 C 精准转述了该数据结论。",
+          "start": 501.79,
+          "answerSentenceIndices": [
+            51,
+            52
+          ]
+        },
+        {
+          "num": 23,
+          "stem": "What did most older pet owners in the survey say their pets provided?",
+          "options": [
+            "A sense of pride.",
+            "A sense of duty.",
+            "A sense of purpose.",
+            "A sense of security."
+          ],
+          "stemZh": "调查中绝大多数老年宠物主人表示宠物为他们带来了什么？",
+          "optionsZh": [
+            "强烈的自豪感。",
+            "踏实的责任感。",
+            "生活的目标感。",
+            "满满的安全感。"
+          ],
+          "answer": "C",
+          "analysis": "原文列举了宠物给老年人带来的积极心理影响，其中近四分之三（大多数）的老年受访者明确反馈宠物赋予了他们“生活目标与意义”（a sense of purpose）。选项 C 与原文关键词高度一致。",
+          "start": 522.59,
+          "answerSentenceIndices": [
+            57
+          ]
+        },
+        {
+          "num": 24,
+          "stem": "What does the passage say people did report in the survey?",
+          "options": [
+            "A few problems with keeping big animals.",
+            "Some disadvantages related to pet ownership.",
+            "A few cases of getting attacked by pet animals.",
+            "Some conflicts with neighbors due to pet keeping."
+          ],
+          "stemZh": "文章指出人们在调查中确实反映了什么问题？",
+          "optionsZh": [
+            "饲养大型宠物所带来的一些麻烦。",
+            "与养宠相伴而生的一些客观弊端。",
+            "几起被宠物动物意外袭击的事件。",
+            "因饲养宠物而与邻里产生的矛盾纠纷。"
+          ],
+          "answer": "B",
+          "analysis": "报道客观呈现了养宠物的双刃剑效应，指出部分受访者确实提到了随之而来的弊端与困扰（disadvantages to pet ownership），比如出行不便和经济压力。选项 B 准确对应了这一转折内容。",
+          "start": 544.19,
+          "answerSentenceIndices": [
+            58,
+            59
+          ]
+        },
+        {
+          "num": 25,
+          "stem": "What does research show interacting with pets can do?",
+          "options": [
+            "Reduce as many symptoms of depression as medical help.",
+            "Improve people's health as much as physical activities.",
+            "Lower older people's stress as effectively as exercising.",
+            "Bring many of the same benefits as human social support."
+          ],
+          "stemZh": "研究表明与宠物互动能够产生什么益处？",
+          "optionsZh": [
+            "能够像专业医疗援助一样缓解抑郁症状。",
+            "能够像体育锻炼一样显著改善身体健康。",
+            "能够像运动健身一样有效减轻老年人的压力。",
+            "能够带来许多与人类社交支持相同的健康益处。"
+          ],
+          "answer": "D",
+          "analysis": "篇章在末尾进行了类比总结，指出人际社交支持能带来多项身心健康红利，而研究证实与宠物建立互动同样能收获诸多完全相同的健康益处（bring many of the same benefits）。选项 D 准确概括了这一跨维度类比结论。",
+          "start": 564.91,
+          "answerSentenceIndices": [
+            65,
+            66
+          ]
+        }
+      ],
+      "sentences": [
+        {
+          "en": "Section C",
+          "cn": "C节",
+          "start": 0,
+          "end": 1.36
+        },
+        {
+          "en": "Directions: In this section, you will hear three passages.",
+          "cn": "考试说明：本节你将听到三篇短文。",
+          "start": 1.95,
+          "end": 6
+        },
+        {
+          "en": "At the end of each passage, you will hear three or four questions.",
+          "cn": "每篇短文结束后会设置三至四道问题。",
+          "start": 6.03,
+          "end": 9.92
+        },
+        {
+          "en": "Both the passage and the questions will be spoken only once.",
+          "cn": "短文与所有问题均只读一遍。",
+          "start": 10.03,
+          "end": 13.84
+        },
+        {
+          "en": "After you hear a question, you must choose the best answer from the four choices marked A) ,B) , C) and D) .",
+          "cn": "听到问题后，请从A、B、C、D四个选项中选出最佳答案。",
+          "start": 13.95,
+          "end": 21.52
+        },
+        {
+          "en": "Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.",
+          "cn": "随后在答题纸1上对应选项字母的中间划一条横线。",
+          "start": 21.71,
+          "end": 28.08
+        },
+        {
+          "en": "Passage One",
+          "cn": "短文一",
+          "start": 28.91,
+          "end": 30
+        },
+        {
+          "en": "Contrary to popular belief, consumers aren't as smart as they like to believe.",
+          "cn": "和大众固有认知不同，消费者并没有自己想象中那么理性。",
+          "start": 30.83,
+          "end": 36.24
+        },
+        {
+          "en": "Many consumers report comparing multiple competing brands and prices when evaluating a purchase.",
+          "cn": "很多消费者称自己选购商品时，会对比多个竞品品牌与价格。",
+          "start": 36.51,
+          "end": 43.2
+        },
+        {
+          "en": "However, research indicates that this is not actually the case.",
+          "cn": "但研究表明，实际情况并非如此。",
+          "start": 43.47,
+          "end": 48.4
+        },
+        {
+          "en": "What consumers really think or feel often contradicts what they say.",
+          "cn": "消费者内心真实的想法与感受，往往和他们嘴上说的完全不符。",
+          "start": 48.83,
+          "end": 53.84
+        },
+        {
+          "en": "A big reason is that they are driven by unconscious urges, the biggest of which is emotion.",
+          "cn": "核心原因是人的消费行为受潜意识驱使，其中影响最大的就是情绪。",
+          "start": 54.03,
+          "end": 60.64
+        },
+        {
+          "en": "Emotion is what really drives the purchasing behaviors, and also decision-making in general.",
+          "cn": "真正左右消费行为、乃至所有决策的核心因素是情绪。",
+          "start": 60.91,
+          "end": 67.44
+        },
+        {
+          "en": "Good marketers keep in mind this important fact all the time.",
+          "cn": "优秀的营销从业者始终牢记这一关键点。",
+          "start": 67.87,
+          "end": 72.24
+        },
+        {
+          "en": "And examples of emotion-based campaigns are everywhere.",
+          "cn": "主打情感共鸣的营销案例随处可见。",
+          "start": 72.59,
+          "end": 76.4
+        },
+        {
+          "en": "Think for a moment, what is actually being sold in most marketing campaigns?",
+          "cn": "不妨想一想，绝大多数营销活动真正售卖的是什么？",
+          "start": 76.67,
+          "end": 81.6
+        },
+        {
+          "en": "Luxury goods target our feelings of self-worth, acceptance, and status in the world.",
+          "cn": "奢侈品抓住人们对自我价值、他人认可、社会身份的心理需求。",
+          "start": 82.03,
+          "end": 88.24
+        },
+        {
+          "en": "Communication devices excite us by offering a connection to friends, family, and a broader network of people.",
+          "cn": "通讯设备能满足我们与亲友、更广人群建立联结的渴望，打动消费者。",
+          "start": 88.67,
+          "end": 96.24000000000001
+        },
+        {
+          "en": "And many other products, such as rings, target emotions related to love and relationships.",
+          "cn": "还有戒指等众多商品，主打爱情与亲密关系相关的情感诉求。",
+          "start": 96.50999999999999,
+          "end": 103.2
+        },
+        {
+          "en": "As marketers, we should focus on the features of the product, but we must also sell the lifestyle and the feeling.",
+          "cn": "作为营销人员，我们既要介绍产品功能，更要售卖产品承载的生活方式与情绪体验。",
+          "start": 103.63,
+          "end": 112.08
+        },
+        {
+          "en": "The key is to highlight the emotional response a consumer will have by using the product.",
+          "cn": "核心是突出消费者使用产品后所能获得的情绪满足。",
+          "start": 112.43,
+          "end": 118.4
+        },
+        {
+          "en": "To achieve the highest emotional response, we should target our consumer through many different senses.",
+          "cn": "想要最大化调动消费者情绪，就要从多种感官维度触达受众。",
+          "start": 118.75,
+          "end": 125.44
+        },
+        {
+          "en": "A lot of what drives consumers is subconscious behavior.",
+          "cn": "消费者的多数消费行为都源于潜意识。",
+          "start": 125.87,
+          "end": 130
+        },
+        {
+          "en": "But this isn't a bad thing.",
+          "cn": "但这并非负面现象。",
+          "start": 130.27,
+          "end": 132.16
+        },
+        {
+          "en": "There's nothing manipulative about helping consumers achieve desired states of emotion.",
+          "cn": "帮助消费者获得想要的情绪体验，并非刻意操控人心。",
+          "start": 132.43,
+          "end": 138.64
+        },
+        {
+          "en": "Questions 16 to 18 are based on the passage you have just heard.",
+          "cn": "基于刚才听到的这篇短文回答第16至18题。",
+          "start": 139.55,
+          "end": 144.56
+        },
+        {
+          "en": "Question 16: What does research indicate about many consumers when they evaluate a purchase?",
+          "cn": "问题16：研究表明消费者选购商品时存在什么实际情况？",
+          "start": 144.99,
+          "end": 166.24
+        },
+        {
+          "en": "Question 17: What do good marketers keep in mind all the time?",
+          "cn": "问题17：优秀的营销人员始终牢记什么核心事实？",
+          "start": 167.39,
+          "end": 173.28
+        },
+        {
+          "en": "Question 18: What should marketers do besides stressing the features of a product?",
+          "cn": "问题18：除了介绍产品功能，营销人员还应该做什么？",
+          "start": 187.47,
+          "end": 195.68
+        },
+        {
+          "en": "Passage Two",
+          "cn": "短文二",
+          "start": 208.82999999999998,
+          "end": 209.84
+        },
+        {
+          "en": "Plastics have for years been used to make nearly everything that surrounds us.",
+          "cn": "多年来，塑料制品充斥在我们日常生活的方方面面。",
+          "start": 210.67000000000002,
+          "end": 215.92000000000002
+        },
+        {
+          "en": "But along the way, they escaped the confines of packaging and objects and settled in the environment, the food we eat, and the air we breathe.",
+          "cn": "但大量塑料脱离包装与制品形态，扩散到自然环境、我们食用的食物与呼吸的空气中。",
+          "start": 216.19,
+          "end": 225.52
+        },
+        {
+          "en": "Americans are consuming and breathing in a lot of plastic.",
+          "cn": "美国人日常会摄入、吸入大量塑料微粒。",
+          "start": 225.87,
+          "end": 230.07999999999998
+        },
+        {
+          "en": "Based on available data, Americans take in an estimated 74,000 to 121,000 microplastic particles every year.",
+          "cn": "现有数据估算，美国人每年会摄入七万四千至十二万一千颗微塑料颗粒。",
+          "start": 230.19,
+          "end": 240.56
+        },
+        {
+          "en": "Scientists believe the true number is probably much higher, because for some likely sources of microplastics, there was no strong data available.",
+          "cn": "科学家认为真实数值远高于此，部分微塑料潜在来源暂无完整统计数据。",
+          "start": 241.87,
+          "end": 250.96
+        },
+        {
+          "en": "Microplastics get into food and air in several ways.",
+          "cn": "微塑料通过多种途径进入食物与空气。",
+          "start": 251.23,
+          "end": 255.68
+        },
+        {
+          "en": "Many start off as part of larger plastic objects, which over time fragment into smaller and smaller pieces, until they become tiny, 5mm or less in diameter.",
+          "cn": "多数微塑料源自大型塑料制品，长期风化碎裂后，分解成直径不超过五毫米的细小颗粒。",
+          "start": 255.95,
+          "end": 268.4
+        },
+        {
+          "en": "They are breathed in or consumed by animals that then become our food.",
+          "cn": "这些微粒会被动物吸入或吃下，而这些动物最终会成为人类的食物。",
+          "start": 268.59,
+          "end": 273.52
+        },
+        {
+          "en": "The particles float through the air until people breathe them in.",
+          "cn": "微粒悬浮在空气中，被人体吸入。",
+          "start": 273.79,
+          "end": 278.08
+        },
+        {
+          "en": "They also settle on the food that people eat.",
+          "cn": "微粒也会附着在人们食用的食物表面。",
+          "start": 278.35,
+          "end": 281.52
+        },
+        {
+          "en": "Data shows that for Americans, air, bottled water and seafood were the biggest sources for breathed in or consumed microplastics.",
+          "cn": "数据显示，对美国人而言，空气、瓶装水与海鲜是人体摄入微塑料的三大主要来源。",
+          "start": 281.87,
+          "end": 291.44
+        },
+        {
+          "en": "Added sugars accounted for less, and salts, tap water, and beer contributed minimal amounts.",
+          "cn": "含糖加工食品中的微塑料含量次之，食盐、自来水、啤酒中的含量极少。",
+          "start": 291.63,
+          "end": 299.52
+        },
+        {
+          "en": "These estimates are conservative.",
+          "cn": "以上估算数值偏保守。",
+          "start": 300.03,
+          "end": 302.32
+        },
+        {
+          "en": "The included foods only make up about 15% of the average American diet.",
+          "cn": "本次统计覆盖的食物，仅占美国人日常饮食总量的15%。",
+          "start": 302.59,
+          "end": 308
+        },
+        {
+          "en": "It's not yet known how much plastic is contained in the remaining 85% of the typical diet.",
+          "cn": "剩余85%的日常食物中含有多少微塑料，目前尚无确切数据。",
+          "start": 308.19,
+          "end": 315.2
+        },
+        {
+          "en": "Questions 19 to 21 are based on the passage you have just heard.",
+          "cn": "基于刚才听到的这篇短文回答第19至21题。",
+          "start": 315.71,
+          "end": 320.72
+        },
+        {
+          "en": "Question 19: What does the passage say about Americans?",
+          "cn": "问题19：短文介绍了美国人面临的什么塑料相关问题？",
+          "start": 320.99,
+          "end": 325.76
+        },
+        {
+          "en": "Question 20: What counted as the biggest sources for Americans breathing in or consuming microplastics?",
+          "cn": "问题20：美国人摄入、吸入微塑料的最主要来源是什么？",
+          "start": 340.75,
+          "end": 363.36
+        },
+        {
+          "en": "Question 21: What does the passage say is still unknown?",
+          "cn": "问题21：文中提到目前还有哪项数据尚不明确？",
+          "start": 364.27,
+          "end": 384.24
+        },
+        {
+          "en": "Passage Three",
+          "cn": "短文三",
+          "start": 384.59,
+          "end": 385.76
+        },
+        {
+          "en": "People looking to stay well as they age may want to adopt a pet animal, according to new data from the University of Michigan National Poll on Healthy Aging.",
+          "cn": "密歇根大学全国健康老龄化调查的最新数据显示，想要老年保持身心健康的人，可以考虑饲养宠物。",
+          "start": 386.59,
+          "end": 397.68
+        },
+        {
+          "en": "For the survey, researchers polled about 2,000 U.S. adults from ages 50 to 80.",
+          "cn": "研究人员面向两千名50至80岁美国成年人开展问卷调查。",
+          "start": 398.27,
+          "end": 405.36
+        },
+        {
+          "en": "Fifty-five percent said they owned at least one pet.",
+          "cn": "55%的受访者表示家中至少饲养一只宠物。",
+          "start": 405.71,
+          "end": 409.76
+        },
+        {
+          "en": "Dogs were the most common pet, followed by cats.",
+          "cn": "养狗的人数最多，其次是养猫。",
+          "start": 410.19,
+          "end": 413.68
+        },
+        {
+          "en": "But whatever the type of animal, the vast majority of owners said their pets boosted their mental and physical health.",
+          "cn": "无论饲养哪种宠物，绝大多数饲主都表示宠物改善了自己的身心健康。",
+          "start": 413.87,
+          "end": 421.52
+        },
+        {
+          "en": "Nearly 90% of older pet owners said their animals helped them enjoy life and feel loved.",
+          "cn": "近九成老年饲主称，宠物让自己更热爱生活，感受到陪伴与关爱。",
+          "start": 421.79,
+          "end": 428.88
+        },
+        {
+          "en": "Roughly 80% said their pets reduced stress.",
+          "cn": "约八成受访者表示宠物能缓解自身压力。",
+          "start": 429.23,
+          "end": 433.12
+        },
+        {
+          "en": "And almost three-quarters said their pets provided a sense of purpose.",
+          "cn": "近四分之三的人认为宠物让自己找到了生活寄托。",
+          "start": 433.31,
+          "end": 437.92
+        },
+        {
+          "en": "However, people did report a few disadvantages to pet ownership.",
+          "cn": "不过受访者也提到了饲养宠物带来的一些不便。",
+          "start": 438.35,
+          "end": 443.04
+        },
+        {
+          "en": "These included difficulty traveling and financial strains.",
+          "cn": "主要是出行受限、经济开销增加。",
+          "start": 443.31,
+          "end": 447.36
+        },
+        {
+          "en": "Six percent of pet owners said they'd fallen or injured themselves as a result of having a pet.",
+          "cn": "6%的饲主表示曾因宠物摔倒、受伤。",
+          "start": 447.63,
+          "end": 454.24
+        },
+        {
+          "en": "Still, plenty of research has shown that just about anyone can benefit from their pet,",
+          "cn": "大量研究证实，几乎所有人都能从饲养宠物中获益：",
+          "start": 454.51,
+          "end": 459.92
+        },
+        {
+          "en": "since animals can lower stress, reduce symptoms of depression and anxiety, and encourage physical activity.",
+          "cn": "宠物可以缓解压力、减轻抑郁焦虑情绪，还能督促人们多运动。",
+          "start": 459.95,
+          "end": 467.68
+        },
+        {
+          "en": "The new poll suggests that pet ownership may be especially beneficial for older adults,",
+          "cn": "本次新调查表明，老年人普遍容易孤独、缺乏社交，",
+          "start": 468.11,
+          "end": 474.32
+        },
+        {
+          "en": "given how common loneliness and social isolation are within this age group.",
+          "cn": "饲养宠物对他们的益处尤为突出。",
+          "start": 474.43,
+          "end": 480.08
+        },
+        {
+          "en": "Human social support comes with a host of health benefits, less stress, lower rates of long-term disease, and more.",
+          "cn": "来自他人的社交陪伴能带来诸多健康利好：压力降低、慢性病患病风险下降等。",
+          "start": 480.75,
+          "end": 489.6
+        },
+        {
+          "en": "And research shows that interacting with pets can bring many of the same benefits.",
+          "cn": "研究表明，与宠物相伴也能带来许多同等的健康益处。",
+          "start": 489.79,
+          "end": 495.44
+        },
+        {
+          "en": "Questions 22 to 25 are based on the passage you have just heard.",
+          "cn": "基于刚才听到的这篇短文回答第22至25题。",
+          "start": 496.27,
+          "end": 501.6
+        },
+        {
+          "en": "Question 22: What did over half of the respondents say in the survey?",
+          "cn": "问题22：超过半数的受访者在调查中给出了什么回答？",
+          "start": 501.79,
+          "end": 508.88
+        },
+        {
+          "en": "Question 23: What did most older pet owners in the survey say their pets provided?",
+          "cn": "问题23：调查中多数老年饲主表示宠物带给自己什么？",
+          "start": 522.59,
+          "end": 544.16
+        },
+        {
+          "en": "Question 24: What does the passage say people did report in the survey?",
+          "cn": "问题24：短文提到受访者在调查中反馈了饲养宠物的哪些弊端？",
+          "start": 544.19,
+          "end": 551.52
+        },
+        {
+          "en": "Question 25: What does research show interacting with pets can do?",
+          "cn": "问题25：研究表明和宠物互动能够带来哪些好处？",
+          "start": 564.91,
+          "end": 571.68
+        },
+        {
+          "en": "That's the end of listening comprehension.",
+          "cn": "听力理解部分到此结束。",
+          "start": 585.15,
+          "end": 588.16
+        }
+      ],
+      "questionCount": 10,
+      "audioPath": "/static/cet4/cet4_2026_06_set1_passage.m4a"
+    },
+    {
+      "id": "cet4-news-202606-s1",
+      "exam": "cet4",
+      "scope": "section",
+      "category": "news",
+      "categoryName": "新闻报道",
+      "title": "2026 年 06 月 · 第 1 套",
+      "duration": 422.45,
+      "questions": [
+        {
+          "num": 1,
+          "stem": "Why was Keith Stonehouse left with a $1,000 bill?",
+          "options": [
+            "He had bought meals with his online food ordering account.",
+            "His son had used his cell phone to pay for playing a game.",
+            "His son had ordered food from several restaurants.",
+            "He had dined out at a famous five-star restaurant."
+          ],
+          "stemZh": "基思·斯通豪斯为何会面临一张高达1,000美元的账单？",
+          "optionsZh": [
+            "他用自己的在线订餐账号点了餐。",
+            "他儿子用他的手机充值了游戏。",
+            "他儿子从多家餐馆点了外卖。",
+            "他在一家知名的五星级餐厅就餐。"
+          ],
+          "answer": "C",
+          "analysis": "新闻开篇明确交代，当事人年仅六岁的儿子在拿到父亲手机后，使用其订餐软件从多家餐厅接连下单，从而产生了高达1,000美元的天价账单。选项 C 精准概括了这一突发事件的核心起因。A项将下单主体错置为父亲本人；B项中儿子只是借手机玩游戏，并未花钱充值；D项属凭空捏造。",
+          "start": 112.59,
+          "answerSentenceIndices": [
+            9
+          ]
+        },
+        {
+          "num": 2,
+          "stem": "What does the news report say Keith Stonehouse is planning to do?",
+          "options": [
+            "Teach his son a lesson.",
+            "Change his password.",
+            "Ask his neighbors for help.",
+            "Buy a bigger refrigerator."
+          ],
+          "stemZh": "新闻报道称基思·斯通豪斯打算做什么？",
+          "optionsZh": [
+            "给儿子一个教训。",
+            "修改手机密码。",
+            "向邻居寻求帮助。",
+            "买一台更大的冰箱。"
+          ],
+          "answer": "B",
+          "analysis": "新闻结尾点明了这位父亲后续的防范举措：他正打算修改密码（planning to change his password），以防儿子日后再度误触下单。选项 B 与原文信息完全吻合。A项的“教训儿子”、C项的“求助邻居”（原文仅是邀请邻居帮忙分食多余食物）、D项的“买大冰箱”（原文仅指食物塞满了现有冰箱）均属于根据细节展开的干扰假象。",
+          "start": 133.38,
+          "answerSentenceIndices": [
+            17
+          ]
+        },
+        {
+          "num": 3,
+          "stem": "What did animal behavior experts do according to the news report?",
+          "options": [
+            "They examined how visitors affected animal behaviour in zoos.",
+            "They studied when the best time to feed animals in public was.",
+            "They studied how animals adapted themselves to life in zoos.",
+            "They examined what behaviours indicated animal boredom."
+          ],
+          "stemZh": "根据新闻报道，动物行为专家开展了什么研究？",
+          "optionsZh": [
+            "他们探究了游客对动物园动物行为产生的影响。",
+            "他们研究了在公众面前喂食动物的最佳时间。",
+            "他们研究了动物如何适应动物园的生活环境。",
+            "他们探究了哪些行为表明动物感到无聊。"
+          ],
+          "answer": "A",
+          "analysis": "报道前段指出，研究人员在综合分析百余篇论文的基础上，重点考察了游客的出现如何影响动物园内250多个物种的行为表现（how visitors affected the behavior...）。选项 A 准确复现了该项研究的核心议题。B、C、D 项均系偷换局部研究细节（如喂食时间、适应力及无聊表现）的干扰项。",
+          "start": 227.94,
+          "answerSentenceIndices": [
+            23
+          ]
+        },
+        {
+          "num": 4,
+          "stem": "Why have some animal species likely become used to the presence of humans?",
+          "options": [
+            "They socialise with zookeepers as well as with each other.",
+            "They show good adaptability to living with humans.",
+            "They have been kept as pets by humans.",
+            "They have been born and raised in zoos."
+          ],
+          "stemZh": "为什么部分动物物种可能已经习惯了人类的出现？",
+          "optionsZh": [
+            "它们既能与饲养员互动，也能与同伴社交。",
+            "它们展现出了与人类共同生活的良好适应力。",
+            "它们曾被人类作为宠物饲养。",
+            "它们在动物园中土生土长。"
+          ],
+          "answer": "D",
+          "analysis": "原文通过因果衔接词 and so 明确给出逻辑：部分物种因“在动物园里出生并长大”（born and raised in zoos），因而大概率早已适应了人类在场。选项 D 准确抓住了这一根本原因。A、B 项虽涉及文中的相关事实，但并非解释“习惯人类存在”的直接因果前提；C项属于无中生有。",
+          "start": 249.46,
+          "answerSentenceIndices": [
+            28
+          ]
+        },
+        {
+          "num": 5,
+          "stem": "What is Denver doing with its popular electric bike incentive program?",
+          "options": [
+            "Adjusting it.",
+            "Suspending it.",
+            "Reevaluating it.",
+            "Expanding it."
+          ],
+          "stemZh": "丹佛市对其广受欢迎的电动自行车补贴计划采取了什么举措？",
+          "optionsZh": [
+            "调整该计划。",
+            "暂停该计划。",
+            "重新评估该计划。",
+            "扩大该计划。"
+          ],
+          "answer": "B",
+          "analysis": "新闻首句直截了当地指出，丹佛市正在暂停（suspending）其广受好评的电动自行车补贴政策，后文的 the pause 亦构成同义印证。选项 B 完美契合原文核心动作。",
+          "start": 366.9,
+          "answerSentenceIndices": [
+            35
+          ]
+        },
+        {
+          "num": 6,
+          "stem": "How did the electric bike incentive program benefit residents?",
+          "options": [
+            "They could buy an electric bike for $400 in April.",
+            "They could buy their first electric bike at a discount.",
+            "They could enjoy free after-sale service for their purchase.",
+            "They could get $1,200 from government funds if they qualified."
+          ],
+          "stemZh": "这项电动自行车补贴计划是如何惠及居民的？",
+          "optionsZh": [
+            "他们能在四月份以400美元的低价购入一辆电动自行车。",
+            "他们可以在购买首辆电动自行车时享受折扣优惠。",
+            "他们购买车辆后可享受免费的售后保修服务。",
+            "符合特定条件的居民可获得1,200美元的政府补贴。"
+          ],
+          "answer": "D",
+          "analysis": "报道详细列明了补贴方案：普通居民购车前可申领400美元政府资金，而满足特定低收入标准的市民更有资格获得1,200美元专项补贴（qualify for $1,200）。选项 D 正确转述了这一针对特定群体的惠民福利。A项将400美元补贴款误读为购车总价；B、C项则属捏造的商业促销手段。",
+          "start": 388.35,
+          "answerSentenceIndices": [
+            38
+          ]
+        },
+        {
+          "num": 7,
+          "stem": "What does the City of Denver expect to do early next year?",
+          "options": [
+            "Put 400 more electric bikes on its streets.",
+            "Increase the program funding by 8 percent.",
+            "Resume its electric bike incentive program.",
+            "Invest millions of dollars into the local economy."
+          ],
+          "stemZh": "丹佛市政府预计明年初会采取什么行动？",
+          "optionsZh": [
+            "在街道上再投放400辆电动自行车。",
+            "将该项目的预算增加8%。",
+            "重启电动自行车补贴计划。",
+            "向当地经济投资数百万美元。"
+          ],
+          "answer": "C",
+          "analysis": "新闻尾声对该项目的未来走向作出说明：由于资金在半年内耗尽三年预算而被迫暂停，但市政府预计在明年初重启该计划（resume the program）。选项 C 准确对应动词 resume，故为正确答案。A、B、D 项均为杂糅了原文投放量（4,400辆）、资金占比（68%）或投资总额（860万美元）的数字干扰项。",
+          "start": 409.62,
+          "answerSentenceIndices": [
+            47
+          ]
+        }
+      ],
+      "sentences": [
+        {
+          "en": "College English Test Band 4",
+          "cn": "大学英语四级考试",
+          "start": 0.35,
+          "end": 2.8
+        },
+        {
+          "en": "Part II Listening Comprehension",
+          "cn": "第二部分：听力理解",
+          "start": 3.39,
+          "end": 6.16
+        },
+        {
+          "en": "Section A",
+          "cn": "A节",
+          "start": 6.83,
+          "end": 7.67
+        },
+        {
+          "en": "Directions: In this section, you will hear three news reports.",
+          "cn": "考试说明：本节你将听到三篇新闻报道。",
+          "start": 8.34,
+          "end": 13.2
+        },
+        {
+          "en": "At the end of each news report, you will hear two or three questions.",
+          "cn": "每篇新闻播报完毕后，会提出两至三个问题。",
+          "start": 13.46,
+          "end": 18.4
+        },
+        {
+          "en": "Both the news report and the questions will be spoken only once.",
+          "cn": "新闻内容与所有问题均只读一遍。",
+          "start": 18.66,
+          "end": 23.19
+        },
+        {
+          "en": "After you hear a question, you must choose the best answer from the four choices marked A) , B) , C) and D) .",
+          "cn": "听到问题后，请从A、B、C、D四个选项中选出最佳答案。",
+          "start": 23.55,
+          "end": 31.76
+        },
+        {
+          "en": "Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.",
+          "cn": "随后在答题纸1上对应选项字母的中间划一条横线。",
+          "start": 32.11,
+          "end": 38.07
+        },
+        {
+          "en": "News Report One",
+          "cn": "新闻报道一",
+          "start": 38.83,
+          "end": 40.24
+        },
+        {
+          "en": "A man was left with a $1,000 bill after his six-year-old son ordered a virtual buffet of food from several restaurants last weekend.",
+          "cn": "上周末，一名男子六岁的儿子在线下单多家餐馆，点了一大堆餐食，让他收到了一张一千美元的账单。",
+          "start": 40.83,
+          "end": 50.64
+        },
+        {
+          "en": "This led to a string of unexpected deliveries and maybe a starring role in an advertisement campaign.",
+          "cn": "此事引来源源不断的外卖，这家人还有机会出镜参与线上宣传活动。",
+          "start": 50.99,
+          "end": 58.96
+        },
+        {
+          "en": "Keith Stonehouse said the food piled up quickly at his home Saturday night after he let his son use his cell phone to play a game before bed.",
+          "cn": "基思·斯通豪斯称，周六晚上他让儿子拿自己手机睡前玩游戏，结果家里很快堆满了外卖。",
+          "start": 59.23,
+          "end": 68.96000000000001
+        },
+        {
+          "en": "He said the youngster instead used his father's online food ordering account to order food from one restaurant after another.",
+          "cn": "他表示，孩子没有玩游戏，反倒登录了他的外卖账号，接连下单多家餐馆。",
+          "start": 69.15,
+          "end": 78.15
+        },
+        {
+          "en": "The boy's mother, Kristin Stonehouse, said that the online food app has reached out to the family and offered them a $1,000 gift card.",
+          "cn": "孩子母亲克里斯汀·斯通豪斯表示，这家外卖平台已经联系他们一家，并赠送了一张一千美元的礼品卡。",
+          "start": 78.43,
+          "end": 88.78999999999999
+        },
+        {
+          "en": "The company also is considering using the family in an online promotional campaign.",
+          "cn": "平台方还打算邀请这一家人拍摄线上宣传广告。",
+          "start": 89.15,
+          "end": 95.92
+        },
+        {
+          "en": "Most of the food went into the family's refrigerators.",
+          "cn": "大部分餐食都放进了家里的冰箱。",
+          "start": 96.19,
+          "end": 100.07
+        },
+        {
+          "en": "They also invited some neighbors over to eat some of it.",
+          "cn": "他们还邀请邻居上门一起分享这些食物。",
+          "start": 100.19,
+          "end": 103.75999999999999
+        },
+        {
+          "en": "The father is planning to change his password.",
+          "cn": "这位父亲打算修改外卖账号的密码。",
+          "start": 104.03,
+          "end": 107.12
+        },
+        {
+          "en": "Questions 1 and 2 are based on the news report you have just heard.",
+          "cn": "基于刚才听到的这篇新闻报道回答第1、2题。",
+          "start": 107.46000000000001,
+          "end": 112.32
+        },
+        {
+          "en": "Question 1: Why was Keith Stonehouse left with a $1,000 bill?",
+          "cn": "问题1：基思·斯通豪斯为何收到了一千美元的账单？",
+          "start": 112.59,
+          "end": 118.78999999999999
+        },
+        {
+          "en": "Question 2: What does the news report say Keith Stonehouse is planning to do?",
+          "cn": "问题2：新闻报道提到基思·斯通豪斯打算做什么？",
+          "start": 133.38,
+          "end": 139.92000000000002
+        },
+        {
+          "en": "News Report Two",
+          "cn": "新闻报道二",
+          "start": 154.34,
+          "end": 155.68
+        },
+        {
+          "en": "Animal behavior experts looked at more than 100 research papers.",
+          "cn": "动物行为学专家研读了一百余篇研究论文。",
+          "start": 156.5,
+          "end": 161.68
+        },
+        {
+          "en": "They examined how visitors affected the behavior of more than 250 species in zoos.",
+          "cn": "他们研究游客会对动物园内250多种动物的行为产生何种影响。",
+          "start": 161.87,
+          "end": 168.15
+        },
+        {
+          "en": "They found that elephants socialized more with each other during public feeding times.",
+          "cn": "研究发现，在公开投喂时段，大象彼此间的互动交流变多。",
+          "start": 168.42000000000002,
+          "end": 174.15
+        },
+        {
+          "en": "After public feeding times, they were more likely to search for food and less likely to be inactive.",
+          "cn": "投喂结束后，大象更愿意主动觅食，发呆不动的情况大幅减少。",
+          "start": 174.5,
+          "end": 180.87
+        },
+        {
+          "en": "In the presence of many visitors, elephants were less likely to use repetitive behaviors which often indicate boredom.",
+          "cn": "大量游客在场时，大象很少出现代表无聊焦躁的重复刻板行为。",
+          "start": 181.15,
+          "end": 188.96
+        },
+        {
+          "en": "Visitors had a similar effect on some other species too, including polar bears, certain jungle cats, and black-tailed prairie dogs.",
+          "cn": "游客对其他部分动物也有类似正向影响，包括北极熊、部分丛林猫以及黑尾草原犬鼠。",
+          "start": 189.22,
+          "end": 199.28
+        },
+        {
+          "en": "Some animal species have been born and raised in zoos, and so have likely become used to the presence of humans.",
+          "cn": "部分动物自幼在动物园出生长大，早已习惯人类的存在。",
+          "start": 199.7,
+          "end": 206.87
+        },
+        {
+          "en": "Zoo visitors are often aspects of zoo animals' environment that animals cannot control and as such can be stressful,",
+          "cn": "游客是动物生存环境中无法自主掌控的变量，往往会给动物带来压力；",
+          "start": 207.06,
+          "end": 215.43
+        },
+        {
+          "en": "although some species appear to show good adaptability to the changing conditions of visitors.",
+          "cn": "不过部分物种对游客人流的变化展现出很强的适应能力。",
+          "start": 215.54,
+          "end": 222.24
+        },
+        {
+          "en": "Questions 3 and 4 are based on the news report you have just heard.",
+          "cn": "第3、4小题基于刚才听到的这篇新闻报道。",
+          "start": 222.9,
+          "end": 227.75
+        },
+        {
+          "en": "Question 3: What did animal behavior experts do according to the news report?",
+          "cn": "问题3：据新闻报道，动物行为学专家开展了哪些研究工作？",
+          "start": 227.94,
+          "end": 234.96
+        },
+        {
+          "en": "Question 4: Why have some animal species likely become used to the presence of humans?",
+          "cn": "问题4：为什么部分动物已经习惯人类出现在身边？",
+          "start": 249.46,
+          "end": 271.12
+        },
+        {
+          "en": "News Report Three",
+          "cn": "新闻报道三",
+          "start": 271.55,
+          "end": 272.95
+        },
+        {
+          "en": "Denver is suspending its popular electric bike incentive program.",
+          "cn": "丹佛市宣布暂停广受市民欢迎的电动自行车补贴计划。",
+          "start": 274.02,
+          "end": 278.87
+        },
+        {
+          "en": "The program was launched in April.",
+          "cn": "该补贴项目于四月份正式推出。",
+          "start": 278.99,
+          "end": 281.6
+        },
+        {
+          "en": "It allowed Denver residents to apply for $400 in government funds before buying an electric bike from a participating shop.",
+          "cn": "市民在合作门店购买电动车前，可申请四百美元政府补贴。",
+          "start": 281.79,
+          "end": 291.51
+        },
+        {
+          "en": "Residents who met certain income qualifications could qualify for $1,200.",
+          "cn": "符合特定收入标准的低收入居民，最高可申领一千二百美元补贴。",
+          "start": 291.79,
+          "end": 299.19
+        },
+        {
+          "en": "More than 3,000 Denver residents applied for incentives within the first three weeks.",
+          "cn": "项目上线前三周，就有三千多名市民提交补贴申请。",
+          "start": 299.46,
+          "end": 305.6
+        },
+        {
+          "en": "The city then changed the program to limit the number of applications each month.",
+          "cn": "此后市政府调整规则，限制每月补贴申请总量。",
+          "start": 305.7,
+          "end": 311.04
+        },
+        {
+          "en": "On Monday, the city announced the pause.",
+          "cn": "本周一，官方正式宣布暂停该项目。",
+          "start": 311.14,
+          "end": 314.56
+        },
+        {
+          "en": "We're honored to be a part of transforming the way Denver wants to move around, said Grace Rink, Denver's Chief Climate Officer.",
+          "cn": "丹佛市首席气候官格蕾丝·林克表示：我们很荣幸参与改变丹佛市民的出行方式。",
+          "start": 315.14,
+          "end": 323.6
+        },
+        {
+          "en": "We exhausted three years' worth of funding in six months.",
+          "cn": "短短六个月，我们就用完了原本可供三年使用的专项资金。",
+          "start": 323.79,
+          "end": 327.92
+        },
+        {
+          "en": "The city said the program has put 4,400 electric bikes on the streets of Denver and invested $8.6 million into the local economy.",
+          "cn": "官方称，该项目已推动四千四百辆电动车投入城市道路，为地方经济注入860万美元资金。",
+          "start": 328.11,
+          "end": 339.28
+        },
+        {
+          "en": "The city has provided 2,200 incentives to lower-income residents.",
+          "cn": "其中两千二百份补贴发放给了低收入群体。",
+          "start": 339.55,
+          "end": 345.28
+        },
+        {
+          "en": "That represents 68% of the program funding.",
+          "cn": "这部分补贴占项目总资金的68%。",
+          "start": 345.46,
+          "end": 349.28
+        },
+        {
+          "en": "The City expects to resume the program early next year.",
+          "cn": "市政府计划明年年初重启这项补贴计划。",
+          "start": 349.55,
+          "end": 354.15999999999997
+        },
+        {
+          "en": "It also plans design changes to make participation easier and increase access to the program.",
+          "cn": "同时计划优化申请规则，降低参与门槛，让更多市民能够申领补贴。",
+          "start": 354.35,
+          "end": 361.84
+        },
+        {
+          "en": "Questions 5 to 7 are based on the news report you have just heard.",
+          "cn": "第5至7小题基于刚才听到的这篇新闻报道。",
+          "start": 362.26,
+          "end": 366.8
+        },
+        {
+          "en": "Question 5: What is Denver doing with its popular electric bike incentive program?",
+          "cn": "问题5：丹佛市对热门电动车补贴项目采取了什么举措？",
+          "start": 366.9,
+          "end": 373.6
+        },
+        {
+          "en": "Question 6: How did the Electric Bike Incentive Program benefit residents?",
+          "cn": "问题6：电动车补贴计划给市民带来了哪些福利？",
+          "start": 388.35,
+          "end": 408.72
+        },
+        {
+          "en": "Question 7: What does the City of Denver expect to do early next year?",
+          "cn": "问题7：丹佛市政府计划明年年初完成什么事？",
+          "start": 409.62,
+          "end": 415.84000000000003
+        }
+      ],
+      "questionCount": 7,
+      "audioPath": "/static/cet4/cet4_2026_06_set1_news.m4a"
+    },
+    {
+      "id": "cet4-conversation-202606-s1",
+      "exam": "cet4",
+      "scope": "section",
+      "category": "conversation",
+      "categoryName": "长对话",
+      "title": "2026 年 06 月 · 第 1 套",
+      "duration": 400.56,
+      "questions": [
+        {
+          "num": 8,
+          "stem": "What exhibit does the man like best in the museum he visited?",
+          "options": [
+            "The coin collection.",
+            "The primitive tools.",
+            "The ancient ornaments.",
+            "The 2,000-year-old clothes."
+          ],
+          "stemZh": "男士在参观的博物馆中最喜欢哪一部分展品？",
+          "optionsZh": [
+            "硬币藏品。",
+            "原始工具。",
+            "古代饰品。",
+            "拥有两千年历史的服饰。"
+          ],
+          "answer": "A",
+          "analysis": "对话中男士在点评博物馆藏品时明确使用转折表达个人偏好：虽然原始工具引人入胜，但他最钟爱的展品当属硬币收藏（my favorite is the coin collection）。选项 A 将 favorite 与 like best 进行同义置换，精准契合题意。",
+          "start": 136.59,
+          "answerSentenceIndices": [
+            10
+          ]
+        },
+        {
+          "num": 9,
+          "stem": "What does the woman say about the old city center?",
+          "options": [
+            "It is charming with narrow but beautiful streets.",
+            "It attracts visitors from every corner of the world.",
+            "It has flowers displayed around the Trevi Fountain.",
+            "It is more attractive than the pictures in guidebooks."
+          ],
+          "stemZh": "女士对老城中心有何评价？",
+          "optionsZh": [
+            "街道狭窄却景色宜人，极具韵味。",
+            "吸引了来自世界各地的八方来客。",
+            "特莱维喷泉周边摆满了鲜花装饰。",
+            "比旅游指南中的插图更加引人入胜。"
+          ],
+          "answer": "A",
+          "analysis": "女士分享当天的游览体验时赞叹道，老城区的街道虽窄却格外美丽且韵味十足（narrow but beautiful, with plenty of charm）。选项 A 高度还原了这一感官评价。B项将全球游客汇聚概括全城现状而非仅评老城；C项移花接木了西班牙阶梯的鲜花；D项无中生有。",
+          "start": 157.15,
+          "answerSentenceIndices": [
+            16
+          ]
+        },
+        {
+          "num": 10,
+          "stem": "What does the man say about the square with the Spanish Steps?",
+          "options": [
+            "It is covered with wild grass.",
+            "It is very famous and pretty.",
+            "It is located away from an old church.",
+            "It is surrounded by Spanish-style houses."
+          ],
+          "stemZh": "男士对西班牙阶梯所在的广场作何评价？",
+          "optionsZh": [
+            "广场上长满了丛生的杂草。",
+            "它名扬天下且风光旖旎。",
+            "它坐落在远离古老教堂的地方。",
+            "它的四周环绕着西班牙风格的住宅。"
+          ],
+          "answer": "B",
+          "analysis": "针对西班牙阶梯广场，男士强调该景点知名度极高，登上了所有旅游指南，且“十分出名且优美”（very famous and pretty）。选项 B 原词重现了男士的评价，为正确答案。",
+          "start": 176.75,
+          "answerSentenceIndices": [
+            30,
+            31
+          ]
+        },
+        {
+          "num": 11,
+          "stem": "What does the woman say she is going to do first?",
+          "options": [
+            "Ask Kathy what her plan is.",
+            "Tell Kathy Mike will join them.",
+            "Ask Kathy if she'd like to see the square.",
+            "Tell Kathy Mike would like to have a change."
+          ],
+          "stemZh": "女士表示自己首先会做什么？",
+          "optionsZh": [
+            "询问凯茜的想法与计划。",
+            "告诉凯茜迈克将加入她们。",
+            "询问凯茜是否想去参观广场。",
+            "告诉凯茜迈克想要换个游览方式。"
+          ],
+          "answer": "A",
+          "analysis": "在提出与男士结伴同行的提议并得到应允后，女士客气地补充道自己得先征询同伴凯茜的意见（Let me ask her first）。选项 A 准确概括了“先过问同伴想法与安排”的意图，故选 A。",
+          "start": 196.99,
+          "answerSentenceIndices": [
+            38
+          ]
+        },
+        {
+          "num": 12,
+          "stem": "What advice does the man want to get from the woman?",
+          "options": [
+            "How to fit into the bigger picture.",
+            "How to get on with colleagues.",
+            "How to create a solid first impression.",
+            "How to succeed in a new job."
+          ],
+          "stemZh": "男士希望从女士那里获得哪方面的建议？",
+          "optionsZh": [
+            "如何融入企业宏观大局。",
+            "如何与职场同事融洽相处。",
+            "如何树立良好的第一印象。",
+            "如何在新工作中立足并取得成功。"
+          ],
+          "answer": "D",
+          "analysis": "对话开篇男士便阐明请教目的，直奔主题询问在新岗位上如何取得成功（being successful at a new job）。选项 D 运用动词 succeed 替换名词短语 being successful，句意完全对应。",
+          "start": 323.23,
+          "answerSentenceIndices": [
+            45,
+            46
+          ]
+        },
+        {
+          "num": 13,
+          "stem": "What does the woman say is the most important thing for the man to do at first?",
+          "options": [
+            "Get familiar with all the details of his job description.",
+            "Learn about the relations within the organization.",
+            "Recognize his own limitations and weaknesses.",
+            "Understand his role from various perspectives."
+          ],
+          "stemZh": "女士指出男士初入职场最关键的事情是什么？",
+          "optionsZh": [
+            "熟记岗位职责说明书的所有细节。",
+            "摸清组织内部复杂的人际关系。",
+            "认清自身的局限性与薄弱环节。",
+            "从多重视角全面理解自身岗位角色。"
+          ],
+          "answer": "D",
+          "analysis": "女士针对职场起步阶段提出了核心建议，强调重中之重是从多重维度审视自己的角色定位（understand your role from multiple perspectives）。选项 D 巧妙将 multiple perspectives 替换为 various perspectives，为正确答案。A项与女士所言“工作不仅限于岗位说明书”恰好相反。",
+          "start": 342.99,
+          "answerSentenceIndices": [
+            53
+          ]
+        },
+        {
+          "num": 14,
+          "stem": "What does the man say he is feeling a bit uneasy about?",
+          "options": [
+            "Learning history.",
+            "Meeting his boss.",
+            "Creating reports for other departments to use.",
+            "Leaving his coworkers in the present company."
+          ],
+          "stemZh": "男士坦言自己对哪件事感到有些忐忑不安？",
+          "optionsZh": [
+            "了解公司历史。",
+            "拜见直属上司。",
+            "编写供其他部门使用的报告。",
+            "告别现任公司的同事。"
+          ],
+          "answer": "B",
+          "analysis": "男士在对话后半段吐露了内心的顾虑，表示自己对于“会见老板”（meeting my boss）感到有些焦虑和不安（feeling a bit uneasy）。选项 B 是男士原话心理状态的直接映射。",
+          "start": 364.75,
+          "answerSentenceIndices": [
+            64
+          ]
+        },
+        {
+          "num": 15,
+          "stem": "What does the woman suggest the man do to gain insight about the running of the business?",
+          "options": [
+            "Get to know the decision-makers.",
+            "Acquire decision-making authority.",
+            "Promote its products and services.",
+            "Observe its overall management."
+          ],
+          "stemZh": "女士建议男士如何做以洞悉企业的整体商业运作？",
+          "optionsZh": [
+            "主动结识拥有决策权的人士。",
+            "积极争取业务决策权。",
+            "深入推广公司的产品与服务。",
+            "悉心观摩企业的宏观管理流程。"
+          ],
+          "answer": "A",
+          "analysis": "女士在支招时特别指出，若想摸清公司业务运作机制，至关重要的一步是结识握有决策权的关键人物（people who have decision-making authority）。选项 A 将该短语凝练改写为 decision-makers，准确传递了核心建议。",
+          "start": 385.63,
+          "answerSentenceIndices": [
+            66
+          ]
+        }
+      ],
+      "sentences": [
+        {
+          "en": "Section B",
+          "cn": "B节",
+          "start": 0.43,
+          "end": 1.28
+        },
+        {
+          "en": "Directions: In this section, you will hear two long conversations.",
+          "cn": "考试说明：本节你将听到两段长对话。",
+          "start": 1.95,
+          "end": 7.2
+        },
+        {
+          "en": "At the end of each conversation, you will hear four questions.",
+          "cn": "每段对话结束后会设置四道问题。",
+          "start": 7.47,
+          "end": 11.52
+        },
+        {
+          "en": "Both the conversation and the questions will be spoken only once.",
+          "cn": "对话内容与所有问题均只读一遍。",
+          "start": 11.87,
+          "end": 16.4
+        },
+        {
+          "en": "After you hear a question, you must choose the best answer from the four choices marked A), B), C) and D).",
+          "cn": "听到问题后，请从A、B、C、D四个选项中选出最佳答案。",
+          "start": 16.83,
+          "end": 25.36
+        },
+        {
+          "en": "Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.",
+          "cn": "随后在答题纸1上对应选项字母的中间划一条横线。",
+          "start": 25.63,
+          "end": 31.44
+        },
+        {
+          "en": "Conversation One",
+          "cn": "对话一",
+          "start": 32.19,
+          "end": 33.52
+        },
+        {
+          "en": "Hey Mike, what do you think of the museum you visited today?",
+          "cn": "迈克，你今天去的博物馆感觉怎么样？",
+          "start": 34.27,
+          "end": 37.76
+        },
+        {
+          "en": "Hey Sue, the museum is great, very interesting.",
+          "cn": "苏，博物馆特别棒，内容很有意思。",
+          "start": 37.95,
+          "end": 41.84
+        },
+        {
+          "en": "They have loads of stuff there on display.",
+          "cn": "馆内展出了大量展品。",
+          "start": 41.95,
+          "end": 44.56
+        },
+        {
+          "en": "The primitive tools early humans used tell a lot about their life, but my favorite is the coin collection.",
+          "cn": "远古人类使用的原始工具能让我们了解他们的生活，但我最喜欢钱币收藏展区。",
+          "start": 44.83,
+          "end": 51.84
+        },
+        {
+          "en": "They have some coins that are over 2,000 years old.",
+          "cn": "馆里收藏了两千多年前的古钱币。",
+          "start": 51.95,
+          "end": 55.28
+        },
+        {
+          "en": "That sounds cool.",
+          "cn": "听起来很不错。",
+          "start": 55.55,
+          "end": 56.64
+        },
+        {
+          "en": "Yeah.",
+          "cn": "确实。",
+          "start": 56.91,
+          "end": 57.36
+        },
+        {
+          "en": "What did you do today?",
+          "cn": "你今天去哪玩了？",
+          "start": 57.47,
+          "end": 58.88
+        },
+        {
+          "en": "Kathy and I just wandered through the old city center.",
+          "cn": "我和凯西在老城区随便逛了逛。",
+          "start": 59.07,
+          "end": 62.56
+        },
+        {
+          "en": "The streets are narrow but beautiful, with plenty of charm.",
+          "cn": "街道虽窄，但风景优美，充满复古韵味。",
+          "start": 62.67,
+          "end": 66.48
+        },
+        {
+          "en": "We saw the Trevi Fountain, which is in all the guidebooks.",
+          "cn": "我们去看了所有旅游攻略都会推荐的特莱维喷泉。",
+          "start": 66.51,
+          "end": 69.84
+        },
+        {
+          "en": "How do you like it?",
+          "cn": "你觉得喷泉怎么样？",
+          "start": 70.03,
+          "end": 70.96000000000001
+        },
+        {
+          "en": "It's very pretty, but it was overcrowded with tourists.",
+          "cn": "景色很美，但挤满了游客。",
+          "start": 71.47,
+          "end": 75.28
+        },
+        {
+          "en": "Yeah, well, it's crowded everywhere.",
+          "cn": "是啊，到处人都很多。",
+          "start": 75.63,
+          "end": 78.16
+        },
+        {
+          "en": "It is August after all, the busiest month of the year.",
+          "cn": "毕竟现在是八月，一年中旅游旺季。",
+          "start": 78.19,
+          "end": 81.6
+        },
+        {
+          "en": "Yes, it's like the whole world is here on holiday, including us.",
+          "cn": "没错，仿佛全世界的人都来这边度假了，我们也不例外。",
+          "start": 81.95,
+          "end": 85.92
+        },
+        {
+          "en": "What will you do tomorrow?",
+          "cn": "你明天打算去哪？",
+          "start": 86.03,
+          "end": 87.44
+        },
+        {
+          "en": "I haven't decided yet.",
+          "cn": "我还没确定。",
+          "start": 87.78999999999999,
+          "end": 89.6
+        },
+        {
+          "en": "I was thinking of doing what you did today, wandering the old streets and taking pictures.",
+          "cn": "我想像你今天一样，逛老街拍照。",
+          "start": 89.71000000000001,
+          "end": 95.2
+        },
+        {
+          "en": "I was also thinking of visiting the square with the Spanish steps.",
+          "cn": "我还想去有西班牙阶梯的那个广场。",
+          "start": 95.31,
+          "end": 99.03999999999999
+        },
+        {
+          "en": "What is that?",
+          "cn": "那是什么地方？",
+          "start": 99.22999999999999,
+          "end": 100
+        },
+        {
+          "en": "I haven't heard of it.",
+          "cn": "我从没听说过。",
+          "start": 100.03,
+          "end": 101.28
+        },
+        {
+          "en": "It's a square where, on one side, there are some very wide steps with flowers that go up to a church.",
+          "cn": "那是一处广场，一侧有宽阔的阶梯，阶梯两侧摆满鲜花，一直通向一座教堂。",
+          "start": 101.39,
+          "end": 108.32
+        },
+        {
+          "en": "It's also in all the tourist guidebooks.",
+          "cn": "所有旅游攻略里都有这个景点。",
+          "start": 108.43,
+          "end": 110.96000000000001
+        },
+        {
+          "en": "It's very famous and pretty.",
+          "cn": "名气很大，风景十分漂亮。",
+          "start": 110.99000000000001,
+          "end": 112.96000000000001
+        },
+        {
+          "en": "I was also thinking of seeing that tomorrow.",
+          "cn": "我明天也想去那里看看。",
+          "start": 113.07,
+          "end": 115.36
+        },
+        {
+          "en": "It sounds very nice.",
+          "cn": "听着很不错。",
+          "start": 115.55,
+          "end": 116.88
+        },
+        {
+          "en": "Do you mind if Kathy and I join you tomorrow?",
+          "cn": "我和凯西明天跟你一起去方便吗？",
+          "start": 116.99000000000001,
+          "end": 119.6
+        },
+        {
+          "en": "Not at all.",
+          "cn": "完全没问题。",
+          "start": 119.71000000000001,
+          "end": 120.64
+        },
+        {
+          "en": "I spent the whole day today pretty much alone.",
+          "cn": "我今天一整天都是独自游玩。",
+          "start": 120.67,
+          "end": 123.52
+        },
+        {
+          "en": "Doing tourist stuff with others would be a welcome change.",
+          "cn": "有人结伴游览会好很多。",
+          "start": 123.63,
+          "end": 126.88
+        },
+        {
+          "en": "Let me ask her first, but I'm sure she'll be up for it.",
+          "cn": "我先问下凯西，她肯定愿意一起去。",
+          "start": 126.91,
+          "end": 130.56
+        },
+        {
+          "en": "Questions 8 to 11 are based on the conversation you have just heard.",
+          "cn": "第8至11小题基于刚才听到的这段对话。",
+          "start": 131.31,
+          "end": 136.4
+        },
+        {
+          "en": "Question 8: What exhibit does the man like best in the museum he visited?",
+          "cn": "问题8：男士在参观的博物馆里最喜欢哪个展区？",
+          "start": 136.59,
+          "end": 144.24
+        },
+        {
+          "en": "Question 9: What does the woman say about the old city centre?",
+          "cn": "问题9：女士如何描述老城区？",
+          "start": 157.15,
+          "end": 162.64
+        },
+        {
+          "en": "Question 10: What does the man say about the square with the Spanish steps?",
+          "cn": "问题10：男士介绍了西班牙阶梯广场的哪些信息？",
+          "start": 176.75,
+          "end": 184.08
+        },
+        {
+          "en": "Question 11: What does the woman say she is going to do first?",
+          "cn": "问题11：女士说她第一件事要做什么？",
+          "start": 196.99,
+          "end": 202.48
+        },
+        {
+          "en": "Conversation Two",
+          "cn": "对话二",
+          "start": 216.75,
+          "end": 218.16
+        },
+        {
+          "en": "Can you give me advice about being successful at a new job?",
+          "cn": "下周我就要入职新工作了，你能给我一些职场顺利立足的建议吗？",
+          "start": 219.15,
+          "end": 222.96
+        },
+        {
+          "en": "I start mine next week.",
+          "cn": "我下周正式上岗。",
+          "start": 222.99,
+          "end": 224.48
+        },
+        {
+          "en": "Sure.",
+          "cn": "当然可以。",
+          "start": 225.07,
+          "end": 225.6
+        },
+        {
+          "en": "It's important not to undermine the significance of the first few days of your job,",
+          "cn": "千万不要忽视入职前几天的重要性，",
+          "start": 225.63,
+          "end": 230.64
+        },
+        {
+          "en": "since this is the best time to create a solid first impression.",
+          "cn": "这是给同事和领导留下良好第一印象的最佳时机。",
+          "start": 230.75,
+          "end": 234.8
+        },
+        {
+          "en": "That's a good point.",
+          "cn": "说得很有道理。",
+          "start": 234.99,
+          "end": 236.16
+        },
+        {
+          "en": "I'll need to collaborate with my co-workers, and I'm very aware of just how important others are for my success at work.",
+          "cn": "我需要和同事配合协作，我很清楚同事对我职场发展至关重要。",
+          "start": 236.27,
+          "end": 243.52
+        },
+        {
+          "en": "It's also important to understand your role thoroughly to gain a comprehensive picture of your job.",
+          "cn": "同时要彻底吃透自己的岗位职责，全面了解本职工作。",
+          "start": 243.71,
+          "end": 249.92
+        },
+        {
+          "en": "The most important thing for you to do at first is to understand your role from multiple perspectives.",
+          "cn": "入职初期最重要的一件事，就是从多个角度认清自己的岗位定位。",
+          "start": 250.19,
+          "end": 256.32
+        },
+        {
+          "en": "Why is that?",
+          "cn": "为什么要这么做？",
+          "start": 256.83,
+          "end": 257.52
+        },
+        {
+          "en": "Well, what you do at work is not just limited to your job description.",
+          "cn": "你的工作内容并不局限于岗位说明书上写的职责。",
+          "start": 258.03,
+          "end": 262.16
+        },
+        {
+          "en": "You need to consider how your work relates to other people within the organization.",
+          "cn": "你要明白自己的工作会对接公司里哪些同事。",
+          "start": 262.35,
+          "end": 266.88
+        },
+        {
+          "en": "Oh, right.",
+          "cn": "有道理。",
+          "start": 267.31,
+          "end": 268.24
+        },
+        {
+          "en": "So, for example, certain reports that I create at the end of the month may be used by a team in another department.",
+          "cn": "举个例子，我每月月底整理的报表，其他部门的团队会拿来使用。",
+          "start": 268.43,
+          "end": 275.76
+        },
+        {
+          "en": "That's right.",
+          "cn": "没错。",
+          "start": 276.19,
+          "end": 276.88
+        },
+        {
+          "en": "And in that respect, it's also important to learn about the business to see the big picture.",
+          "cn": "正因如此，你还要熟悉公司整体业务，建立全局思维。",
+          "start": 276.90999999999997,
+          "end": 282.4
+        },
+        {
+          "en": "You mean like knowing about the history of the company?",
+          "cn": "你的意思是要了解公司发展史吗？",
+          "start": 282.75,
+          "end": 285.76
+        },
+        {
+          "en": "Kind of, but more like knowing the details of the products and services that the company exists to deliver.",
+          "cn": "算是一部分，但更核心的是弄懂公司主营产品与服务的全部细节。",
+          "start": 286.27,
+          "end": 292.96
+        },
+        {
+          "en": "Learning about the business will give you a chance to understand how your role fits into the bigger picture.",
+          "cn": "熟悉整体业务，你才能明白自己的岗位在整个业务链条中起到什么作用。",
+          "start": 293.23,
+          "end": 299.2
+        },
+        {
+          "en": "OK. I'm feeling a bit uneasy about meeting my boss as well.",
+          "cn": "明白了。另外，一想到要见直属领导，我还有点紧张。",
+          "start": 299.55,
+          "end": 303.76
+        },
+        {
+          "en": "That's to be expected.",
+          "cn": "这种心情很正常。",
+          "start": 304.27,
+          "end": 305.6
+        },
+        {
+          "en": "However, it's crucial that you get to know the people who have decision-making authority to gain insight regarding how the business is run and decisions are made.",
+          "cn": "但你一定要主动熟悉拥有决策权的管理层，了解公司运营模式与决策流程。",
+          "start": 305.63,
+          "end": 314.96
+        },
+        {
+          "en": "Great advice. Thanks.",
+          "cn": "建议太有用了，谢谢你。",
+          "start": 315.55,
+          "end": 317.36
+        },
+        {
+          "en": "Questions 12 to 15 are based on the conversation you have just heard.",
+          "cn": "基于刚才听到的这段对话回答第12至15小题。",
+          "start": 317.95,
+          "end": 322.88
+        },
+        {
+          "en": "Question 12: What advice does the man want to get from the woman?",
+          "cn": "问题12：男士想向女士求取哪方面的建议？",
+          "start": 323.23,
+          "end": 342.08
+        },
+        {
+          "en": "Question 13: What does the woman say is the most important thing for the man to do at first?",
+          "cn": "问题13：女士称男士入职初期最重要的事是什么？",
+          "start": 342.99,
+          "end": 349.84000000000003
+        },
+        {
+          "en": "Question 14: What does the man say he is feeling a bit uneasy about?",
+          "cn": "问题14：男士表示自己对什么事感到忐忑不安？",
+          "start": 364.75,
+          "end": 370.8
+        },
+        {
+          "en": "Question 15: What does the woman suggest the man do to gain insight about the running of the business?",
+          "cn": "问题15：女士建议男士做什么，才能了解公司运营模式？",
+          "start": 385.63,
+          "end": 400.56
+        }
+      ],
+      "questionCount": 8,
+      "audioPath": "/static/cet4/cet4_2026_06_set1_long_dialogue.m4a"
+    }
+  ]
+}

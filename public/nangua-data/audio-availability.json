@@ -1,391 +1,392 @@
 {
-  "cet6-2026-June-s2": [
-    "cet6-conversation-202606-s2",
-    "cet6-passage-202606-s2",
-    "cet6-lecture-202606-s2"
-  ],
-  "cet6-2026-June-s1": [
-    "cet6-conversation-202606-s1",
-    "cet6-passage-202606-s1",
-    "cet6-lecture-202606-s1"
-  ],
-  "cet6-2025-December-s2": [
-    "cet6-passage-202512-s2",
-    "cet6-lecture-202512-s2",
-    "cet6-conversation-202512-s2"
-  ],
-  "cet6-2025-December-s1": [
-    "cet6-passage-202512-s1",
-    "cet6-lecture-202512-s1",
-    "cet6-conversation-202512-s1"
-  ],
-  "cet6-2025-June-s2": [
-    "cet6-passage-202506-s2",
-    "cet6-lecture-202506-s2",
-    "cet6-conversation-202506-s2"
-  ],
-  "cet6-2025-June-s1": [
-    "cet6-passage-202506-s1",
-    "cet6-lecture-202506-s1",
-    "cet6-conversation-202506-s1"
-  ],
-  "cet6-2024-December-s2": [
-    "cet6-passage-202412-s2",
-    "cet6-lecture-202412-s2",
-    "cet6-conversation-202412-s2"
-  ],
-  "cet6-2024-December-s1": [
-    "cet6-passage-202412-s1",
-    "cet6-lecture-202412-s1",
-    "cet6-conversation-202412-s1"
-  ],
-  "cet6-2024-June-s2": [
-    "cet6-passage-202406-s2",
-    "cet6-lecture-202406-s2",
-    "cet6-conversation-202406-s2"
-  ],
-  "cet6-2024-June-s1": [
-    "cet6-passage-202406-s1",
-    "cet6-lecture-202406-s1",
-    "cet6-conversation-202406-s1"
-  ],
-  "cet6-2023-December-s2": [
-    "cet6-passage-202312-s2",
-    "cet6-lecture-202312-s2",
-    "cet6-conversation-202312-s2"
-  ],
-  "cet6-2023-December-s1": [
-    "cet6-passage-202312-s1",
-    "cet6-lecture-202312-s1",
-    "cet6-conversation-202312-s1"
-  ],
-  "cet6-2023-June-s2": [
-    "cet6-passage-202306-s2",
-    "cet6-lecture-202306-s2",
-    "cet6-conversation-202306-s2"
-  ],
-  "cet6-2023-June-s1": [
-    "cet6-passage-202306-s1",
-    "cet6-lecture-202306-s1",
-    "cet6-conversation-202306-s1"
-  ],
-  "cet6-2022-December-s2": [
-    "cet6-passage-202212-s2",
-    "cet6-lecture-202212-s2",
-    "cet6-conversation-202212-s2"
-  ],
-  "cet6-2022-December-s1": [
-    "cet6-passage-202212-s1",
-    "cet6-lecture-202212-s1",
-    "cet6-conversation-202212-s1"
-  ],
-  "cet6-2022-June-s1": [
-    "cet6-passage-202206-s1",
-    "cet6-lecture-202206-s1",
-    "cet6-conversation-202206-s1"
-  ],
-  "cet6-2021-December-s2": [
-    "cet6-passage-202112-s2",
-    "cet6-lecture-202112-s2",
-    "cet6-conversation-202112-s2"
-  ],
-  "cet6-2021-December-s1": [
-    "cet6-passage-202112-s1",
-    "cet6-lecture-202112-s1",
-    "cet6-conversation-202112-s1"
-  ],
-  "cet6-2021-June-s2": [
-    "cet6-passage-202106-s2",
-    "cet6-lecture-202106-s2",
-    "cet6-conversation-202106-s2"
-  ],
-  "cet6-2021-June-s1": [
-    "cet6-passage-202106-s1",
-    "cet6-lecture-202106-s1",
-    "cet6-conversation-202106-s1"
-  ],
-  "cet6-2020-December-s2": [
-    "cet6-passage-202012-s2",
-    "cet6-lecture-202012-s2",
-    "cet6-conversation-202012-s2"
-  ],
-  "cet6-2020-December-s1": [
-    "cet6-passage-202012-s1",
-    "cet6-lecture-202012-s1",
-    "cet6-conversation-202012-s1"
-  ],
-  "cet6-2019-December-s2": [
-    "cet6-passage-201912-s2",
-    "cet6-lecture-201912-s2",
-    "cet6-conversation-201912-s2"
-  ],
-  "cet6-2019-December-s1": [
-    "cet6-passage-201912-s1",
-    "cet6-lecture-201912-s1",
-    "cet6-conversation-201912-s1"
-  ],
-  "cet6-2019-June-s2": [
-    "cet6-passage-201906-s2",
-    "cet6-lecture-201906-s2",
-    "cet6-conversation-201906-s2"
-  ],
-  "cet6-2019-June-s1": [
-    "cet6-passage-201906-s1",
-    "cet6-lecture-201906-s1",
-    "cet6-conversation-201906-s1"
-  ],
-  "cet6-2018-December-s2": [
-    "cet6-passage-201812-s2",
-    "cet6-lecture-201812-s2",
-    "cet6-conversation-201812-s2"
-  ],
-  "cet6-2018-December-s1": [
-    "cet6-passage-201812-s1",
-    "cet6-lecture-201812-s1",
-    "cet6-conversation-201812-s1"
-  ],
-  "cet6-2018-June-s2": [
-    "cet6-passage-201806-s2",
-    "cet6-lecture-201806-s2",
-    "cet6-conversation-201806-s2"
-  ],
-  "cet6-2018-June-s1": [
-    "cet6-passage-201806-s1",
-    "cet6-lecture-201806-s1",
-    "cet6-conversation-201806-s1"
-  ],
-  "cet6-2017-December-s2": [
-    "cet6-passage-201712-s2",
-    "cet6-lecture-201712-s2",
-    "cet6-conversation-201712-s2"
-  ],
-  "cet6-2017-December-s1": [
-    "cet6-passage-201712-s1",
-    "cet6-lecture-201712-s1",
-    "cet6-conversation-201712-s1"
-  ],
-  "cet6-2017-June-s2": [
-    "cet6-passage-201706-s2",
-    "cet6-lecture-201706-s2",
-    "cet6-conversation-201706-s2"
-  ],
-  "cet6-2017-June-s1": [
-    "cet6-passage-201706-s1",
-    "cet6-lecture-201706-s1",
-    "cet6-conversation-201706-s1"
-  ],
-  "cet6-2016-December-s2": [
-    "cet6-passage-201612-s2",
-    "cet6-lecture-201612-s2",
-    "cet6-conversation-201612-s2"
-  ],
-  "cet6-2016-December-s1": [
-    "cet6-passage-201612-s1",
-    "cet6-lecture-201612-s1",
-    "cet6-conversation-201612-s1"
-  ],
-  "cet6-2016-June-s2": [
-    "cet6-passage-201606-s2",
-    "cet6-lecture-201606-s2",
-    "cet6-conversation-201606-s2"
-  ],
-  "cet6-2016-June-s1": [
-    "cet6-passage-201606-s1",
-    "cet6-lecture-201606-s1",
-    "cet6-conversation-201606-s1"
-  ],
-  "cet4-2026-June-s2": [
-    "cet4-passage-202606-s2",
-    "cet4-news-202606-s2",
-    "cet4-conversation-202606-s2"
-  ],
-  "cet4-2026-June-s1": [
-    "cet4-passage-202606-s1",
-    "cet4-conversation-202606-s1"
-  ],
-  "cet4-2025-December-s2": [
-    "cet4-passage-202512-s2",
-    "cet4-news-202512-s2",
-    "cet4-conversation-202512-s2"
-  ],
-  "cet4-2025-December-s1": [
-    "cet4-passage-202512-s1",
-    "cet4-news-202512-s1",
-    "cet4-conversation-202512-s1"
-  ],
-  "cet4-2025-June-s2": [
-    "cet4-passage-202506-s2",
-    "cet4-news-202506-s2",
-    "cet4-conversation-202506-s2"
-  ],
-  "cet4-2025-June-s1": [
-    "cet4-passage-202506-s1",
-    "cet4-news-202506-s1",
-    "cet4-conversation-202506-s1"
-  ],
-  "cet4-2024-December-s2": [
-    "cet4-passage-202412-s2",
-    "cet4-news-202412-s2",
-    "cet4-conversation-202412-s2"
-  ],
-  "cet4-2024-December-s1": [
-    "cet4-passage-202412-s1",
-    "cet4-news-202412-s1",
-    "cet4-conversation-202412-s1"
-  ],
-  "cet4-2024-June-s2": [
-    "cet4-passage-202406-s2",
-    "cet4-news-202406-s2",
-    "cet4-conversation-202406-s2"
-  ],
-  "cet4-2024-June-s1": [
-    "cet4-passage-202406-s1",
-    "cet4-news-202406-s1",
-    "cet4-conversation-202406-s1"
-  ],
-  "cet4-2023-December-s2": [
-    "cet4-passage-202312-s2",
-    "cet4-news-202312-s2",
-    "cet4-conversation-202312-s2"
-  ],
-  "cet4-2023-December-s1": [
-    "cet4-passage-202312-s1",
-    "cet4-news-202312-s1",
-    "cet4-conversation-202312-s1"
-  ],
-  "cet4-2023-June-s2": [
-    "cet4-passage-202306-s2",
-    "cet4-news-202306-s2",
-    "cet4-conversation-202306-s2"
-  ],
-  "cet4-2023-June-s1": [
-    "cet4-passage-202306-s1",
-    "cet4-news-202306-s1",
-    "cet4-conversation-202306-s1"
-  ],
-  "cet4-2022-December-s2": [
-    "cet4-passage-202212-s2",
-    "cet4-news-202212-s2",
-    "cet4-conversation-202212-s2"
-  ],
-  "cet4-2022-December-s1": [
-    "cet4-passage-202212-s1",
-    "cet4-news-202212-s1",
-    "cet4-conversation-202212-s1"
-  ],
-  "cet4-2021-December-s2": [
-    "cet4-passage-202112-s2",
-    "cet4-news-202112-s2",
-    "cet4-conversation-202112-s2"
-  ],
-  "cet4-2021-December-s1": [
-    "cet4-passage-202112-s1",
-    "cet4-news-202112-s1",
-    "cet4-conversation-202112-s1"
-  ],
-  "cet4-2021-June-s2": [
-    "cet4-passage-202106-s2",
-    "cet4-news-202106-s2",
-    "cet4-conversation-202106-s2"
-  ],
-  "cet4-2021-June-s1": [
-    "cet4-passage-202106-s1",
-    "cet4-news-202106-s1",
-    "cet4-conversation-202106-s1"
-  ],
-  "cet4-2020-December-s2": [
-    "cet4-passage-202012-s2",
-    "cet4-news-202012-s2",
-    "cet4-conversation-202012-s2"
-  ],
-  "cet4-2020-December-s1": [
-    "cet4-passage-202012-s1",
-    "cet4-news-202012-s1",
-    "cet4-conversation-202012-s1"
-  ],
-  "cet4-2019-December-s2": [
-    "cet4-passage-201912-s2",
-    "cet4-news-201912-s2",
-    "cet4-conversation-201912-s2"
-  ],
-  "cet4-2019-December-s1": [
-    "cet4-passage-201912-s1",
-    "cet4-news-201912-s1",
-    "cet4-conversation-201912-s1"
-  ],
-  "cet4-2019-June-s2": [
-    "cet4-passage-201906-s2",
-    "cet4-news-201906-s2",
-    "cet4-conversation-201906-s2"
-  ],
-  "cet4-2019-June-s1": [
-    "cet4-passage-201906-s1",
-    "cet4-news-201906-s1",
-    "cet4-conversation-201906-s1"
-  ],
-  "cet4-2018-December-s2": [
-    "cet4-passage-201812-s2",
-    "cet4-news-201812-s2",
-    "cet4-conversation-201812-s2"
-  ],
-  "cet4-2018-December-s1": [
-    "cet4-passage-201812-s1",
-    "cet4-news-201812-s1",
-    "cet4-conversation-201812-s1"
-  ],
-  "cet4-2018-June-s2": [
-    "cet4-passage-201806-s2",
-    "cet4-news-201806-s2",
-    "cet4-conversation-201806-s2"
-  ],
-  "cet4-2018-June-s1": [
-    "cet4-passage-201806-s1",
-    "cet4-news-201806-s1",
-    "cet4-conversation-201806-s1"
-  ],
-  "cet4-2017-December-s2": [
-    "cet4-passage-201712-s2",
-    "cet4-news-201712-s2",
-    "cet4-conversation-201712-s2"
-  ],
-  "cet4-2017-December-s1": [
-    "cet4-passage-201712-s1",
-    "cet4-news-201712-s1",
-    "cet4-conversation-201712-s1"
-  ],
-  "cet4-2017-June-s2": [
-    "cet4-passage-201706-s2",
-    "cet4-news-201706-s2",
-    "cet4-conversation-201706-s2"
-  ],
-  "cet4-2017-June-s1": [
-    "cet4-passage-201706-s1",
-    "cet4-news-201706-s1",
-    "cet4-conversation-201706-s1"
-  ],
-  "cet4-2016-December-s2": [
-    "cet4-passage-201612-s2",
-    "cet4-news-201612-s2",
-    "cet4-conversation-201612-s2"
-  ],
-  "cet4-2016-December-s1": [
-    "cet4-passage-201612-s1",
-    "cet4-news-201612-s1",
-    "cet4-conversation-201612-s1"
-  ],
-  "cet4-2016-June-s3": [
-    "cet4-passage-201606-s3",
-    "cet4-news-201606-s3",
-    "cet4-conversation-201606-s3"
-  ],
-  "cet4-2016-June-s2": [
-    "cet4-passage-201606-s2",
-    "cet4-news-201606-s2",
-    "cet4-conversation-201606-s2"
-  ],
-  "cet4-2016-June-s1": [
-    "cet4-passage-201606-s1",
-    "cet4-news-201606-s1",
-    "cet4-conversation-201606-s1"
-  ]
+  "cet4-2016-December-s1": {
+    "cet4-passage-201612-s1": true,
+    "cet4-news-201612-s1": true,
+    "cet4-conversation-201612-s1": true
+  },
+  "cet4-2016-December-s2": {
+    "cet4-passage-201612-s2": true,
+    "cet4-news-201612-s2": true,
+    "cet4-conversation-201612-s2": true
+  },
+  "cet4-2016-June-s1": {
+    "cet4-passage-201606-s1": true,
+    "cet4-news-201606-s1": true,
+    "cet4-conversation-201606-s1": true
+  },
+  "cet4-2016-June-s2": {
+    "cet4-passage-201606-s2": true,
+    "cet4-news-201606-s2": true,
+    "cet4-conversation-201606-s2": true
+  },
+  "cet4-2016-June-s3": {
+    "cet4-passage-201606-s3": true,
+    "cet4-news-201606-s3": true,
+    "cet4-conversation-201606-s3": true
+  },
+  "cet4-2017-December-s1": {
+    "cet4-passage-201712-s1": true,
+    "cet4-news-201712-s1": true,
+    "cet4-conversation-201712-s1": true
+  },
+  "cet4-2017-December-s2": {
+    "cet4-passage-201712-s2": true,
+    "cet4-news-201712-s2": true,
+    "cet4-conversation-201712-s2": true
+  },
+  "cet4-2017-June-s1": {
+    "cet4-passage-201706-s1": true,
+    "cet4-news-201706-s1": true,
+    "cet4-conversation-201706-s1": true
+  },
+  "cet4-2017-June-s2": {
+    "cet4-passage-201706-s2": true,
+    "cet4-news-201706-s2": true,
+    "cet4-conversation-201706-s2": true
+  },
+  "cet4-2018-December-s1": {
+    "cet4-passage-201812-s1": true,
+    "cet4-news-201812-s1": true,
+    "cet4-conversation-201812-s1": true
+  },
+  "cet4-2018-December-s2": {
+    "cet4-passage-201812-s2": true,
+    "cet4-news-201812-s2": true,
+    "cet4-conversation-201812-s2": true
+  },
+  "cet4-2018-June-s1": {
+    "cet4-passage-201806-s1": true,
+    "cet4-news-201806-s1": true,
+    "cet4-conversation-201806-s1": true
+  },
+  "cet4-2018-June-s2": {
+    "cet4-passage-201806-s2": true,
+    "cet4-news-201806-s2": true,
+    "cet4-conversation-201806-s2": true
+  },
+  "cet4-2019-December-s1": {
+    "cet4-passage-201912-s1": true,
+    "cet4-news-201912-s1": true,
+    "cet4-conversation-201912-s1": true
+  },
+  "cet4-2019-December-s2": {
+    "cet4-passage-201912-s2": true,
+    "cet4-news-201912-s2": true,
+    "cet4-conversation-201912-s2": true
+  },
+  "cet4-2019-June-s1": {
+    "cet4-passage-201906-s1": true,
+    "cet4-news-201906-s1": true,
+    "cet4-conversation-201906-s1": true
+  },
+  "cet4-2019-June-s2": {
+    "cet4-passage-201906-s2": true,
+    "cet4-news-201906-s2": true,
+    "cet4-conversation-201906-s2": true
+  },
+  "cet4-2020-December-s1": {
+    "cet4-passage-202012-s1": true,
+    "cet4-news-202012-s1": true,
+    "cet4-conversation-202012-s1": true
+  },
+  "cet4-2020-December-s2": {
+    "cet4-passage-202012-s2": true,
+    "cet4-news-202012-s2": true,
+    "cet4-conversation-202012-s2": true
+  },
+  "cet4-2021-December-s1": {
+    "cet4-passage-202112-s1": true,
+    "cet4-news-202112-s1": true,
+    "cet4-conversation-202112-s1": true
+  },
+  "cet4-2021-December-s2": {
+    "cet4-passage-202112-s2": true,
+    "cet4-news-202112-s2": true,
+    "cet4-conversation-202112-s2": true
+  },
+  "cet4-2021-June-s1": {
+    "cet4-passage-202106-s1": true,
+    "cet4-news-202106-s1": true,
+    "cet4-conversation-202106-s1": true
+  },
+  "cet4-2021-June-s2": {
+    "cet4-passage-202106-s2": true,
+    "cet4-news-202106-s2": true,
+    "cet4-conversation-202106-s2": true
+  },
+  "cet4-2022-December-s1": {
+    "cet4-passage-202212-s1": true,
+    "cet4-news-202212-s1": true,
+    "cet4-conversation-202212-s1": true
+  },
+  "cet4-2022-December-s2": {
+    "cet4-passage-202212-s2": true,
+    "cet4-news-202212-s2": true,
+    "cet4-conversation-202212-s2": true
+  },
+  "cet4-2023-December-s1": {
+    "cet4-passage-202312-s1": true,
+    "cet4-news-202312-s1": true,
+    "cet4-conversation-202312-s1": true
+  },
+  "cet4-2023-December-s2": {
+    "cet4-passage-202312-s2": true,
+    "cet4-news-202312-s2": true,
+    "cet4-conversation-202312-s2": true
+  },
+  "cet4-2023-June-s1": {
+    "cet4-passage-202306-s1": true,
+    "cet4-news-202306-s1": true,
+    "cet4-conversation-202306-s1": true
+  },
+  "cet4-2023-June-s2": {
+    "cet4-passage-202306-s2": true,
+    "cet4-news-202306-s2": true,
+    "cet4-conversation-202306-s2": true
+  },
+  "cet4-2024-December-s1": {
+    "cet4-passage-202412-s1": true,
+    "cet4-news-202412-s1": true,
+    "cet4-conversation-202412-s1": true
+  },
+  "cet4-2024-December-s2": {
+    "cet4-passage-202412-s2": true,
+    "cet4-news-202412-s2": true,
+    "cet4-conversation-202412-s2": true
+  },
+  "cet4-2024-June-s1": {
+    "cet4-passage-202406-s1": true,
+    "cet4-news-202406-s1": true,
+    "cet4-conversation-202406-s1": true
+  },
+  "cet4-2024-June-s2": {
+    "cet4-passage-202406-s2": true,
+    "cet4-news-202406-s2": true,
+    "cet4-conversation-202406-s2": true
+  },
+  "cet4-2025-December-s1": {
+    "cet4-passage-202512-s1": true,
+    "cet4-news-202512-s1": true,
+    "cet4-conversation-202512-s1": true
+  },
+  "cet4-2025-December-s2": {
+    "cet4-passage-202512-s2": true,
+    "cet4-news-202512-s2": true,
+    "cet4-conversation-202512-s2": true
+  },
+  "cet4-2025-June-s1": {
+    "cet4-passage-202506-s1": true,
+    "cet4-news-202506-s1": true,
+    "cet4-conversation-202506-s1": true
+  },
+  "cet4-2025-June-s2": {
+    "cet4-passage-202506-s2": true,
+    "cet4-news-202506-s2": true,
+    "cet4-conversation-202506-s2": true
+  },
+  "cet4-2026-June-s1": {
+    "cet4-passage-202606-s1": true,
+    "cet4-news-202606-s1": true,
+    "cet4-conversation-202606-s1": true
+  },
+  "cet4-2026-June-s2": {
+    "cet4-passage-202606-s2": true,
+    "cet4-news-202606-s2": true,
+    "cet4-conversation-202606-s2": true
+  },
+  "cet6-2016-December-s1": {
+    "cet6-passage-201612-s1": true,
+    "cet6-lecture-201612-s1": true,
+    "cet6-conversation-201612-s1": true
+  },
+  "cet6-2016-December-s2": {
+    "cet6-passage-201612-s2": true,
+    "cet6-lecture-201612-s2": true,
+    "cet6-conversation-201612-s2": true
+  },
+  "cet6-2016-June-s1": {
+    "cet6-passage-201606-s1": true,
+    "cet6-lecture-201606-s1": true,
+    "cet6-conversation-201606-s1": true
+  },
+  "cet6-2016-June-s2": {
+    "cet6-passage-201606-s2": true,
+    "cet6-lecture-201606-s2": true,
+    "cet6-conversation-201606-s2": true
+  },
+  "cet6-2017-December-s1": {
+    "cet6-passage-201712-s1": true,
+    "cet6-lecture-201712-s1": true,
+    "cet6-conversation-201712-s1": true
+  },
+  "cet6-2017-December-s2": {
+    "cet6-passage-201712-s2": true,
+    "cet6-lecture-201712-s2": true,
+    "cet6-conversation-201712-s2": true
+  },
+  "cet6-2017-June-s1": {
+    "cet6-passage-201706-s1": true,
+    "cet6-lecture-201706-s1": true,
+    "cet6-conversation-201706-s1": true
+  },
+  "cet6-2017-June-s2": {
+    "cet6-passage-201706-s2": true,
+    "cet6-lecture-201706-s2": true,
+    "cet6-conversation-201706-s2": true
+  },
+  "cet6-2018-December-s1": {
+    "cet6-passage-201812-s1": true,
+    "cet6-lecture-201812-s1": true,
+    "cet6-conversation-201812-s1": true
+  },
+  "cet6-2018-December-s2": {
+    "cet6-passage-201812-s2": true,
+    "cet6-lecture-201812-s2": true,
+    "cet6-conversation-201812-s2": true
+  },
+  "cet6-2018-June-s1": {
+    "cet6-passage-201806-s1": true,
+    "cet6-lecture-201806-s1": true,
+    "cet6-conversation-201806-s1": true
+  },
+  "cet6-2018-June-s2": {
+    "cet6-passage-201806-s2": true,
+    "cet6-lecture-201806-s2": true,
+    "cet6-conversation-201806-s2": true
+  },
+  "cet6-2019-December-s1": {
+    "cet6-passage-201912-s1": true,
+    "cet6-lecture-201912-s1": true,
+    "cet6-conversation-201912-s1": true
+  },
+  "cet6-2019-December-s2": {
+    "cet6-passage-201912-s2": true,
+    "cet6-lecture-201912-s2": true,
+    "cet6-conversation-201912-s2": true
+  },
+  "cet6-2019-June-s1": {
+    "cet6-passage-201906-s1": true,
+    "cet6-lecture-201906-s1": true,
+    "cet6-conversation-201906-s1": true
+  },
+  "cet6-2019-June-s2": {
+    "cet6-passage-201906-s2": true,
+    "cet6-lecture-201906-s2": true,
+    "cet6-conversation-201906-s2": true
+  },
+  "cet6-2020-December-s1": {
+    "cet6-passage-202012-s1": true,
+    "cet6-lecture-202012-s1": true,
+    "cet6-conversation-202012-s1": true
+  },
+  "cet6-2020-December-s2": {
+    "cet6-passage-202012-s2": true,
+    "cet6-lecture-202012-s2": true,
+    "cet6-conversation-202012-s2": true
+  },
+  "cet6-2021-December-s1": {
+    "cet6-passage-202112-s1": true,
+    "cet6-lecture-202112-s1": true,
+    "cet6-conversation-202112-s1": true
+  },
+  "cet6-2021-December-s2": {
+    "cet6-passage-202112-s2": true,
+    "cet6-lecture-202112-s2": true,
+    "cet6-conversation-202112-s2": true
+  },
+  "cet6-2021-June-s1": {
+    "cet6-passage-202106-s1": true,
+    "cet6-lecture-202106-s1": true,
+    "cet6-conversation-202106-s1": true
+  },
+  "cet6-2021-June-s2": {
+    "cet6-passage-202106-s2": true,
+    "cet6-lecture-202106-s2": true,
+    "cet6-conversation-202106-s2": true
+  },
+  "cet6-2022-December-s1": {
+    "cet6-passage-202212-s1": true,
+    "cet6-lecture-202212-s1": true,
+    "cet6-conversation-202212-s1": true
+  },
+  "cet6-2022-December-s2": {
+    "cet6-passage-202212-s2": true,
+    "cet6-lecture-202212-s2": true,
+    "cet6-conversation-202212-s2": true
+  },
+  "cet6-2022-June-s1": {
+    "cet6-passage-202206-s1": true,
+    "cet6-lecture-202206-s1": true,
+    "cet6-conversation-202206-s1": true
+  },
+  "cet6-2023-December-s1": {
+    "cet6-passage-202312-s1": true,
+    "cet6-lecture-202312-s1": true,
+    "cet6-conversation-202312-s1": true
+  },
+  "cet6-2023-December-s2": {
+    "cet6-passage-202312-s2": true,
+    "cet6-lecture-202312-s2": true,
+    "cet6-conversation-202312-s2": true
+  },
+  "cet6-2023-June-s1": {
+    "cet6-passage-202306-s1": true,
+    "cet6-lecture-202306-s1": true,
+    "cet6-conversation-202306-s1": true
+  },
+  "cet6-2023-June-s2": {
+    "cet6-passage-202306-s2": true,
+    "cet6-lecture-202306-s2": true,
+    "cet6-conversation-202306-s2": true
+  },
+  "cet6-2024-December-s1": {
+    "cet6-passage-202412-s1": true,
+    "cet6-lecture-202412-s1": true,
+    "cet6-conversation-202412-s1": true
+  },
+  "cet6-2024-December-s2": {
+    "cet6-passage-202412-s2": true,
+    "cet6-lecture-202412-s2": true,
+    "cet6-conversation-202412-s2": true
+  },
+  "cet6-2024-June-s1": {
+    "cet6-passage-202406-s1": true,
+    "cet6-lecture-202406-s1": true,
+    "cet6-conversation-202406-s1": true
+  },
+  "cet6-2024-June-s2": {
+    "cet6-passage-202406-s2": true,
+    "cet6-lecture-202406-s2": true,
+    "cet6-conversation-202406-s2": true
+  },
+  "cet6-2025-December-s1": {
+    "cet6-passage-202512-s1": true,
+    "cet6-lecture-202512-s1": true,
+    "cet6-conversation-202512-s1": true
+  },
+  "cet6-2025-December-s2": {
+    "cet6-passage-202512-s2": true,
+    "cet6-lecture-202512-s2": true,
+    "cet6-conversation-202512-s2": true
+  },
+  "cet6-2025-June-s1": {
+    "cet6-passage-202506-s1": true,
+    "cet6-lecture-202506-s1": true,
+    "cet6-conversation-202506-s1": true
+  },
+  "cet6-2025-June-s2": {
+    "cet6-passage-202506-s2": true,
+    "cet6-lecture-202506-s2": true,
+    "cet6-conversation-202506-s2": true
+  },
+  "cet6-2026-June-s1": {
+    "cet6-conversation-202606-s1": true,
+    "cet6-passage-202606-s1": true,
+    "cet6-lecture-202606-s1": true
+  },
+  "cet6-2026-June-s2": {
+    "cet6-conversation-202606-s2": true,
+    "cet6-passage-202606-s2": true,
+    "cet6-lecture-202606-s2": true
+  }
 }

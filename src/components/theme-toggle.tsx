@@ -24,15 +24,21 @@ export function ThemeToggle() {
 
   const applyTheme = useCallback((t: Theme) => {
     setTheme(t)
-    if (t === 'system') {
-      localStorage.removeItem('theme')
-      const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-      if (isDark) document.documentElement.classList.add('dark')
-      else document.documentElement.classList.remove('dark')
+    const apply = () => {
+      if (t === 'system') {
+        localStorage.removeItem('theme')
+      } else {
+        localStorage.setItem('theme', t)
+      }
+      const isDark = t === 'dark' || (t === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+      document.documentElement.classList.toggle('dark', isDark)
+    }
+    // 支持 View Transitions 的浏览器：整页交叉淡化（参照 ui-moments 主题切换）
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => void }
+    if (typeof doc.startViewTransition === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      doc.startViewTransition(apply)
     } else {
-      localStorage.setItem('theme', t)
-      if (t === 'dark') document.documentElement.classList.add('dark')
-      else document.documentElement.classList.remove('dark')
+      apply()
     }
   }, [])
 

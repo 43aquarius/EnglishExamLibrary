@@ -2,10 +2,12 @@
 
 import { create } from 'zustand'
 import type { ExamPaper, ExamCategory, UserAnswer, View, Question } from './types'
-import { buildExam } from './exam-data'
+import { buildWrittenPractice, type WrittenSectionKey } from './exam-data'
 import { buildExamWithRealListening } from './nangua-integration'
 import { addPracticeRecord } from './practice-records'
 import { tickStudyActivity } from './study-tracker'
+
+export type CatalogTab = 'listening' | 'written'
 
 interface ExamState {
   view: View
@@ -14,6 +16,12 @@ interface ExamState {
   selectedSeason: 'June' | 'December' | null
   selectedSet: 1 | 2 | 3 | null
   currentExam: ExamPaper | null
+  /** 当前试卷的数据来源（真题听力 / 笔试专项），见 types.ExamPaper.practiceKind */
+  practiceKind: 'real' | 'written'
+  /** 真题加载失败提示（该套不存在或数据缺失） */
+  examLoadError: string | null
+  /** 题库页默认打开的标签 */
+  catalogTab: CatalogTab
 
   answers: Record<string, UserAnswer>
   writingAnswer: string
@@ -42,8 +50,10 @@ interface ExamState {
 
   // Actions
   goHome: () => void
-  selectCategory: (cat: ExamCategory) => void
+  selectCategory: (cat: ExamCategory, tab?: CatalogTab) => void
   selectExam: (cat: ExamCategory, year: number, season: 'June' | 'December', setNum: 1 | 2 | 3) => void
+  /** 开始一组笔试专项训练（不含听力；可指定起始章节） */
+  selectWrittenPractice: (cat: ExamCategory, group: number, section?: WrittenSectionKey) => void
   startExam: (exam: ExamPaper) => void
   answerQuestion: (questionId: string, answer: string) => void
   setWritingAnswer: (text: string) => void
@@ -60,6 +70,7 @@ interface ExamState {
   // 新视图 Actions
   goToPdfLibrary: () => void
   goRank: () => void
+  setCatalogTab: (tab: CatalogTab) => void
   goIntensiveLibrary: (exam?: 'cet4' | 'cet6') => void
   startIntensive: (exam: 'cet4' | 'cet6', paperKey: string, mode: 'full' | 'keypoint', paperId?: string) => void
   setIntensiveMode: (mode: 'full' | 'keypoint') => void
@@ -69,6 +80,8 @@ interface ExamState {
     year: number
     season: 'June' | 'December'
     set: 1 | 2 | 3
+    practiceKind?: 'real' | 'written'
+    variant?: number
     answers: Record<string, UserAnswer>
     writingAnswer: string
     translationAnswer: string
@@ -82,6 +95,9 @@ export const useExamStore = create<ExamState>((set, get) => ({
   selectedSeason: null,
   selectedSet: null,
   currentExam: null,
+  practiceKind: 'real',
+  examLoadError: null,
+  catalogTab: 'listening',
 
   answers: {},
   writingAnswer: '',
@@ -112,6 +128,7 @@ export const useExamStore = create<ExamState>((set, get) => ({
       selectedSeason: null,
       selectedSet: null,
       currentExam: null,
+      examLoadError: null,
       answers: {},
       writingAnswer: '',
       translationAnswer: '',
@@ -121,7 +138,7 @@ export const useExamStore = create<ExamState>((set, get) => ({
       reviewRecordId: null,
     }),
 
-  selectCategory: (cat) => set({ view: 'yearList', selectedCategory: cat }),
+  selectCategory: (cat, tab = 'listening') => set({ view: 'yearList', selectedCategory: cat, catalogTab: tab }),
 
   selectExam: async (cat, year, season, setNum) => {
     // 考研英语无听力，初始 section 为 cloze
@@ -134,6 +151,8 @@ export const useExamStore = create<ExamState>((set, get) => ({
       selectedSeason: season,
       selectedSet: setNum,
       currentExam: null,
+      practiceKind: 'real',
+      examLoadError: null,
       answers: {},
       writingAnswer: '',
       translationAnswer: '',
@@ -145,7 +164,16 @@ export const useExamStore = create<ExamState>((set, get) => ({
       reviewRecordId: null,
     })
 
-    // 优先使用真实听力数据（NanguaEnglish）
+    if (isKaoyan) {
+      // 考研没有真题听力原卷，引导到笔试专项
+      set({
+        examLoadError: '考研英语暂无真题原卷数据，请使用「笔试专项训练」。',
+        catalogTab: 'written',
+      })
+      return
+    }
+
+    // 只加载 index 中真实存在的套题；不存在则提示，不做任何替代回退
     let exam: ExamPaper | null = null
     try {
       exam = await buildExamWithRealListening(cat, year, season, setNum)
@@ -153,16 +181,56 @@ export const useExamStore = create<ExamState>((set, get) => ({
       console.error('Failed to load real listening data:', e)
     }
     if (!exam) {
-      exam = buildExam(cat, year, season, setNum)
+      set({
+        examLoadError: `${year}年${season === 'June' ? '6' : '12'}月第${setNum}套暂无真题听力数据，请选择其他套题。`,
+      })
+      return
     }
 
-    set({ currentExam: exam })
+    // 防止用户已切换到其他套题时被旧请求覆盖
+    const s = get()
+    if (s.view !== 'exam' || s.selectedYear !== year || s.selectedSeason !== season || s.selectedSet !== setNum) return
+    set({ currentExam: exam, practiceKind: 'real' })
+  },
+
+  selectWrittenPractice: (cat, group, section) => {
+    tickStudyActivity()
+    const exam = buildWrittenPractice(cat, group)
+    const hasSection = (s: WrittenSectionKey) =>
+      s === 'cloze' ? !!exam.bankedCloze
+      : s === 'matching' ? !!exam.matching
+      : s === 'reading' ? exam.reading.length > 0
+      : s === 'translation' ? !!exam.translation
+      : !!exam.writing
+    const fallback: WrittenSectionKey = cat.startsWith('kaoyan') ? 'cloze' : 'reading'
+    const start: WrittenSectionKey = section && hasSection(section) ? section : fallback
+    set({
+      view: 'exam',
+      selectedCategory: cat,
+      selectedYear: null,
+      selectedSeason: null,
+      selectedSet: null,
+      currentExam: exam,
+      practiceKind: 'written',
+      examLoadError: null,
+      answers: {},
+      writingAnswer: '',
+      translationAnswer: '',
+      startTime: Date.now(),
+      submitted: false,
+      activeSection: start,
+      showTranscript: {},
+      completedSections: new Set(),
+      reviewRecordId: null,
+    })
   },
 
   startExam: (exam) =>
     set({
       view: 'exam',
       currentExam: exam,
+      practiceKind: exam.practiceKind || 'real',
+      examLoadError: null,
       answers: {},
       writingAnswer: '',
       translationAnswer: '',
@@ -260,6 +328,8 @@ export const useExamStore = create<ExamState>((set, get) => ({
           year: exam.year,
           season: exam.season,
           set: exam.setNumber,
+          practiceKind: state.practiceKind,
+          variant: exam.variant,
           score: Math.round(obtained),
           totalScore: Math.round(totalScore),
           correctCount,
@@ -282,6 +352,7 @@ export const useExamStore = create<ExamState>((set, get) => ({
     set({
       view: 'home',
       currentExam: null,
+      examLoadError: null,
       answers: {},
       writingAnswer: '',
       translationAnswer: '',
@@ -296,6 +367,8 @@ export const useExamStore = create<ExamState>((set, get) => ({
   goToPdfLibrary: () => set({ view: 'pdfLibrary' }),
 
   goRank: () => set({ view: 'rank' }),
+
+  setCatalogTab: (tab) => set({ catalogTab: tab }),
 
   goIntensiveLibrary: (exam) =>
     set({
@@ -327,6 +400,8 @@ export const useExamStore = create<ExamState>((set, get) => ({
       selectedSeason: record.season,
       selectedSet: record.set,
       currentExam: null,
+      examLoadError: null,
+      practiceKind: record.practiceKind || 'real',
       answers: {},
       writingAnswer: '',
       translationAnswer: '',
@@ -335,13 +410,21 @@ export const useExamStore = create<ExamState>((set, get) => ({
     })
 
     let exam: ExamPaper | null = null
-    try {
-      exam = await buildExamWithRealListening(record.category, record.year, record.season, record.set)
-    } catch {
-      exam = null
+    if ((record.practiceKind || 'real') === 'written') {
+      exam = buildWrittenPractice(record.category, record.variant || 1)
+    } else {
+      try {
+        exam = await buildExamWithRealListening(record.category, record.year, record.season, record.set)
+      } catch {
+        exam = null
+      }
     }
     if (!exam) {
-      exam = buildExam(record.category, record.year, record.season, record.set)
+      set({
+        examLoadError: '该记录对应的试卷数据已不可用，无法复盘。',
+        view: 'exam',
+      })
+      return
     }
 
     set({

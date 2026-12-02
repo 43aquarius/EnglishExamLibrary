@@ -57,6 +57,9 @@ interface AudioPlayerProps {
   showAnswerSentences?: boolean
   onToggleTranslation?: () => void
   onToggleAnswerSentences?: () => void
+  /** 仅播放音频中的这个时间窗口（秒，绝对时间）。用于把一个 Section 的音频按「Conversation One / Two …」拆成多篇。 */
+  rangeStart?: number
+  rangeEnd?: number
 }
 
 export function formatTime(seconds: number): string {
@@ -115,7 +118,14 @@ export function AudioPlayer({
   showAnswerSentences = false,
   onToggleTranslation,
   onToggleAnswerSentences,
+  rangeStart,
+  rangeEnd,
 }: AudioPlayerProps) {
+  // 播放窗口：默认整段音频
+  const wStart = rangeStart !== undefined && isFinite(rangeStart) ? Math.max(0, rangeStart) : 0
+  const wEnd = rangeEnd !== undefined && isFinite(rangeEnd) && rangeEnd > wStart ? rangeEnd : Math.max(wStart, durationSec)
+  const windowLen = Math.max(0.1, wEnd - wStart)
+  const windowed = wStart > 0 || (rangeEnd !== undefined && rangeEnd < durationSec - 0.5)
   const audioRef = useRef<HTMLAudioElement>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
@@ -217,7 +227,7 @@ export function AudioPlayer({
     }
   }
 
-  // 点击句时间戳跳转
+  // 点击句时间戳跳转（seconds 为音频绝对时间）
   const seekTo = useCallback((seconds: number) => {
     const audio = audioRef.current
     if (!audio || error) return
@@ -246,13 +256,30 @@ export function AudioPlayer({
     setLoading(true)
     setError(null)
     setIsPlaying(false)
-    setCurrentTime(0)
+    setCurrentTime(wStart)
     setDuration(durationSec)
 
-    const onTimeUpdate = () => setCurrentTime(audio.currentTime)
+    const onTimeUpdate = () => {
+      // 窗口播放：到达本篇结尾自动停下，并把进度归零到本篇起点
+      if (audio.currentTime >= wEnd) {
+        audio.pause()
+        audio.currentTime = wStart
+        setCurrentTime(wStart)
+        return
+      }
+      if (audio.currentTime < wStart) {
+        setCurrentTime(wStart)
+        return
+      }
+      setCurrentTime(audio.currentTime)
+    }
     const onLoadedMetadata = () => {
       if (isFinite(audio.duration) && audio.duration > 0) {
         setDuration(audio.duration)
+      }
+      // 窗口播放：元数据就绪后先定位到本篇起点
+      if (windowed) {
+        try { audio.currentTime = wStart } catch { /* ignore */ }
       }
       setLoading(false)
       setError(null)
@@ -296,7 +323,7 @@ export function AudioPlayer({
       audio.removeEventListener('error', onError)
       audio.removeEventListener('durationchange', onDurationChange)
     }
-  }, [audioUrl, durationSec])
+  }, [audioUrl, durationSec, wStart, wEnd, windowed])
 
   const togglePlay = () => {
     const audio = audioRef.current
@@ -305,6 +332,11 @@ export function AudioPlayer({
       audio.pause()
     } else {
       tickStudyActivity()
+      // 窗口播放：若当前不在本篇范围内，先回到本篇起点
+      if (audio.currentTime < wStart || audio.currentTime >= wEnd - 0.05) {
+        audio.currentTime = wStart
+        setCurrentTime(wStart)
+      }
       audio.play().catch(() => {
         setError('播放失败，请点击重试或直接查看原文。')
       })
@@ -314,7 +346,7 @@ export function AudioPlayer({
   const handleSeek = (value: number[]) => {
     const audio = audioRef.current
     if (!audio || error) return
-    const newTime = (value[0] / 100) * duration
+    const newTime = wStart + (value[0] / 100) * windowLen
     audio.currentTime = newTime
     setCurrentTime(newTime)
   }
@@ -340,7 +372,7 @@ export function AudioPlayer({
   const skipTime = (delta: number) => {
     const audio = audioRef.current
     if (!audio || error) return
-    const newTime = Math.max(0, Math.min(duration, audio.currentTime + delta))
+    const newTime = Math.max(wStart, Math.min(wEnd, audio.currentTime + delta))
     audio.currentTime = newTime
     setCurrentTime(newTime)
   }
@@ -361,7 +393,10 @@ export function AudioPlayer({
     }
   }
 
-  const progress = duration > 0 ? (currentTime / duration) * 100 : 0
+  // 进度与时间显示均相对于本篇窗口
+  const relTime = Math.min(Math.max(0, currentTime - wStart), windowLen)
+  const shownDuration = windowed ? windowLen : duration
+  const progress = shownDuration > 0 ? (relTime / shownDuration) * 100 : 0
 
   const paragraphs = useMemo(() => parseTranscript(transcript), [transcript])
 
@@ -416,7 +451,7 @@ export function AudioPlayer({
           </div>
         </div>
         <Badge variant="secondary" className="shrink-0 text-[10px] sm:text-xs font-mono-tabular">
-          {formatTime(duration)}
+          {formatTime(shownDuration)}
         </Badge>
       </div>
 
@@ -449,8 +484,8 @@ export function AudioPlayer({
             disabled={!!error}
           />
           <div className="flex items-center justify-between mt-2 text-xs text-muted-foreground font-mono-tabular">
-            <span className="tabular-nums">{formatTime(currentTime)}</span>
-            <span className="tabular-nums">{formatTime(duration)}</span>
+            <span className="tabular-nums">{formatTime(relTime)}</span>
+            <span className="tabular-nums">{formatTime(shownDuration)}</span>
           </div>
         </div>
 
@@ -673,9 +708,9 @@ export function AudioPlayer({
                           ? 'bg-emerald-600 text-white shadow-sm'
                           : 'bg-muted text-muted-foreground hover:bg-emerald-600 hover:text-white opacity-70 group-hover:opacity-100'
                       }`}
-                      title={`跳到 ${formatTimePrecise(s.start)}`}
+                      title={`跳到 ${formatTimePrecise(s.start !== undefined ? s.start - wStart : undefined)}`}
                     >
-                      {formatTimePrecise(s.start)}
+                      {formatTimePrecise(s.start !== undefined ? s.start - wStart : undefined)}
                     </button>
                     {/* 句子文本 + 翻译 */}
                     <div className="flex-1 min-w-0">

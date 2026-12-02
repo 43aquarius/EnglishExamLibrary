@@ -72,6 +72,12 @@ export interface ListeningPassage {
   categoryName?: string           // 题型中文名
   paperKey?: string                // 对应 nangua-data 的 set key（转精听用）
   paperId?: string                  // nangua 原始 paperId（转精听定位到该大题）
+  /** 本篇在整段 Section 音频中的播放窗口（绝对秒）；一个 Section 拆成多篇时使用 */
+  rangeStart?: number
+  rangeEnd?: number
+  /** 本篇是 Section 中的第几篇 / 共几篇（如 Conversation One = 1 / 2） */
+  pieceIndex?: number
+  pieceCount?: number
 }
 
 // 阅读段落
@@ -128,6 +134,15 @@ export interface ExamPaper {
   totalScore: number
   durationMin: number
 
+  /**
+   * 数据来源：
+   * - real    = 听力为该年该套真题原卷（真实音频 + 逐句原文）；笔试部分为专项题库，非本年真题
+   * - written = 笔试专项训练（阅读/选词/匹配/翻译/写作均来自专项题库，按组轮换，不对应某年真题）
+   */
+  practiceKind?: 'real' | 'written'
+  /** 笔试专项训练的组号，仅 practiceKind=written */
+  variant?: number
+
   listening: ListeningPassage[]
   reading: ReadingPassage[]
   bankedCloze?: BankedClozeSection
@@ -181,7 +196,10 @@ export interface CategoryMeta {
   difficulty: '基础' | '进阶' | '高级' | '专业'
   tags: string[]
   prerequisites: ExamCategory[]
-  startYear: number
+  /** 真题听力的起始年份（kaoyan 无听力真题时为 null） */
+  startYear: number | null
+  /** 真题听力覆盖范围说明，如 2016–2026 */
+  listeningRange: string | null
   accent: string
   bgGradient: string
 }

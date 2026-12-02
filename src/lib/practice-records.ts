@@ -16,6 +16,10 @@ export interface PracticeRecord {
   year: number
   season: 'June' | 'December'
   set: 1 | 2 | 3
+  /** 数据来源：real=真题听力原卷；written=笔试专项训练（旧记录默认视为 real） */
+  practiceKind?: 'real' | 'written'
+  /** 笔试专项训练组号，仅 practiceKind=written */
+  variant?: number
   date: number                // 交卷时间戳
   score: number
   totalScore: number
