@@ -237,7 +237,7 @@ export function ExamView() {
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <div className={`flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-md text-xs sm:text-sm font-mono-tabular tabular-nums ${
-                isLowTime ? 'bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-400' : 'bg-muted'
+                isLowTime ? 'bg-destructive/15 text-destructive dark:bg-destructive/15 dark:text-destructive' : 'bg-muted'
               }`}>
                 <Clock className={`w-3 h-3 sm:w-3.5 sm:h-3.5 ${isLowTime ? 'animate-pulse' : ''}`} />
                 {formatDuration(remaining)}
@@ -316,11 +316,18 @@ export function ExamView() {
                         {completedCount}/{totalSections}
                       </span>
                     </div>
-                    <div className="h-1.5 bg-muted rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all"
-                        style={{ width: `${(completedCount / totalSections) * 100}%` }}
-                      />
+                    {/* 分段步骤条：每个章节一段，完成段实色，当前段呼吸（参照 ui-moments 步骤条） */}
+                    <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${Math.max(1, totalSections)}, minmax(0, 1fr))` }} aria-hidden>
+                      {sections.map((s) => {
+                        const done = completedSections.has(s.key)
+                        const active = activeSection === s.key
+                        return (
+                          <span
+                            key={s.key}
+                            className={`h-1.5 rounded-full transition-colors duration-300 ${done ? 'bg-foreground' : active ? 'bg-foreground/40 animate-pulse' : 'bg-muted'}`}
+                          />
+                        )
+                      })}
                     </div>
                   </div>
 
@@ -338,7 +345,7 @@ export function ExamView() {
                           }`}
                         >
                           {isDone ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-success dark:text-success shrink-0" />
                           ) : (
                             <Circle className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
                           )}
@@ -366,7 +373,7 @@ export function ExamView() {
                     </div>
                     <div className="h-1.5 bg-muted rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-emerald-500 transition-all"
+                        className="h-full bg-success transition-all"
                         style={{ width: `${totalObjective > 0 ? (answeredCount / totalObjective) * 100 : 0}%` }}
                       />
                     </div>
@@ -386,7 +393,7 @@ export function ExamView() {
                           <br /><br />
                           已答客观题: <span className="font-mono-tabular font-semibold">{answeredCount} / {totalObjective}</span>
                           {answeredCount < totalObjective && (
-                            <span className="block mt-2 text-amber-600 dark:text-amber-400">
+                            <span className="block mt-2 text-warning dark:text-warning">
                               还有 {totalObjective - answeredCount} 题未作答
                             </span>
                           )}
@@ -423,7 +430,7 @@ export function ExamView() {
                         onClick={() => setActiveSection(s.key)}
                         className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors ${
                           isActive
-                            ? 'bg-emerald-500 text-white'
+                            ? 'bg-foreground text-background'
                             : 'bg-muted text-muted-foreground'
                         }`}
                       >
@@ -511,7 +518,7 @@ export function ExamView() {
               <AlertDialogDescription>
                 交卷后将进入评分页面。
                 {answeredCount < totalObjective && (
-                  <span className="block mt-2 text-amber-600 dark:text-amber-400">
+                  <span className="block mt-2 text-warning dark:text-warning">
                     还有 {totalObjective - answeredCount} 题未作答
                   </span>
                 )}
@@ -710,7 +717,7 @@ function ReadingSection() {
           </div>
 
           {/* 阅读材料 - serif 字体增强阅读体验 */}
-          <Card className="p-4 sm:p-6 bg-muted/30 border-l-4 border-l-emerald-500/40">
+          <Card className="p-4 sm:p-6 bg-muted/30 border-l-4 border-l-success/40">
             <div className="prose-reader font-prose text-sm sm:text-base text-foreground/90">
               {passage.passage.split('\n\n').map((para, i) => (
                 <p key={i}>{para}</p>
@@ -760,7 +767,7 @@ function ClozeSection() {
       {isKaoyan ? (
         // 考研英语完形填空：每题独立 4 选项，先显示文章再显示题目
         <>
-          <Card className="p-4 sm:p-6 bg-muted/30 border-l-4 border-l-amber-500/40">
+          <Card className="p-4 sm:p-6 bg-muted/30 border-l-4 border-l-warning/40">
             <div className="prose-reader font-prose text-sm sm:text-base text-foreground/90">
               {cloze.passage.split('\n\n').map((para, i) => (
                 <p key={i}>{para}</p>
@@ -776,8 +783,8 @@ function ClozeSection() {
       ) : (
         // 四级选词填空：词库 + 文中填空
         <>
-          <Card className="p-4 bg-amber-50/50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900">
-            <div className="text-xs font-semibold text-amber-700 dark:text-amber-400 mb-2 font-mono-tabular">
+          <Card className="p-4 bg-warning/15 dark:bg-warning/15 border-warning dark:border-warning/40">
+            <div className="text-xs font-semibold text-warning dark:text-warning mb-2 font-mono-tabular">
               WORD BANK · 词库
             </div>
             <div className="flex flex-wrap gap-2">
@@ -799,8 +806,8 @@ function ClozeSection() {
                   const q = cloze.questions[blankNum - 1]
                   return (
                     <span key={i} className="inline-block mx-1 align-middle">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border-2 border-dashed border-amber-400 bg-amber-50 dark:bg-amber-950/30">
-                        <span className="text-xs text-amber-700 dark:text-amber-400 font-mono-tabular font-semibold">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border-2 border-dashed border-warning bg-warning/15 dark:bg-warning/15">
+                        <span className="text-xs text-warning dark:text-warning font-mono-tabular font-semibold">
                           {q.number}
                         </span>
                         <BlankAnswer question={q} />
@@ -862,7 +869,7 @@ function MatchingSection() {
           : '阅读以下长篇文章，将题目中的句子与对应段落（A-H）匹配。每个段落可能对应多个句子，也可能不对应任何句子。'}
       />
 
-      <Card className="p-3 bg-blue-50/50 dark:bg-blue-950/20 border-blue-200 dark:border-blue-900">
+      <Card className="p-3 bg-muted dark:bg-muted border-border dark:border-border">
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <span className="text-muted-foreground font-mono-tabular">PARAGRAPHS:</span>
           {matching.paragraphLabels.map((l) => (
@@ -912,8 +919,8 @@ function MatchingQuestionCard({ question }: { question: any }) {
                 onClick={() => answerQuestion(question.id, opt.key)}
                 className={`w-9 h-9 rounded-md border-2 text-sm font-mono-tabular font-semibold transition-all ${
                   userAnswer === opt.key
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400'
-                    : 'border-border hover:border-emerald-400'
+                    ? 'border-success bg-success/15 text-success dark:bg-success/15 dark:text-success'
+                    : 'border-border hover:border-success'
                 }`}
               >
                 {opt.key}
@@ -943,8 +950,8 @@ function TranslationSection() {
         description="请将下面的中文段落翻译成英语。建议字数 130-160 词。"
       />
 
-      <Card className="p-4 sm:p-6 bg-rose-50/40 dark:bg-rose-950/20 border-rose-200 dark:border-rose-900 border-l-4 border-l-rose-400/60">
-        <div className="text-xs font-semibold text-rose-700 dark:text-rose-400 mb-2 font-mono-tabular">
+      <Card className="p-4 sm:p-6 bg-destructive/15 dark:bg-destructive/15 border-destructive dark:border-destructive/40 border-l-4 border-l-destructive/60">
+        <div className="text-xs font-semibold text-destructive dark:text-destructive mb-2 font-mono-tabular">
           SOURCE TEXT · 请翻译以下内容
         </div>
         <p className="font-prose text-base sm:text-lg leading-relaxed">{t.sourceText}</p>
@@ -961,7 +968,7 @@ function TranslationSection() {
           value={translationAnswer}
           onChange={(e) => setTranslationAnswer(e.target.value)}
           placeholder="在此输入你的英文翻译..."
-          className="w-full min-h-[200px] sm:min-h-[260px] p-4 rounded-lg border bg-background text-sm font-prose leading-relaxed resize-y focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          className="w-full min-h-[200px] sm:min-h-[260px] p-4 rounded-lg border bg-background text-sm font-prose leading-relaxed resize-y focus:outline-none focus:ring-2 focus:ring-success"
         />
       </div>
     </div>
@@ -985,13 +992,13 @@ function WritingSection() {
         description={`请根据以下要求撰写英语作文，字数要求 ${w.wordLimit} 词以内。`}
       />
 
-      <Card className="p-4 sm:p-6 bg-violet-50/40 dark:bg-violet-950/20 border-violet-200 dark:border-violet-900 border-l-4 border-l-violet-400/60">
-        <div className="text-xs font-semibold text-violet-700 dark:text-violet-400 mb-2 font-mono-tabular">
+      <Card className="p-4 sm:p-6 bg-muted dark:bg-muted border-border dark:border-border border-l-4 border-l-fg-3/60">
+        <div className="text-xs font-semibold text-fg-3 dark:text-fg-3 mb-2 font-mono-tabular">
           PROMPT · 题目要求
         </div>
         <p className="font-prose text-sm sm:text-base leading-relaxed mb-3">{w.prompt}</p>
         {w.outline && (
-          <div className="mt-3 pt-3 border-t border-violet-200 dark:border-violet-800">
+          <div className="mt-3 pt-3 border-t border-border dark:border-border">
             <div className="text-xs text-muted-foreground mb-1 font-mono-tabular">OUTLINE · 写作提纲</div>
             <p className="text-sm font-prose whitespace-pre-line leading-relaxed">{w.outline}</p>
           </div>
@@ -1001,7 +1008,7 @@ function WritingSection() {
       <div>
         <div className="flex items-center justify-between mb-2">
           <label className="text-sm font-medium">你的作文</label>
-          <span className={`text-xs font-mono-tabular ${writingAnswer.split(/\s+/).filter(Boolean).length > w.wordLimit ? 'text-red-600 font-semibold' : 'text-muted-foreground'}`}>
+          <span className={`text-xs font-mono-tabular ${writingAnswer.split(/\s+/).filter(Boolean).length > w.wordLimit ? 'text-destructive font-semibold' : 'text-muted-foreground'}`}>
             {writingAnswer.split(/\s+/).filter(Boolean).length} / {w.wordLimit} words
           </span>
         </div>
@@ -1009,7 +1016,7 @@ function WritingSection() {
           value={writingAnswer}
           onChange={(e) => setWritingAnswer(e.target.value)}
           placeholder="在此输入你的英文作文..."
-          className="w-full min-h-[260px] sm:min-h-[320px] p-4 rounded-lg border bg-background text-sm font-prose leading-relaxed resize-y focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          className="w-full min-h-[260px] sm:min-h-[320px] p-4 rounded-lg border bg-background text-sm font-prose leading-relaxed resize-y focus:outline-none focus:ring-2 focus:ring-success"
         />
       </div>
     </div>
@@ -1031,10 +1038,10 @@ function SectionHeader({
   description: string
 }) {
   return (
-    <Card className="p-4 sm:p-5 bg-gradient-to-br from-emerald-50/40 to-teal-50/30 dark:from-emerald-950/20 dark:to-teal-950/20 border-emerald-200/60 dark:border-emerald-900/60 border-l-4 border-l-emerald-500">
+    <Card className="p-4 sm:p-5 bg-surface border-border border-l-2 border-l-foreground">
       <div className="flex items-start gap-3">
-        <div className="shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-sm">
-          <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+        <div className="shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-foreground flex items-center justify-center shadow-sm">
+          <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-background" />
         </div>
         <div className="min-w-0">
           <h2 className="text-base sm:text-lg font-bold">{title}</h2>

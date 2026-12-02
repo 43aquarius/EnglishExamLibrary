@@ -9,6 +9,7 @@ import { useMemo, useState } from 'react'
 import { useExamStore } from '@/lib/store'
 import { realExamPdfs, realPdfStats, type RealExamPdf } from '@/lib/real-exam-pdfs'
 import { Card } from '@/components/ui/card'
+import { CopyButton } from '@/components/ui/moments'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ThemeToggle } from '@/components/theme-toggle'
@@ -26,8 +27,6 @@ import {
   ExternalLink,
   Download,
   Link2,
-  Copy,
-  CheckCircle2,
   FolderOpen,
   RefreshCcw,
 } from 'lucide-react'
@@ -35,9 +34,9 @@ import {
 const QUARK_SHARE_URL = 'https://pan.quark.cn/s/67a2c6dcf10b'
 
 const DOC_TYPE_LABELS: Record<RealExamPdf['docType'], { label: string; cls: string }> = {
-  questions: { label: '真题', cls: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800' },
-  analysis: { label: '解析', cls: 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800' },
-  combined: { label: '真题+答案', cls: 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800' },
+  questions: { label: '真题', cls: 'bg-foreground text-background border-transparent' },
+  analysis: { label: '解析', cls: 'bg-warning/15 dark:bg-warning/15 text-warning dark:text-warning border-warning dark:border-warning' },
+  combined: { label: '真题+答案', cls: 'bg-muted dark:bg-muted text-fg-3 dark:text-fg-3 border-border dark:border-border' },
   other: { label: '资料', cls: 'bg-muted text-muted-foreground' },
 }
 
@@ -53,7 +52,6 @@ export function PdfLibraryView() {
   const [search, setSearch] = useState('')
   const [filter, setFilter] = useState<'all' | 'questions' | 'analysis' | 'combined'>('all')
   const [showQuarkDialog, setShowQuarkDialog] = useState(false)
-  const [copied, setCopied] = useState(false)
 
   // 按年份+场次分组（倒序，最新在前）
   const groups = useMemo(() => {
@@ -89,29 +87,6 @@ export function PdfLibraryView() {
     })
   }, [search, filter])
 
-  const copyShareLink = async () => {
-    let ok = false
-    try {
-      await navigator.clipboard.writeText(QUARK_SHARE_URL)
-      ok = true
-    } catch {
-      // 剪贴板 API 不可用（如未授权环境）→ 回退到 execCommand
-      try {
-        const ta = document.createElement('textarea')
-        ta.value = QUARK_SHARE_URL
-        ta.style.position = 'fixed'
-        ta.style.opacity = '0'
-        document.body.appendChild(ta)
-        ta.select()
-        ok = document.execCommand('copy')
-        document.body.removeChild(ta)
-      } catch {
-        ok = false
-      }
-    }
-    setCopied(ok)
-    if (ok) setTimeout(() => setCopied(false), 2000)
-  }
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
@@ -149,7 +124,7 @@ export function PdfLibraryView() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="搜索资料标题或年份，如 2026、真题、解析"
-                className="w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm outline-none focus:ring-2 focus:ring-emerald-500/50"
+                className="w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm outline-none focus:ring-2 focus:ring-success/50"
               />
             </div>
             <div className="flex rounded-lg border overflow-hidden shrink-0">
@@ -163,7 +138,7 @@ export function PdfLibraryView() {
                   key={key}
                   onClick={() => setFilter(key)}
                   className={`px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
-                    filter === key ? 'bg-emerald-600 text-white' : 'hover:bg-muted'
+                    filter === key ? 'bg-foreground text-background' : 'hover:bg-muted'
                   }`}
                 >
                   {label}
@@ -176,10 +151,10 @@ export function PdfLibraryView() {
           <section>
             <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
               <h2 className="flex items-center gap-2 font-bold">
-                <FileText className="w-5 h-5 text-emerald-600" />
+                <FileText className="w-5 h-5 text-foreground" />
                 免费资料 · 大学英语六级真题 PDF
               </h2>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-[10px] font-semibold border border-emerald-200 dark:border-emerald-800">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent text-fg-2 text-[10px] font-semibold border border-success dark:border-success">
                 <RefreshCcw className="w-3 h-3" /> 持续更新 · 更新至 2026 年 6 月
               </span>
             </div>
@@ -197,7 +172,7 @@ export function PdfLibraryView() {
               {groups.map(([groupLabel, pdfs]) => (
                 <Card key={groupLabel} className="overflow-hidden">
                   <div className="flex items-center gap-2 px-4 py-3 bg-muted/40 border-b border-border/60">
-                    <FolderOpen className="w-4 h-4 text-emerald-600" />
+                    <FolderOpen className="w-4 h-4 text-foreground" />
                     <span className="font-semibold text-sm">{groupLabel}</span>
                     <Badge variant="outline" className="text-[10px] font-mono-tabular">
                       {pdfs.length} 份
@@ -208,8 +183,8 @@ export function PdfLibraryView() {
                       const dt = DOC_TYPE_LABELS[p.docType]
                       return (
                         <div key={p.relativePath} className="flex items-center gap-3 px-4 py-3">
-                          <div className="w-10 h-12 rounded-md bg-gradient-to-br from-emerald-100 to-teal-100 dark:from-emerald-950 dark:to-teal-950 border border-emerald-200/60 dark:border-emerald-900 flex items-center justify-center shrink-0">
-                            <FileText className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                          <div className="w-10 h-12 rounded-md bg-gradient-to-br from-success/15 to-success/15 dark:from-success/15 dark:to-success/15 border border-success/60 dark:border-success/40 flex items-center justify-center shrink-0">
+                            <FileText className="w-5 h-5 text-foreground" />
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1.5 flex-wrap">
@@ -281,7 +256,7 @@ export function PdfLibraryView() {
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Link2 className="w-5 h-5 text-emerald-600" /> 资料链接
+              <Link2 className="w-5 h-5 text-foreground" /> 资料链接
             </DialogTitle>
             <DialogDescription>
               原始夸克网盘分享（英语六级历年真题答案，更新至 2026 年 6 月）。
@@ -292,10 +267,7 @@ export function PdfLibraryView() {
               {QUARK_SHARE_URL}
             </div>
             <div className="flex gap-2">
-              <Button onClick={copyShareLink} variant="outline" className="flex-1 gap-1.5">
-                {copied ? <CheckCircle2 className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
-                {copied ? '已复制' : '复制链接'}
-              </Button>
+              <CopyButton text={QUARK_SHARE_URL} label="复制链接" copiedLabel="已复制" className="h-9 flex-1 justify-center" />
               <a href={QUARK_SHARE_URL} target="_blank" rel="noopener noreferrer" className="flex-1 inline-flex">
                 <Button className="w-full gap-1.5">
                   <ExternalLink className="w-4 h-4" /> 在浏览器打开

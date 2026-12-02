@@ -56,7 +56,7 @@ export function NotePanel({ noteKey, triggerLabel = '笔记' }: NotePanelProps) 
                 <Pen className="w-4 h-4" />
                 手写笔记
                 {isTablet && (
-                  <span className="text-[10px] text-emerald-600 dark:text-emerald-400 ml-1">
+                  <span className="text-[10px] text-success dark:text-success ml-1">
                     · 触控笔已就绪
                   </span>
                 )}

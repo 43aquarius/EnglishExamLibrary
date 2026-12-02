@@ -131,7 +131,7 @@ export function IntensiveLibraryView() {
                 <button
                   onClick={() => setIntensiveMode('keypoint')}
                   className={`flex-1 min-h-10 rounded-lg text-sm font-semibold transition-all ${
-                    intensiveMode === 'keypoint' ? 'bg-background shadow text-emerald-700 dark:text-emerald-400' : 'text-muted-foreground'
+                    intensiveMode === 'keypoint' ? 'bg-background shadow text-foreground' : 'text-muted-foreground'
                   }`}
                 >
                   考点精听
@@ -139,7 +139,7 @@ export function IntensiveLibraryView() {
                 <button
                   onClick={() => setIntensiveMode('full')}
                   className={`flex-1 min-h-10 rounded-lg text-sm font-semibold transition-all ${
-                    intensiveMode === 'full' ? 'bg-background shadow text-emerald-700 dark:text-emerald-400' : 'text-muted-foreground'
+                    intensiveMode === 'full' ? 'bg-background shadow text-foreground' : 'text-muted-foreground'
                   }`}
                 >
                   逐句精听
@@ -159,7 +159,7 @@ export function IntensiveLibraryView() {
                   key={e}
                   onClick={() => goIntensiveLibrary(e)}
                   className={`px-4 py-2 text-sm font-medium transition-colors ${
-                    intensiveExam === e ? 'bg-emerald-600 text-white' : 'hover:bg-muted'
+                    intensiveExam === e ? 'bg-foreground text-background' : 'hover:bg-muted'
                   }`}
                 >
                   {e === 'cet4' ? '四级' : '六级'}
@@ -172,7 +172,7 @@ export function IntensiveLibraryView() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="搜索年份，如 2026"
-                className="w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm outline-none focus:ring-2 focus:ring-emerald-500/50"
+                className="w-full h-10 pl-9 pr-3 rounded-lg border bg-background text-sm outline-none focus:ring-2 focus:ring-success/50"
               />
             </div>
           </div>
@@ -183,7 +183,7 @@ export function IntensiveLibraryView() {
               <button
                 onClick={() => setCategory('all')}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                  category === 'all' ? 'bg-emerald-600 text-white' : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                  category === 'all' ? 'bg-foreground text-background' : 'bg-muted text-muted-foreground hover:bg-muted/80'
                 }`}
               >
                 全部题型
@@ -193,7 +193,7 @@ export function IntensiveLibraryView() {
                   key={c}
                   onClick={() => setCategory(c)}
                   className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                    category === c ? 'bg-emerald-600 text-white' : 'bg-muted text-muted-foreground hover:bg-muted/80'
+                    category === c ? 'bg-foreground text-background' : 'bg-muted text-muted-foreground hover:bg-muted/80'
                   }`}
                 >
                   {CATEGORY_LABELS[c] || c}
@@ -205,7 +205,7 @@ export function IntensiveLibraryView() {
           {/* 套题列表 */}
           {!sets && (
             <div className="py-16 flex flex-col items-center gap-3 text-muted-foreground">
-              <Loader2 className="w-8 h-8 animate-spin text-emerald-500" />
+              <Loader2 className="w-8 h-8 animate-spin text-fg-3" />
               <p className="text-sm font-mono-tabular">正在加载真题库...</p>
             </div>
           )}
@@ -225,8 +225,8 @@ export function IntensiveLibraryView() {
                     onClick={() => expandSet(s.key)}
                     className="w-full flex items-center gap-3 p-4 text-left hover:bg-muted/40 transition-colors"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shrink-0">
-                      <Headphones className="w-5 h-5 text-white" />
+                    <div className="w-10 h-10 rounded-xl bg-foreground flex items-center justify-center shrink-0">
+                      <Headphones className="w-5 h-5 text-background" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="font-semibold text-sm sm:text-base">
@@ -247,7 +247,7 @@ export function IntensiveLibraryView() {
                     <div className="border-t border-border/60">
                       {!papers ? (
                         <div className="py-8 flex justify-center">
-                          <Loader2 className="w-5 h-5 animate-spin text-emerald-500" />
+                          <Loader2 className="w-5 h-5 animate-spin text-fg-3" />
                         </div>
                       ) : (
                         <div className="divide-y divide-border/40">
@@ -257,7 +257,7 @@ export function IntensiveLibraryView() {
                               <button
                                 key={p.paperId}
                                 onClick={() => startIntensive(s.exam, s.key, intensiveMode, p.paperId)}
-                                className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20 transition-colors group"
+                                className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-success/15 dark:hover:bg-success/15 transition-colors group"
                               >
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center gap-2 flex-wrap">
@@ -265,7 +265,7 @@ export function IntensiveLibraryView() {
                                       {CATEGORY_LABELS[p.category] || p.categoryName}
                                     </span>
                                     {prog && (
-                                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 text-[10px] font-semibold border border-emerald-200 dark:border-emerald-800">
+                                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success/15 dark:bg-success/15 text-success dark:text-success text-[10px] font-semibold border border-success dark:border-success">
                                         {prog.completed ? <CheckCircle2 className="w-3 h-3" /> : <Clock className="w-3 h-3" />}
                                         练过 {prog.bestAccuracy}%
                                       </span>
@@ -275,7 +275,7 @@ export function IntensiveLibraryView() {
                                     {Math.round(p.duration / 60)} 分钟 · {p.sentences.length} 句 · {p.questions.length} 题
                                   </div>
                                 </div>
-                                <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" />
+                                <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5 transition-all" />
                               </button>
                             )
                           })}
@@ -488,7 +488,7 @@ export function IntensiveView() {
   if (!papers || !paper) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-background">
-        <div className="w-12 h-12 rounded-full border-4 border-emerald-500/30 border-t-emerald-500 animate-spin" />
+        <div className="w-12 h-12 rounded-full border-4 border-success/30 border-t-success animate-spin" />
         <p className="text-sm text-muted-foreground font-mono-tabular">正在加载精听素材...</p>
       </div>
     )
@@ -646,16 +646,16 @@ export function IntensiveView() {
           className={`inline-flex items-center justify-center min-w-[4.5rem] h-8 px-1.5 mx-0.5 rounded-md border-2 text-sm font-mono-tabular align-baseline transition-all ${
             done
               ? b.revealed
-                ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400'
-                : 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400'
+                ? 'border-warning bg-warning/15 dark:bg-warning/15 text-warning dark:text-warning'
+                : 'border-success bg-success/15 dark:bg-success/15 text-success dark:text-success'
               : active
-                ? 'border-emerald-600 bg-background shadow-sm ring-2 ring-emerald-500/20'
-                : 'border-dashed border-muted-foreground/50 bg-muted/40 hover:border-emerald-400'
+                ? 'border-success bg-background shadow-sm ring-2 ring-success/20'
+                : 'border-dashed border-muted-foreground/50 bg-muted/40 hover:border-success'
           }`}
           title={done ? b.word : `第 ${bIdx + 1} 空 · ${b.word.length} 个字母`}
         >
           {done ? b.word : b.input || <span className="text-muted-foreground/60 text-xs">{b.word.length}字母</span>}
-          {!done && b.input && <span className={`ml-1 text-[10px] ${b.input.toLowerCase() === b.word.toLowerCase() ? 'text-emerald-500' : 'text-red-400'}`}>↵</span>}
+          {!done && b.input && <span className={`ml-1 text-[10px] ${b.input.toLowerCase() === b.word.toLowerCase() ? 'text-success' : 'text-destructive'}`}>↵</span>}
         </button>
       )
     })
@@ -711,7 +711,7 @@ export function IntensiveView() {
                 key={d}
                 onClick={() => setDensity(d)}
                 className={`px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  density === d ? 'bg-emerald-600 text-white' : 'hover:bg-muted'
+                  density === d ? 'bg-foreground text-background' : 'hover:bg-muted'
                 }`}
               >
                 {d === 'basic' ? '基础' : '进阶'}
@@ -723,7 +723,7 @@ export function IntensiveView() {
               type="checkbox"
               checked={showChinese}
               onChange={(e) => setShowChinese(e.target.checked)}
-              className="accent-emerald-600"
+              className="accent-success"
             />
             显示中文
           </label>
@@ -753,8 +753,8 @@ export function IntensiveView() {
         <div className="w-full max-w-3xl">
           {showIntro ? (
             <Card className="p-8 text-center space-y-4">
-              <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
-                <Headphones className="w-8 h-8 text-white" />
+              <div className="w-16 h-16 mx-auto rounded-2xl bg-foreground flex items-center justify-center">
+                <Headphones className="w-8 h-8 text-background" />
               </div>
               <h2 className="text-xl font-bold">
                 {intensiveMode === 'keypoint' ? '考点精听' : '逐句精听'} · {CATEGORY_LABELS[paper.category]}
@@ -769,8 +769,8 @@ export function IntensiveView() {
             </Card>
           ) : finished ? (
             <Card className="p-8 text-center space-y-5">
-              <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
-                <Trophy className="w-8 h-8 text-white" />
+              <div className="w-16 h-16 mx-auto rounded-2xl bg-foreground flex items-center justify-center">
+                <Trophy className="w-8 h-8 text-background" />
               </div>
               <h2 className="text-xl font-bold">本段精听完成</h2>
               {attemptStats && (
@@ -818,7 +818,7 @@ export function IntensiveView() {
                   </span>
                 )}
                 <div className="flex-1" />
-                <Button variant="ghost" size="sm" onClick={playCurrentSentence} className="gap-1 text-emerald-700 dark:text-emerald-400">
+                <Button variant="ghost" size="sm" onClick={playCurrentSentence} className="gap-1 text-foreground">
                   <Volume2 className="w-4 h-4" /> 重听
                 </Button>
               </div>
@@ -830,14 +830,14 @@ export function IntensiveView() {
 
               {/* 中文翻译 */}
               {showChinese && current.cn && (
-                <p className="text-sm text-muted-foreground font-prose border-l-4 border-emerald-300 pl-3 py-1 mb-4">
+                <p className="text-sm text-muted-foreground font-prose border-l-4 border-success pl-3 py-1 mb-4">
                   {current.cn}
                 </p>
               )}
 
               {/* 完成提示 */}
               {allFilled && (
-                <div className="mb-2 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-sm text-emerald-700 dark:text-emerald-400 flex items-center gap-2">
+                <div className="mb-2 p-3 rounded-lg bg-surface border border-border text-sm text-fg-2 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4" />
                   本句 {blanks.length} 空已全部补全 · 正确 {correctBlanks} 空
                   <div className="flex-1" />
@@ -973,7 +973,7 @@ export function IntensiveView() {
                 onClick={() => gotoSentence(i)}
                 className={`h-10 rounded-lg border text-sm font-mono-tabular font-semibold transition-colors ${
                   i === sentenceIdx
-                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    ? 'bg-foreground text-background border-foreground'
                     : 'hover:bg-accent hover:text-accent-foreground'
                 }`}
               >

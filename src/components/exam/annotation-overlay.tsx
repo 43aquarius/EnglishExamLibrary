@@ -278,7 +278,7 @@ export function AnnotationOverlay({ active, noteKey, onClose }: AnnotationOverla
                   key={c.value}
                   onClick={() => tool === 'pen' ? setPenColor(c.value) : setHighlighterColor(c.value)}
                   className={`w-5 h-5 sm:w-6 sm:h-6 rounded border-2 transition-all ${
-                    activeColor === c.value ? 'border-emerald-500 scale-110' : 'border-transparent'
+                    activeColor === c.value ? 'border-success scale-110' : 'border-transparent'
                   }`}
                   style={{ backgroundColor: c.value }}
                   title={c.name}
@@ -291,7 +291,7 @@ export function AnnotationOverlay({ active, noteKey, onClose }: AnnotationOverla
                   key={s.value}
                   onClick={() => tool === 'pen' ? setPenSize(s.value) : setHighlighterSize(s.value)}
                   className={`w-7 h-6 rounded flex items-center justify-center transition-all ${
-                    activeSize === s.value ? 'bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-500' : 'hover:bg-background'
+                    activeSize === s.value ? 'bg-success/15 dark:bg-success/15 border border-success' : 'hover:bg-background'
                   }`}
                 >
                   <div className="rounded-full bg-foreground" style={{ width: `${s.value + 1}px`, height: `${s.value + 1}px` }} />
@@ -308,7 +308,7 @@ export function AnnotationOverlay({ active, noteKey, onClose }: AnnotationOverla
         </div>
 
         <div className="ml-auto flex items-center gap-2">
-          <span className="text-xs text-emerald-600 dark:text-emerald-400 font-medium hidden sm:inline">
+          <span className="text-xs text-success dark:text-success font-medium hidden sm:inline">
             ✏️ 标注模式：可直接在题目上勾画
           </span>
           <Button variant="default" size="sm" onClick={onClose} className="gap-1 h-7">
@@ -345,7 +345,7 @@ function ToolBtn({
       onClick={onClick}
       disabled={disabled}
       className={`w-7 h-7 rounded flex items-center justify-center transition-all ${
-        active ? 'bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400' : 'hover:bg-background text-muted-foreground'
+        active ? 'bg-success/15 dark:bg-success/15 text-success dark:text-success' : 'hover:bg-background text-muted-foreground'
       } ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
       title={label}
     >

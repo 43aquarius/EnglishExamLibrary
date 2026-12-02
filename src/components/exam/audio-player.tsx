@@ -409,7 +409,7 @@ export function AudioPlayer({
           <button
             key={i}
             type="button"
-            className="hover:bg-emerald-100 dark:hover:bg-emerald-900/60 rounded px-0.5 -mx-0.5 transition-colors"
+            className="hover:bg-success/15 dark:hover:bg-success/15 rounded px-0.5 -mx-0.5 transition-colors"
             onClick={(e) => {
               e.stopPropagation()
               setWordLookup(part)
@@ -425,12 +425,12 @@ export function AudioPlayer({
   }
 
   return (
-    <Card className="overflow-hidden border-emerald-200 dark:border-emerald-900">
+    <Card className="overflow-hidden">
       {/* 头部 */}
-      <div className="flex items-center justify-between p-3 sm:p-4 bg-gradient-to-r from-emerald-50 to-teal-50 dark:from-emerald-950/40 dark:to-teal-950/40 border-b">
+      <div className="flex items-center justify-between p-3 sm:p-4 bg-surface border-b">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shrink-0">
-            <Headphones className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+          <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-foreground flex items-center justify-center shrink-0">
+            <Headphones className="w-4 h-4 sm:w-5 sm:h-5 text-background" />
           </div>
           <div className="min-w-0">
             <div className="text-xs text-muted-foreground flex items-center gap-1.5">
@@ -439,12 +439,12 @@ export function AudioPlayer({
                 REAL AUDIO
               </Badge>
               {hasTimestamps && (
-                <Badge variant="outline" className="text-[9px] py-0 px-1 gap-0.5 font-mono-tabular text-emerald-700 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800">
+                <Badge variant="outline" className="text-[9px] py-0 px-1 gap-0.5 font-mono-tabular">
                   <Crosshair className="w-2.5 h-2.5" /> 句级同步
                 </Badge>
               )}
               {loading && !error && (
-                <Loader2 className="w-3 h-3 animate-spin text-emerald-600" />
+                <Loader2 className="w-3 h-3 animate-spin text-fg-3" />
               )}
             </div>
             <h3 className="text-sm sm:text-base font-semibold truncate">{title}</h3>
@@ -461,9 +461,9 @@ export function AudioPlayer({
 
         {/* 错误提示 */}
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-            <div className="flex-1 text-xs text-amber-800 dark:text-amber-300">
+          <div className="mb-4 p-3 rounded-lg bg-warning/15 dark:bg-warning/15 border border-warning dark:border-warning flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-warning dark:text-warning shrink-0 mt-0.5" />
+            <div className="flex-1 text-xs text-warning dark:text-warning">
               <p className="font-semibold mb-0.5">音频暂时无法播放</p>
               <p>{error}</p>
               <Button variant="outline" size="sm" onClick={retry} className="mt-2 h-7 text-xs gap-1">
@@ -506,7 +506,7 @@ export function AudioPlayer({
             <Button
               onClick={togglePlay}
               size="icon"
-              className="h-11 w-11 sm:h-12 sm:w-12 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md"
+              className="h-11 w-11 sm:h-12 sm:w-12 rounded-full bg-foreground text-background hover:opacity-90"
               aria-label={isPlaying ? '暂停' : '播放'}
               disabled={!!error}
             >
@@ -667,13 +667,13 @@ export function AudioPlayer({
         {showTranscript && hasTimestamps && sentences && (
           <div className="mt-4 p-4 rounded-lg bg-muted/40 border border-dashed">
             <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400 font-mono-tabular">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-success dark:text-success font-mono-tabular">
                 <FileText className="w-3.5 h-3.5" />
                 听力原文 TRANSCRIPT · {sentences.length} 句 · 点击时间戳跳转
               </div>
               {showAnswerSentences && (
                 <div className="text-[10px] text-muted-foreground font-mono-tabular flex items-center gap-1">
-                  <span className="inline-block w-6 h-0.5 bg-emerald-600/70 align-middle" /> 答案依据句
+                  <span className="inline-block w-6 h-0.5 bg-success/70 align-middle" /> 答案依据句
                 </div>
               )}
             </div>
@@ -693,7 +693,7 @@ export function AudioPlayer({
                     data-sentence-idx={i}
                     className={`group flex items-start gap-2 rounded-md px-2 py-1 -mx-1 transition-colors scroll-mt-24 ${
                       isCurrent
-                        ? 'bg-emerald-100/80 dark:bg-emerald-900/50 border-l-4 border-emerald-600'
+                        ? 'bg-success/15 dark:bg-success/15 border-l-4 border-success'
                         : isAnswer
                           ? 'border-l-4 border-transparent hover:bg-muted/60'
                           : 'border-l-4 border-transparent hover:bg-muted/60'
@@ -705,8 +705,8 @@ export function AudioPlayer({
                       onClick={() => s.start !== undefined && seekTo(s.start)}
                       className={`shrink-0 text-[10px] font-mono-tabular tabular-nums mt-1.5 px-1.5 py-0.5 rounded transition-all ${
                         isCurrent
-                          ? 'bg-emerald-600 text-white shadow-sm'
-                          : 'bg-muted text-muted-foreground hover:bg-emerald-600 hover:text-white opacity-70 group-hover:opacity-100'
+                          ? 'bg-foreground text-background shadow-sm'
+                          : 'bg-muted text-muted-foreground hover:bg-success hover:text-background opacity-70 group-hover:opacity-100'
                       }`}
                       title={`跳到 ${formatTimePrecise(s.start !== undefined ? s.start - wStart : undefined)}`}
                     >
@@ -720,8 +720,8 @@ export function AudioPlayer({
                             variant="outline"
                             className={`text-[9px] py-0 px-1 font-mono-tabular shrink-0 mt-1 ${
                               speaker.speaker === 'M'
-                                ? 'bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-400 border-blue-300 dark:border-blue-800'
-                                : 'bg-pink-50 dark:bg-pink-950/30 text-pink-700 dark:text-pink-400 border-pink-300 dark:border-pink-800'
+                                ? 'bg-muted dark:bg-muted text-fg-3 dark:text-fg-3 border-border dark:border-border'
+                                : 'bg-destructive/15 dark:bg-destructive/15 text-destructive dark:text-destructive border-destructive dark:border-destructive'
                             }`}
                           >
                             {speaker.speaker === 'M' ? '👨 男声' : '👩 女声'}
@@ -730,7 +730,7 @@ export function AudioPlayer({
                         <p
                           className={`font-prose flex-1 min-w-0 ${
                             isCurrent ? 'text-foreground font-semibold' : 'text-foreground/90'
-                          } ${isAnswer ? 'underline decoration-emerald-600/80 decoration-2 underline-offset-4' : ''}`}
+                          } ${isAnswer ? 'underline decoration-success/80 decoration-2 underline-offset-4' : ''}`}
                         >
                           {wordMode ? renderSentenceWords(speaker.text) : speaker.text}
                         </p>
@@ -743,7 +743,7 @@ export function AudioPlayer({
                           {answerQs.map((qn) => (
                             <span
                               key={qn}
-                              className="inline-flex items-center h-5 px-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold"
+                              className="inline-flex items-center h-5 px-1.5 rounded-full bg-success/15 dark:bg-success/15 text-success dark:text-success text-[10px] font-bold"
                             >
                               Q{qn} 答案句
                             </span>
@@ -761,7 +761,7 @@ export function AudioPlayer({
         {/* 听力原文 —— 段落回退版（无逐句时间戳数据时） */}
         {showTranscript && !hasTimestamps && (
           <div className="mt-4 p-4 rounded-lg bg-muted/40 border border-dashed">
-            <div className="flex items-center gap-1.5 mb-3 text-xs font-semibold text-emerald-700 dark:text-emerald-400 font-mono-tabular">
+            <div className="flex items-center gap-1.5 mb-3 text-xs font-semibold text-success dark:text-success font-mono-tabular">
               <FileText className="w-3.5 h-3.5" />
               听力原文 TRANSCRIPT
             </div>
@@ -773,8 +773,8 @@ export function AudioPlayer({
                       variant="outline"
                       className={`mr-2 text-[10px] font-mono-tabular align-middle ${
                         para.speaker === 'M'
-                          ? 'bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-400 border-blue-300 dark:border-blue-800'
-                          : 'bg-pink-50 dark:bg-pink-950/30 text-pink-700 dark:text-pink-400 border-pink-300 dark:border-pink-800'
+                          ? 'bg-muted dark:bg-muted text-fg-3 dark:text-fg-3 border-border dark:border-border'
+                          : 'bg-destructive/15 dark:bg-destructive/15 text-destructive dark:text-destructive border-destructive dark:border-destructive'
                       }`}
                     >
                       {para.speaker === 'M' ? '👨 男声' : '👩 女声'}
@@ -792,19 +792,19 @@ export function AudioPlayer({
           <div className="mt-4 space-y-4">
             {/* 好词 */}
             {vocabulary.length > 0 && (
-              <div className="p-4 rounded-lg bg-violet-50/40 dark:bg-violet-950/20 border border-violet-200 dark:border-violet-900">
-                <div className="flex items-center gap-1.5 mb-3 text-xs font-semibold text-violet-700 dark:text-violet-400 font-mono-tabular">
+              <div className="p-4 rounded-lg bg-muted dark:bg-muted border border-border dark:border-border">
+                <div className="flex items-center gap-1.5 mb-3 text-xs font-semibold text-fg-3 dark:text-fg-3 font-mono-tabular">
                   <BookOpen className="w-3.5 h-3.5" />
                   好词分析 KEY VOCABULARY
                 </div>
                 <div className="space-y-2">
                   {vocabulary.map((v, i) => (
                     <div key={i} className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm p-2 rounded bg-background/60">
-                      <span className="font-bold font-mono text-violet-700 dark:text-violet-400">{v.word}</span>
+                      <span className="font-bold font-mono text-fg-3 dark:text-fg-3">{v.word}</span>
                       <span className="text-xs text-muted-foreground font-mono-tabular">{v.phonetic}</span>
-                      <span className="text-xs text-emerald-700 dark:text-emerald-400 font-semibold">{v.pos}</span>
+                      <span className="text-xs text-success dark:text-success font-semibold">{v.pos}</span>
                       <span className="text-foreground/80">{v.meaning}</span>
-                      <div className="w-full text-xs text-muted-foreground font-prose italic mt-0.5 pl-2 border-l-2 border-violet-300 dark:border-violet-700">
+                      <div className="w-full text-xs text-muted-foreground font-prose italic mt-0.5 pl-2 border-l-2 border-border dark:border-border">
                         e.g. {v.example}
                       </div>
                     </div>
@@ -814,22 +814,22 @@ export function AudioPlayer({
             )}
             {/* 好句 */}
             {goodSentences.length > 0 && (
-              <div className="p-4 rounded-lg bg-amber-50/40 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900">
-                <div className="flex items-center gap-1.5 mb-3 text-xs font-semibold text-amber-700 dark:text-amber-400 font-mono-tabular">
+              <div className="p-4 rounded-lg bg-warning/15 dark:bg-warning/15 border border-warning dark:border-warning/40">
+                <div className="flex items-center gap-1.5 mb-3 text-xs font-semibold text-warning dark:text-warning font-mono-tabular">
                   <Quote className="w-3.5 h-3.5" />
                   好句赏析 GOOD SENTENCES
                 </div>
                 <div className="space-y-3">
                   {goodSentences.map((s, i) => (
-                    <div key={i} className="p-3 rounded bg-background/60 border-l-4 border-amber-400 dark:border-amber-600">
+                    <div key={i} className="p-3 rounded bg-background/60 border-l-4 border-warning dark:border-warning">
                       <p className="font-prose text-sm text-foreground leading-relaxed mb-1">
-                        <span className="text-amber-600 dark:text-amber-500 mr-1">"</span>
+                        <span className="text-warning dark:text-warning mr-1">"</span>
                         {s.en}
-                        <span className="text-amber-600 dark:text-amber-500 ml-1">"</span>
+                        <span className="text-warning dark:text-warning ml-1">"</span>
                       </p>
                       <p className="text-xs text-muted-foreground font-prose mb-2">{s.cn}</p>
-                      <div className="text-xs text-foreground/70 bg-amber-50/50 dark:bg-amber-950/20 p-2 rounded font-prose leading-relaxed">
-                        <span className="font-semibold text-amber-700 dark:text-amber-400">句型分析：</span>
+                      <div className="text-xs text-foreground/70 bg-warning/15 dark:bg-warning/15 p-2 rounded font-prose leading-relaxed">
+                        <span className="font-semibold text-warning dark:text-warning">句型分析：</span>
                         {s.analysis}
                       </div>
                     </div>
@@ -846,7 +846,7 @@ export function AudioPlayer({
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <BookSearch className="w-5 h-5 text-emerald-600" />
+              <BookSearch className="w-5 h-5 text-success" />
               查词：{wordLookup}
             </DialogTitle>
             <DialogDescription>

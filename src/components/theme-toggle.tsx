@@ -1,13 +1,12 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { Button } from '@/components/ui/button'
 import { Sun, Moon, Monitor } from 'lucide-react'
 
 type Theme = 'light' | 'dark' | 'system'
 
-// 同步读取初始主题，避免 useEffect setState
-function getInitialTheme(): Theme {
+function readStoredTheme(): Theme {
   if (typeof window === 'undefined') return 'system'
   return (localStorage.getItem('theme') as Theme) || 'system'
 }
@@ -20,7 +19,11 @@ function getResolvedIsDark(t: Theme): boolean {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme)
+  // 首帧按 system 渲染（与服务端一致），挂载后再读取本地主题，避免水合不一致
+  const [theme, setTheme] = useState<Theme>('system')
+  useEffect(() => {
+    setTheme(readStoredTheme())
+  }, [])
 
   const applyTheme = useCallback((t: Theme) => {
     setTheme(t)

@@ -308,7 +308,7 @@ export function InkCanvas({ noteKey, embedded = false }: InkCanvasProps) {
                     key={c.value}
                     onClick={() => tool === 'pen' ? setPenColor(c.value) : setHighlighterColor(c.value)}
                     className={`w-5 h-5 sm:w-6 sm:h-6 rounded border-2 transition-all ${
-                      activeColor === c.value ? 'border-emerald-500 scale-110' : 'border-transparent'
+                      activeColor === c.value ? 'border-success scale-110' : 'border-transparent'
                     }`}
                     style={{ backgroundColor: c.value }}
                     title={c.name}
@@ -326,7 +326,7 @@ export function InkCanvas({ noteKey, embedded = false }: InkCanvasProps) {
                     key={s.value}
                     onClick={() => tool === 'pen' ? setPenSize(s.value) : setHighlighterSize(s.value)}
                     className={`w-7 h-6 sm:w-8 sm:h-7 rounded flex items-center justify-center transition-all ${
-                      activeSize === s.value ? 'bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-500' : 'hover:bg-muted'
+                      activeSize === s.value ? 'bg-success/15 dark:bg-success/15 border border-success' : 'hover:bg-muted'
                     }`}
                     title={s.name}
                     aria-label={`粗细 ${s.name}`}
@@ -417,7 +417,7 @@ function ToolBtn({
       disabled={disabled}
       className={`w-7 h-7 sm:w-8 sm:h-8 rounded flex items-center justify-center transition-all ${
         active
-          ? 'bg-emerald-100 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400'
+          ? 'bg-success/15 dark:bg-success/15 text-success dark:text-success'
           : 'hover:bg-muted text-muted-foreground'
       } ${disabled ? 'opacity-40 cursor-not-allowed' : ''}`}
       title={label}

@@ -16,11 +16,11 @@ interface QuestionCardProps {
 }
 
 const optionStyles = {
-  default: 'border-border hover:border-emerald-400 hover:bg-emerald-50/50 dark:hover:bg-emerald-950/20',
-  selected: 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/30',
-  correct: 'border-green-500 bg-green-50 dark:bg-green-950/30',
-  wrong: 'border-red-500 bg-red-50 dark:bg-red-950/30',
-  missed: 'border-amber-500 bg-amber-50 dark:bg-amber-950/30',
+  default: 'border-border hover:border-line-2 hover:bg-accent',
+  selected: 'border-foreground bg-accent',
+  correct: 'border-success bg-success/15 dark:bg-success/15',
+  wrong: 'border-destructive bg-destructive/15 dark:bg-destructive/15',
+  missed: 'border-warning bg-warning/15 dark:bg-warning/15',
 }
 
 function getOptionStyle(
@@ -60,11 +60,11 @@ export function QuestionCard({ question, showResult = false, passageId }: Questi
         <div
           className={`shrink-0 w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-xs sm:text-sm font-bold ${
             isCorrect
-              ? 'bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-400'
+              ? 'bg-success/15 text-success dark:bg-success/15 dark:text-success'
               : isWrong
-              ? 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-400'
+              ? 'bg-destructive/15 text-destructive dark:bg-destructive/15 dark:text-destructive'
               : isMissed
-              ? 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400'
+              ? 'bg-warning/15 text-warning dark:bg-warning/15 dark:text-warning'
               : 'bg-muted text-muted-foreground'
           }`}
         >
@@ -77,7 +77,7 @@ export function QuestionCard({ question, showResult = false, passageId }: Questi
               <button
                 type="button"
                 onClick={() => seekPassageAudio(passageId!, question.audioStart!)}
-                className="ml-2 inline-flex items-center gap-1 align-middle px-1.5 py-0.5 rounded text-[10px] font-mono-tabular text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors"
+                className="ml-2 inline-flex items-center gap-1 align-middle px-1.5 py-0.5 rounded text-[10px] font-mono-tabular text-fg-2 border border-border rounded-full hover:bg-accent hover:text-foreground transition-colors"
                 title={`从 ${formatTime(question.audioStart!)} 处播放本题`}
               >
                 <PlayCircle className="w-3 h-3" />
@@ -92,17 +92,17 @@ export function QuestionCard({ question, showResult = false, passageId }: Questi
           {showResult && (
             <div className="mt-2 flex items-center gap-2 flex-wrap">
               {isCorrect && (
-                <Badge variant="outline" className="gap-1 text-green-700 border-green-500 bg-green-50 dark:bg-green-950/30 dark:text-green-400">
+                <Badge variant="outline" className="gap-1 text-success border-success bg-success/15 dark:bg-success/15 dark:text-success">
                   <CheckCircle2 className="w-3 h-3" /> 正确
                 </Badge>
               )}
               {isWrong && (
-                <Badge variant="outline" className="gap-1 text-red-700 border-red-500 bg-red-50 dark:bg-red-950/30 dark:text-red-400">
+                <Badge variant="outline" className="gap-1 text-destructive border-destructive bg-destructive/15 dark:bg-destructive/15 dark:text-destructive">
                   <XCircle className="w-3 h-3" /> 错误
                 </Badge>
               )}
               {isMissed && (
-                <Badge variant="outline" className="gap-1 text-amber-700 border-amber-500 bg-amber-50 dark:bg-amber-950/30 dark:text-amber-400">
+                <Badge variant="outline" className="gap-1 text-warning border-warning bg-warning/15 dark:bg-warning/15 dark:text-warning">
                   <AlertCircle className="w-3 h-3" /> 未作答
                 </Badge>
               )}
@@ -131,11 +131,11 @@ export function QuestionCard({ question, showResult = false, passageId }: Questi
                 <span
                   className={`shrink-0 w-6 h-6 rounded-md flex items-center justify-center text-xs font-bold ${
                     opt.key === question.answer && showResult
-                      ? 'bg-green-500 text-white'
+                      ? 'bg-foreground text-background'
                       : opt.key === userAnswer && showResult && opt.key !== question.answer
-                      ? 'bg-red-500 text-white'
+                      ? 'bg-destructive text-background'
                       : opt.key === userAnswer && !showResult
-                      ? 'bg-emerald-500 text-white'
+                      ? 'bg-foreground text-background'
                       : 'bg-muted text-muted-foreground'
                   }`}
                 >
@@ -148,10 +148,10 @@ export function QuestionCard({ question, showResult = false, passageId }: Questi
                   )}
                 </span>
                 {showResult && opt.key === question.answer && (
-                  <CheckCircle2 className="w-4 h-4 ml-auto text-green-600 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 ml-auto text-success shrink-0 mt-0.5" />
                 )}
                 {showResult && opt.key === userAnswer && opt.key !== question.answer && (
-                  <XCircle className="w-4 h-4 ml-auto text-red-600 shrink-0 mt-0.5" />
+                  <XCircle className="w-4 h-4 ml-auto text-destructive shrink-0 mt-0.5" />
                 )}
               </button>
             )
@@ -161,8 +161,8 @@ export function QuestionCard({ question, showResult = false, passageId }: Questi
 
       {/* 解析 */}
       {showResult && question.explanation && (
-        <div className="mt-4 ml-10 sm:ml-11 p-3 rounded-lg bg-muted/50 border-l-4 border-emerald-500">
-          <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-2 flex items-center gap-1.5">
+        <div className="mt-4 ml-10 sm:ml-11 p-3 rounded-lg bg-muted/50 border-l-4 border-success">
+          <div className="text-xs font-semibold text-success dark:text-success mb-2 flex items-center gap-1.5">
             <BookOpen className="w-3 h-3" />
             详细解析 EXPLANATION
           </div>
@@ -173,7 +173,7 @@ export function QuestionCard({ question, showResult = false, passageId }: Questi
             <div className="mt-3 flex flex-wrap items-center gap-1.5">
               <span className="text-xs text-muted-foreground font-mono-tabular">关键词：</span>
               {question.keywords.map((kw, i) => (
-                <Badge key={i} variant="outline" className="text-[10px] gap-0.5 font-mono-tabular bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-700 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800">
+                <Badge key={i} variant="outline" className="text-[10px] gap-0.5 font-mono-tabular bg-success/15 dark:bg-success/15 text-success dark:text-success border-success dark:border-success">
                   <Sparkles className="w-2.5 h-2.5" />
                   {kw}
                 </Badge>
@@ -181,9 +181,9 @@ export function QuestionCard({ question, showResult = false, passageId }: Questi
             </div>
           )}
           <div className="mt-2 text-xs text-muted-foreground pt-2 border-t border-border/40">
-            正确答案: <span className="font-bold text-emerald-700 dark:text-emerald-400 font-mono-tabular">{question.answer}</span>
+            正确答案: <span className="font-bold text-success dark:text-success font-mono-tabular">{question.answer}</span>
             {userAnswer && userAnswer !== question.answer && (
-              <span className="ml-3">你的答案: <span className="font-bold text-red-600 font-mono-tabular">{userAnswer}</span></span>
+              <span className="ml-3">你的答案: <span className="font-bold text-destructive font-mono-tabular">{userAnswer}</span></span>
             )}
           </div>
         </div>

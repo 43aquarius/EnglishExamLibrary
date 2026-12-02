@@ -131,7 +131,7 @@ export function RankView() {
   const periodStr = `${today.getFullYear()} 年 ${today.getMonth() + 1} 月 ${today.getDate()} 日`
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-emerald-50/50 to-background dark:from-emerald-950/20 dark:to-background">
+    <div className="min-h-screen flex flex-col bg-background">
       {/* 顶栏 */}
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/95 backdrop-blur-md">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center gap-3">
@@ -154,17 +154,17 @@ export function RankView() {
           {/* Hero */}
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/20">
-                <Trophy className="w-6 h-6 text-white" />
+              <div className="w-12 h-12 rounded-2xl bg-foreground flex items-center justify-center">
+                <Trophy className="w-6 h-6 text-background" />
               </div>
               <div>
                 <p className="text-[10px] text-muted-foreground font-mono-tabular tracking-widest">REAL LEARNING · 本机真实数据</p>
                 <h2 className="text-xl sm:text-2xl font-bold">学习双排行榜</h2>
               </div>
             </div>
-            <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900">
-              <Sparkles className="w-4 h-4 text-emerald-600" />
-              <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 leading-tight">
+            <div className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-success/15 dark:bg-success/15 border border-success dark:border-success/40">
+              <Sparkles className="w-4 h-4 text-success" />
+              <p className="text-xs font-semibold text-success dark:text-success leading-tight">
                 每一分钟<br />都算数
               </p>
             </div>
@@ -175,7 +175,7 @@ export function RankView() {
             <button
               onClick={() => setTab('today')}
               className={`min-h-11 rounded-xl text-sm font-semibold transition-all ${
-                tab === 'today' ? 'bg-background shadow text-emerald-700 dark:text-emerald-400' : 'text-muted-foreground'
+                tab === 'today' ? 'bg-background shadow text-success dark:text-success' : 'text-muted-foreground'
               }`}
             >
               今日学习时长
@@ -183,7 +183,7 @@ export function RankView() {
             <button
               onClick={() => setTab('days')}
               className={`min-h-11 rounded-xl text-sm font-semibold transition-all ${
-                tab === 'days' ? 'bg-background shadow text-emerald-700 dark:text-emerald-400' : 'text-muted-foreground'
+                tab === 'days' ? 'bg-background shadow text-success dark:text-success' : 'text-muted-foreground'
               }`}
             >
               累计达标天数
@@ -213,7 +213,7 @@ export function RankView() {
           <Card className="p-5">
             <div className="flex items-center justify-between mb-4">
               <span className="flex items-center gap-1.5 font-bold text-sm">
-                <Crown className="w-4 h-4 text-amber-500" /> 本榜领跑
+                <Crown className="w-4 h-4 text-warning" /> 本榜领跑
               </span>
               <span className="text-xs text-muted-foreground font-mono-tabular">
                 {tab === 'today' ? '按有效学习分钟数' : '按达标天数（≥5 分钟/天）'}
@@ -228,10 +228,10 @@ export function RankView() {
                 return (
                   <div key={podiumIdx} className="flex flex-col items-center gap-1.5">
                     <div
-                      className={`w-11 h-11 rounded-full flex items-center justify-center text-white font-bold text-sm shadow-md ${
+                      className={`w-11 h-11 rounded-full flex items-center justify-center font-bold text-sm shadow-md ${
                         row.isMe
-                          ? 'bg-gradient-to-br from-emerald-500 to-teal-600 ring-4 ring-emerald-300/60'
-                          : 'bg-gradient-to-br from-slate-400 to-slate-500'
+                          ? 'bg-foreground text-background ring-4 ring-foreground/20'
+                          : 'bg-muted text-foreground'
                       }`}
                     >
                       {row.isMe ? '我' : row.name.slice(0, 1)}
@@ -243,13 +243,13 @@ export function RankView() {
                     <div
                       className={`${heights[order]} w-full rounded-t-xl flex items-start justify-center pt-2 ${
                         podiumIdx === 0
-                          ? 'bg-gradient-to-b from-amber-300 to-amber-200 dark:from-amber-500/40 dark:to-amber-400/20'
+                          ? 'bg-gradient-to-b from-warning to-warning dark:from-warning/40 dark:to-warning/20'
                           : podiumIdx === 1
-                            ? 'bg-gradient-to-b from-orange-200 to-orange-100 dark:from-orange-400/30 dark:to-orange-300/10'
-                            : 'bg-gradient-to-b from-yellow-100 to-yellow-50 dark:from-yellow-300/20 dark:to-yellow-200/5'
+                            ? 'bg-gradient-to-b from-warning to-warning/15 dark:from-warning/30 dark:to-warning/10'
+                            : 'bg-gradient-to-b from-warning/15 to-warning/15 dark:from-warning/20 dark:to-warning/5'
                       }`}
                     >
-                      <span className="text-lg font-bold text-amber-700 dark:text-amber-400 font-mono-tabular">
+                      <span className="text-lg font-bold text-warning dark:text-warning font-mono-tabular">
                         {podiumIdx + 1}
                       </span>
                     </div>
@@ -260,9 +260,9 @@ export function RankView() {
           </Card>
 
           {/* 我的排名摘要 */}
-          <Card className="p-4 border-emerald-200 dark:border-emerald-900">
+          <Card className="p-4 border-success dark:border-success/40">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-bold">
+              <div className="w-10 h-10 rounded-xl bg-foreground flex items-center justify-center text-background font-bold">
                 <Medal className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
@@ -274,7 +274,7 @@ export function RankView() {
                     : `累计达标 ${summary?.qualifiedDays || 0} 天`}
                 </p>
               </div>
-              <Badge variant="outline" className="text-[10px] gap-1 border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 shrink-0">
+              <Badge variant="outline" className="text-[10px] gap-1 border-success dark:border-success text-success dark:text-success shrink-0">
                 <Flame className="w-3 h-3" /> 再接再厉
               </Badge>
             </div>
@@ -283,7 +283,7 @@ export function RankView() {
           {/* 我的附近 */}
           <div>
             <h3 className="text-sm font-bold mb-2.5 flex items-center gap-1.5">
-              <Trophy className="w-4 h-4 text-emerald-600" /> 我的附近
+              <Trophy className="w-4 h-4 text-success" /> 我的附近
             </h3>
             <Card className="divide-y divide-border/40 overflow-hidden">
               {nearby.map((row, i) => {
@@ -291,19 +291,19 @@ export function RankView() {
                 return (
                   <div
                     key={row.name + i}
-                    className={`flex items-center gap-3 p-3 ${row.isMe ? 'bg-emerald-50/70 dark:bg-emerald-950/30' : ''}`}
+                    className={`flex items-center gap-3 p-3 ${row.isMe ? 'bg-success/15 dark:bg-success/15' : ''}`}
                   >
                     <span
                       className={`w-7 text-center text-sm font-bold font-mono-tabular ${
-                        rank <= 3 ? 'text-amber-600' : 'text-muted-foreground'
+                        rank <= 3 ? 'text-warning' : 'text-muted-foreground'
                       }`}
                     >
                       {rank}
                     </span>
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-slate-300 to-slate-400 dark:from-slate-600 dark:to-slate-700 flex items-center justify-center text-white text-xs font-bold">
+                    <div className="w-8 h-8 {row.isMe ? 'bg-foreground text-background' : 'bg-muted text-foreground'} flex items-center justify-center text-xs font-bold">
                       {row.isMe ? '我' : row.name.slice(0, 1)}
                     </div>
-                    <span className={`flex-1 truncate text-sm ${row.isMe ? 'font-bold text-emerald-700 dark:text-emerald-400' : ''}`}>
+                    <span className={`flex-1 truncate text-sm ${row.isMe ? 'font-bold text-success dark:text-success' : ''}`}>
                       {row.name}
                       {row.isMe && <span className="ml-1.5 text-[10px] text-muted-foreground font-mono-tabular">真实数据</span>}
                     </span>
@@ -320,7 +320,7 @@ export function RankView() {
           {summary && (
             <Card className="p-4">
               <h3 className="text-sm font-bold mb-3 flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-emerald-600" /> 最近 7 天学习（分钟）
+                <Sparkles className="w-4 h-4 text-success" /> 最近 7 天学习（分钟）
               </h3>
               <div className="flex items-end justify-between gap-1.5 h-24">
                 {summary.recent7.map((d) => {
@@ -333,9 +333,9 @@ export function RankView() {
                       <div
                         className={`w-full rounded-t-md transition-all ${
                           isToday
-                            ? 'bg-gradient-to-t from-emerald-600 to-teal-400'
+                            ? 'bg-foreground'
                             : d.minutes > 0
-                              ? 'bg-emerald-300/70 dark:bg-emerald-700/60'
+                              ? 'bg-success/70 dark:bg-success/60'
                               : 'bg-muted'
                         }`}
                         style={{ height: `${Math.max(4, pct)}%` }}
@@ -352,7 +352,7 @@ export function RankView() {
           <Button
             onClick={goHome}
             variant="outline"
-            className="w-full min-h-12 gap-2 border-emerald-300 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400"
+            className="w-full min-h-12 gap-2 border-success dark:border-success text-success dark:text-success"
           >
             <Flame className="w-4 h-4" /> 继续学习，向前一名 <ChevronRight className="w-4 h-4" />
           </Button>

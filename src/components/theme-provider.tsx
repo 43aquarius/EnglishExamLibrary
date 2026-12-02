@@ -2,17 +2,21 @@
 
 import { useEffect } from 'react'
 
+function applyStoredTheme() {
+  const stored = localStorage.getItem('theme')
+  const isDark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+  document.documentElement.classList.toggle('dark', isDark)
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    // 初始主题已在 layout.tsx 的 inline script 中设置
-    // 这里只负责同步 system 主题变化
+    // 水合后再次应用本地主题（防止 html.class 在水合过程中被重置）
+    applyStoredTheme()
+    // 同步 system 主题变化
     const mql = window.matchMedia('(prefers-color-scheme: dark)')
-    const handler = (e: MediaQueryListEvent) => {
+    const handler = () => {
       const stored = localStorage.getItem('theme')
-      if (!stored) {
-        if (e.matches) document.documentElement.classList.add('dark')
-        else document.documentElement.classList.remove('dark')
-      }
+      if (!stored) applyStoredTheme()
     }
     mql.addEventListener('change', handler)
     return () => mql.removeEventListener('change', handler)
