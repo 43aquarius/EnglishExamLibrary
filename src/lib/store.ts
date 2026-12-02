@@ -32,9 +32,11 @@ interface ExamState {
   activeSection: 'listening' | 'reading' | 'cloze' | 'matching' | 'translation' | 'writing'
   showTranscript: Record<string, boolean>
   // 听力练习工具开关（参照 NanguaEnglish practice 页）
-  showQuestionStem: boolean        // 题干显隐（隐藏题干纯听音作答）
+  showQuestionStem: boolean        // 题干显隐（隐藏题干纯听音作答），默认隐藏
   showTranslation: boolean         // 中文翻译显隐
   showAnswerSentences: boolean      // 答案句下划线标识
+  // 听力练习布局：单栏 / 左右 / 上下（参照 NanguaEnglish layout-switch）
+  listeningLayout: 'single' | 'side' | 'stacked'
 
   // 逐句精听状态
   intensiveExam: 'cet4' | 'cet6'
@@ -63,6 +65,7 @@ interface ExamState {
   toggleQuestionStem: () => void
   toggleTranslation: () => void
   toggleAnswerSentences: () => void
+  setListeningLayout: (layout: 'single' | 'side' | 'stacked') => void
   markSectionComplete: (id: string) => void
   submitExam: () => void
   exitExam: () => void
@@ -107,9 +110,10 @@ export const useExamStore = create<ExamState>((set, get) => ({
 
   activeSection: 'listening',
   showTranscript: {},
-  showQuestionStem: true,
+  showQuestionStem: false,
   showTranslation: false,
   showAnswerSentences: false,
+  listeningLayout: 'single',
 
   intensiveExam: 'cet4',
   intensiveMode: 'full',
@@ -284,6 +288,7 @@ export const useExamStore = create<ExamState>((set, get) => ({
     set({ showTranslation: !get().showTranslation })
   },
   toggleAnswerSentences: () => set({ showAnswerSentences: !get().showAnswerSentences }),
+  setListeningLayout: (layout) => set({ listeningLayout: layout }),
 
   markSectionComplete: (id) => {
     const s = new Set(get().completedSections)

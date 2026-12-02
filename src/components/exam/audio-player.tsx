@@ -57,6 +57,8 @@ interface AudioPlayerProps {
   showAnswerSentences?: boolean
   onToggleTranslation?: () => void
   onToggleAnswerSentences?: () => void
+  /** 是否允许折叠/展开原文；左右/上下布局下为 false，原文始终展开 */
+  transcriptToggleable?: boolean
   /** 仅播放音频中的这个时间窗口（秒，绝对时间）。用于把一个 Section 的音频按「Conversation One / Two …」拆成多篇。 */
   rangeStart?: number
   rangeEnd?: number
@@ -118,9 +120,12 @@ export function AudioPlayer({
   showAnswerSentences = false,
   onToggleTranslation,
   onToggleAnswerSentences,
+  transcriptToggleable = true,
   rangeStart,
   rangeEnd,
 }: AudioPlayerProps) {
+  // 布局锁定原文展开时，忽略外部的 showTranscript
+  const showTranscriptEff = transcriptToggleable ? showTranscript : true
   // 播放窗口：默认整段音频
   const wStart = rangeStart !== undefined && isFinite(rangeStart) ? Math.max(0, rangeStart) : 0
   const wEnd = rangeEnd !== undefined && isFinite(rangeEnd) && rangeEnd > wStart ? rangeEnd : Math.max(wStart, durationSec)
@@ -582,12 +587,13 @@ export function AudioPlayer({
         {/* 听力原文工具栏 + 好词好句切换 */}
         <div className="mt-4 pt-4 border-t flex flex-wrap items-center gap-2">
           <Button
-            variant={showTranscript ? 'default' : 'outline'}
+            variant={showTranscriptEff ? 'default' : 'outline'}
             size="sm"
             onClick={onToggleTranscript}
             className="gap-1.5"
+            hidden={!transcriptToggleable}
           >
-            {showTranscript ? (
+            {showTranscriptEff ? (
               <>
                 <EyeOff className="w-4 h-4" /> 隐藏原文
               </>
@@ -604,7 +610,7 @@ export function AudioPlayer({
               </Button>
             </a>
           )}
-          {hasTimestamps && showTranscript && (
+          {hasTimestamps && showTranscriptEff && (
             <>
               {onToggleAnswerSentences && (
                 <Button
@@ -664,10 +670,10 @@ export function AudioPlayer({
         </div>
 
         {/* 听力原文 —— 逐句时间戳版（精确到 0.1s 显示，0.01s 对齐） */}
-        {showTranscript && hasTimestamps && sentences && (
+        {showTranscriptEff && hasTimestamps && sentences && (
           <div className="mt-4 p-4 rounded-lg bg-muted/40 border border-dashed">
             <div className="flex items-center justify-between mb-3 gap-2 flex-wrap">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-success dark:text-success font-mono-tabular">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-fg-2 font-mono-tabular">
                 <FileText className="w-3.5 h-3.5" />
                 听力原文 TRANSCRIPT · {sentences.length} 句 · 点击时间戳跳转
               </div>
@@ -743,7 +749,7 @@ export function AudioPlayer({
                           {answerQs.map((qn) => (
                             <span
                               key={qn}
-                              className="inline-flex items-center h-5 px-1.5 rounded-full bg-success/15 dark:bg-success/15 text-success dark:text-success text-[10px] font-bold"
+                              className="inline-flex items-center h-5 px-1.5 rounded-full bg-success/15 dark:bg-success/15 text-fg-2 text-[10px] font-bold"
                             >
                               Q{qn} 答案句
                             </span>
@@ -759,9 +765,9 @@ export function AudioPlayer({
         )}
 
         {/* 听力原文 —— 段落回退版（无逐句时间戳数据时） */}
-        {showTranscript && !hasTimestamps && (
+        {showTranscriptEff && !hasTimestamps && (
           <div className="mt-4 p-4 rounded-lg bg-muted/40 border border-dashed">
-            <div className="flex items-center gap-1.5 mb-3 text-xs font-semibold text-success dark:text-success font-mono-tabular">
+            <div className="flex items-center gap-1.5 mb-3 text-xs font-semibold text-fg-2 font-mono-tabular">
               <FileText className="w-3.5 h-3.5" />
               听力原文 TRANSCRIPT
             </div>
@@ -802,7 +808,7 @@ export function AudioPlayer({
                     <div key={i} className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm p-2 rounded bg-background/60">
                       <span className="font-bold font-mono text-fg-3 dark:text-fg-3">{v.word}</span>
                       <span className="text-xs text-muted-foreground font-mono-tabular">{v.phonetic}</span>
-                      <span className="text-xs text-success dark:text-success font-semibold">{v.pos}</span>
+                      <span className="text-xs text-fg-2 font-semibold">{v.pos}</span>
                       <span className="text-foreground/80">{v.meaning}</span>
                       <div className="w-full text-xs text-muted-foreground font-prose italic mt-0.5 pl-2 border-l-2 border-border dark:border-border">
                         e.g. {v.example}

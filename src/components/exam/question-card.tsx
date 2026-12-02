@@ -71,20 +71,19 @@ export function QuestionCard({ question, showResult = false, passageId }: Questi
           {question.number}
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-sm sm:text-base leading-relaxed font-medium">
-            {question.stem}
-            {canSeekAudio && (
-              <button
-                type="button"
-                onClick={() => seekPassageAudio(passageId!, question.audioStart!)}
-                className="ml-2 inline-flex items-center gap-1 align-middle px-1.5 py-0.5 rounded text-[10px] font-mono-tabular text-fg-2 border border-border rounded-full hover:bg-accent hover:text-foreground transition-colors"
-                title={`从 ${formatTime(question.audioStart!)} 处播放本题`}
-              >
-                <PlayCircle className="w-3 h-3" />
-                听本题 {formatTime(question.audioStart!)}
-              </button>
-            )}
-          </p>
+          {question.stem && (
+            <p className="text-sm sm:text-base leading-relaxed font-medium">{question.stem}</p>
+          )}
+          {canSeekAudio && (
+            <button
+              type="button"
+              onClick={() => seekPassageAudio(passageId!, question.audioStart!)}
+              className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono-tabular text-fg-2 border border-border hover:bg-accent hover:text-foreground transition-colors"
+              title={`从 ${formatTime(question.audioStart!)} 处播放本题`}
+            >
+              <PlayCircle className="w-3 h-3" /> 听本题 {formatTime(question.audioStart!)}
+            </button>
+          )}
           {/* 题干中文翻译 */}
           {showTranslation && question.stemZh && (
             <p className="mt-1.5 text-xs text-muted-foreground leading-relaxed">{question.stemZh}</p>

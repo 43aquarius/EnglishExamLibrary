@@ -41,6 +41,7 @@ import {
   FileText,
   ExternalLink,
   EyeOff,
+  Highlighter,
 } from 'lucide-react'
 import { findPdfsForExam } from '@/lib/real-exam-pdfs'
 import { Headphones as HeadphonesIcon } from 'lucide-react'
@@ -550,9 +551,12 @@ function ListeningSection() {
     toggleTranslation,
     showAnswerSentences,
     toggleAnswerSentences,
+    listeningLayout,
+    setListeningLayout,
     startIntensive,
   } = useExamStore()
   if (!currentExam) return null
+  const layoutLocked = listeningLayout !== 'single'
 
   return (
     <div className="space-y-5 sm:space-y-6">
@@ -563,30 +567,63 @@ function ListeningSection() {
         description="本部分包含短篇新闻、长对话和短文听力。请佩戴耳机，根据音频内容作答。原文支持逐句时间戳跳转与播放同步高亮。"
       />
 
-      {/* 听力练习工具栏（参照 NanguaEnglish practice 页） */}
-      <div className="flex flex-wrap items-center gap-2 p-2.5 rounded-xl border bg-muted/30">
+      {/* 听力练习工具栏（参照 NanguaEnglish practice 页）：题干 / 翻译 / 答案句 / 布局 */}
+      <div className="sticky top-14 sm:top-16 z-20 -mx-3 sm:-mx-6 lg:-mx-8 px-3 sm:px-6 lg:px-8 py-2.5 border-y border-border bg-background/95 backdrop-blur-md flex flex-wrap items-center gap-2">
         <Button
           variant={showQuestionStem ? 'outline' : 'secondary'}
           size="sm"
           onClick={toggleQuestionStem}
           className="gap-1.5"
+          aria-pressed={!showQuestionStem}
           title="隐藏题干后纯听音作答，交卷后在解析中查看"
         >
           <EyeOff className="w-4 h-4" />
-          {showQuestionStem ? '隐藏题干（纯听音）' : '题干已隐藏'}
+          {showQuestionStem ? '隐藏题干' : '显示题干'}
         </Button>
         <Button
           variant={showTranslation ? 'default' : 'outline'}
           size="sm"
           onClick={toggleTranslation}
           className="gap-1.5"
+          aria-pressed={showTranslation}
           title="显示题干与选项的中文翻译（适合精学模式）"
         >
           <Languages className="w-4 h-4" /> 翻译
         </Button>
+        <Button
+          variant={showAnswerSentences ? 'default' : 'outline'}
+          size="sm"
+          onClick={toggleAnswerSentences}
+          className="gap-1.5"
+          aria-pressed={showAnswerSentences}
+          title="在原文中下划线标出每道题的答案依据句"
+        >
+          <Highlighter className="w-4 h-4" /> 答案句
+        </Button>
+
+        {/* 布局切换：单栏 / 左右 / 上下（参照 NanguaEnglish layout-switch） */}
+        <div className="flex items-center gap-1 rounded-full border border-border bg-muted/40 p-0.5" role="group" aria-label="听力布局">
+          {([
+            { id: 'single', label: '单栏' },
+            { id: 'side', label: '左右' },
+            { id: 'stacked', label: '上下' },
+          ] as const).map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => setListeningLayout(opt.id)}
+              aria-pressed={listeningLayout === opt.id}
+              title={opt.id === 'single' ? '原文与题目单栏堆叠' : opt.id === 'side' ? '原文在左，题目在右' : '原文在上，题目在下'}
+              className={`h-8 rounded-full px-3 text-[12px] font-medium transition-colors ${listeningLayout === opt.id ? 'bg-foreground text-background' : 'text-fg-3 hover:text-foreground'}`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+
         <div className="flex-1" />
         <span className="text-[10px] text-muted-foreground font-mono-tabular hidden sm:block">
-          TIP · 原文区可开「答案句」定位每题依据
+          TIP · 默认隐藏题干纯听音；原文区可开「答案句」定位每题依据
         </span>
       </div>
 
@@ -649,34 +686,44 @@ function ListeningSection() {
                     {passage.sentences?.some((s) => typeof s.start === 'number') && <span className="chip">逐句时间戳</span>}
                   </div>
 
-                  <AudioPlayer
-                    passageId={passage.id}
-                    audioUrl={passage.audioUrl}
-                    title={passage.title}
-                    transcript={passage.transcript}
-                    durationSec={passage.durationSec}
-                    rangeStart={passage.rangeStart}
-                    rangeEnd={passage.rangeEnd}
-                    showTranscript={!!showTranscript[passage.id]}
-                    onToggleTranscript={() => toggleTranscript(passage.id)}
-                    vocabulary={passage.vocabulary}
-                    goodSentences={passage.goodSentences}
-                    sentences={passage.sentences}
-                    questions={passage.questions}
-                    showTranslation={showTranslation}
-                    showAnswerSentences={showAnswerSentences}
-                    onToggleTranslation={toggleTranslation}
-                    onToggleAnswerSentences={toggleAnswerSentences}
-                  />
+                  {/* 布局：单栏 / 左右 / 上下（左右在窄屏自动退化为上下） */}
+                  <div className={
+                    listeningLayout === 'side'
+                      ? 'grid gap-4 lg:grid-cols-2 lg:items-start'
+                      : 'space-y-3'
+                  }>
+                    <div className={listeningLayout === 'side' ? 'lg:sticky lg:top-32 lg:max-h-[calc(100vh-12rem)] lg:overflow-y-auto lg:pr-1 custom-scrollbar' : ''}>
+                      <AudioPlayer
+                        passageId={passage.id}
+                        audioUrl={passage.audioUrl}
+                        title={passage.title}
+                        transcript={passage.transcript}
+                        durationSec={passage.durationSec}
+                        rangeStart={passage.rangeStart}
+                        rangeEnd={passage.rangeEnd}
+                        showTranscript={!!showTranscript[passage.id]}
+                        onToggleTranscript={() => toggleTranscript(passage.id)}
+                        transcriptToggleable={!layoutLocked}
+                        vocabulary={passage.vocabulary}
+                        goodSentences={passage.goodSentences}
+                        sentences={passage.sentences}
+                        questions={passage.questions}
+                        showTranslation={showTranslation}
+                        showAnswerSentences={showAnswerSentences}
+                        onToggleTranslation={toggleTranslation}
+                        onToggleAnswerSentences={toggleAnswerSentences}
+                      />
+                    </div>
 
-                  <div className="mt-3 space-y-3">
-                    {passage.questions.map((q) =>
-                      showQuestionStem ? (
-                        <QuestionCard key={q.id} question={q} passageId={passage.id} />
-                      ) : (
-                        <QuestionCard key={q.id} question={{ ...q, stem: '（题干已隐藏 · 纯听音作答）', stemZh: undefined }} passageId={passage.id} />
-                      ),
-                    )}
+                    <div className="space-y-3">
+                      {passage.questions.map((q) =>
+                        showQuestionStem ? (
+                          <QuestionCard key={q.id} question={q} passageId={passage.id} />
+                        ) : (
+                          <QuestionCard key={q.id} question={{ ...q, stem: '', stemZh: undefined }} passageId={passage.id} />
+                        ),
+                      )}
+                    </div>
                   </div>
                 </div>
               )
