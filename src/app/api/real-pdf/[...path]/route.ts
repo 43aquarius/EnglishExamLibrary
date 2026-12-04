@@ -11,8 +11,13 @@ const PDF_ROOT = process.env.PDF_ROOT
   : resolve(process.cwd(), 'upload/cet6_share')
 
 // 生产环境没有 665MB 的本地 PDF 库（部署包只允许几十 MB），
-// 设置 PDF_BASE_URL 后改为反向代理远端对象存储/GitHub Release 的直链。
-const PDF_BASE_URL = (process.env.PDF_BASE_URL || '').replace(/\/+$/, '')
+// 本地文件不存在时反向代理远端 Release。
+// 默认指向 GitHub Release；可用 PDF_BASE_URL 覆盖，设为空字符串可禁用。
+const DEFAULT_PDF_BASE_URL =
+  'https://github.com/43aquarius/EnglishExamLibrary/releases/download/pdf-library-v1'
+const PDF_BASE_URL = (
+  process.env.PDF_BASE_URL !== undefined ? process.env.PDF_BASE_URL : DEFAULT_PDF_BASE_URL
+).replace(/\/+$/, '')
 
 export const dynamic = 'force-dynamic'
 
@@ -35,8 +40,15 @@ export async function GET(
     return new NextResponse('Only PDF allowed', { status: 400 })
   }
 
-  // 远端模式：按文件名直连（资产名唯一，53 个 PDF 无重名）
-  if (PDF_BASE_URL) {
+  // 本地文件优先（沙箱/开发环境）；不存在时反代远端（部署包里没有 665MB 的 PDF）
+  let stat
+  try {
+    stat = statSync(full)
+  } catch {
+    stat = null
+  }
+
+  if (!stat && PDF_BASE_URL) {
     const filename = pathSegments[pathSegments.length - 1]
     // GitHub Release 资产名只允许 ASCII，统一用「文件名 SHA-1 前 12 位」生成稳定名称，
     // 与 scripts/publish_pdfs_to_github_release.py 的命名规则保持一致。
@@ -74,10 +86,7 @@ export async function GET(
     }
   }
 
-  let stat
-  try {
-    stat = statSync(full)
-  } catch {
+  if (!stat) {
     return new NextResponse('Not Found', { status: 404 })
   }
 
