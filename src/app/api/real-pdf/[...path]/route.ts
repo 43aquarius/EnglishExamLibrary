@@ -5,7 +5,13 @@ import { Readable } from 'stream'
 
 // PDF 根目录：项目内 upload/cet6_share/
 // 通过相对当前工作目录解析，避免硬编码绝对路径
-const PDF_ROOT = resolve(process.cwd(), 'upload/cet6_share')
+const PDF_ROOT = process.env.PDF_ROOT
+  ? resolve(process.env.PDF_ROOT)
+  : resolve(process.cwd(), 'upload/cet6_share')
+
+// 生产环境没有 665MB 的本地 PDF 库（部署包只允许几十 MB），
+// 设置 PDF_BASE_URL 后改为反向代理远端对象存储/GitHub Release 的直链。
+const PDF_BASE_URL = (process.env.PDF_BASE_URL || '').replace(/\/+$/, '')
 
 export const dynamic = 'force-dynamic'
 
@@ -26,6 +32,41 @@ export async function GET(
   // 仅允许 .pdf 文件
   if (!full.toLowerCase().endsWith('.pdf')) {
     return new NextResponse('Only PDF allowed', { status: 400 })
+  }
+
+  // 远端模式：按文件名直连（资产名唯一，53 个 PDF 无重名）
+  if (PDF_BASE_URL) {
+    const filename = pathSegments[pathSegments.length - 1]
+    const remoteUrl = `${PDF_BASE_URL}/${encodeURIComponent(filename)}`
+    const range = req.headers.get('range')
+    try {
+      const upstream = await fetch(remoteUrl, {
+        headers: range ? { range } : {},
+        // 代理链路不做缓存，由浏览器/CDN 缓存
+        cache: 'no-store',
+      })
+      if (!upstream.ok && upstream.status !== 206) {
+        return new NextResponse(upstream.status === 404 ? 'Not Found' : 'Upstream Error', {
+          status: upstream.status === 404 ? 404 : 502,
+        })
+      }
+      const headers = new Headers()
+      headers.set('Content-Type', upstream.headers.get('content-type') || 'application/pdf')
+      headers.set('Accept-Ranges', 'bytes')
+      headers.set('Cache-Control', 'public, max-age=86400, immutable')
+      const contentRange = upstream.headers.get('content-range')
+      if (contentRange) headers.set('Content-Range', contentRange)
+      const contentLength = upstream.headers.get('content-length')
+      if (contentLength) headers.set('Content-Length', contentLength)
+      const disposition = req.nextUrl.searchParams.get('download') !== null ? 'attachment' : 'inline'
+      headers.set(
+        'Content-Disposition',
+        `${disposition}; filename*=UTF-8''${encodeURIComponent(filename)}`
+      )
+      return new NextResponse(upstream.body, { status: upstream.status, headers })
+    } catch {
+      return new NextResponse('Upstream Unreachable', { status: 502 })
+    }
   }
 
   let stat
