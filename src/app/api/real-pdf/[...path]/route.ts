@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createReadStream, statSync } from 'fs'
+import { createHash } from 'crypto'
 import { join, normalize, resolve } from 'path'
 import { Readable } from 'stream'
 
@@ -37,7 +38,10 @@ export async function GET(
   // 远端模式：按文件名直连（资产名唯一，53 个 PDF 无重名）
   if (PDF_BASE_URL) {
     const filename = pathSegments[pathSegments.length - 1]
-    const remoteUrl = `${PDF_BASE_URL}/${encodeURIComponent(filename)}`
+    // GitHub Release 资产名只允许 ASCII，统一用「文件名 SHA-1 前 12 位」生成稳定名称，
+    // 与 scripts/publish_pdfs_to_github_release.py 的命名规则保持一致。
+    const asset = `pdf-${createHash('sha1').update(filename, 'utf8').digest('hex').slice(0, 12)}.pdf`
+    const remoteUrl = `${PDF_BASE_URL}/${encodeURIComponent(asset)}`
     const range = req.headers.get('range')
     try {
       const upstream = await fetch(remoteUrl, {
@@ -51,7 +55,8 @@ export async function GET(
         })
       }
       const headers = new Headers()
-      headers.set('Content-Type', upstream.headers.get('content-type') || 'application/pdf')
+      // Release 资产默认返回 application/octet-stream，这里统一按 PDF 返回以便浏览器内联预览
+      headers.set('Content-Type', 'application/pdf')
       headers.set('Accept-Ranges', 'bytes')
       headers.set('Cache-Control', 'public, max-age=86400, immutable')
       const contentRange = upstream.headers.get('content-range')
