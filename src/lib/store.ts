@@ -9,6 +9,9 @@ import { tickStudyActivity } from './study-tracker'
 
 export type CatalogTab = 'listening' | 'written'
 
+/** 「返回 / 退出」的目的地：始终回到进入当前页面的上一级，而不是一律回首页 */
+export type BackTarget = 'home' | 'yearList' | 'intensiveLibrary' | 'rank'
+
 interface ExamState {
   view: View
   selectedCategory: ExamCategory | null
@@ -22,6 +25,10 @@ interface ExamState {
   examLoadError: string | null
   /** 题库页默认打开的标签 */
   catalogTab: CatalogTab
+  /** 当前页面的上级页面；决定「退出 / 返回」回到哪里 */
+  backTarget: BackTarget | null
+  /** 试卷是从哪里进入的；即使浏览器后退/前进切换过视图也不会丢失 */
+  examOrigin: BackTarget | null
 
   answers: Record<string, UserAnswer>
   writingAnswer: string
@@ -69,6 +76,12 @@ interface ExamState {
   markSectionComplete: (id: string) => void
   submitExam: () => void
   exitExam: () => void
+  /** 逐级返回：回到 backTarget 指向的页面，并清理答题现场 */
+  goBack: () => void
+  /** 结果页「再做一次」：同一套卷重新作答，不跳回首页 */
+  restartExam: () => void
+  /** 浏览器前进/后退时恢复到指定视图（不重新入栈） */
+  restoreView: (view: View) => void
 
   // 新视图 Actions
   goToPdfLibrary: () => void
@@ -101,6 +114,8 @@ export const useExamStore = create<ExamState>((set, get) => ({
   practiceKind: 'real',
   examLoadError: null,
   catalogTab: 'listening',
+  backTarget: null,
+  examOrigin: null,
 
   answers: {},
   writingAnswer: '',
@@ -127,6 +142,8 @@ export const useExamStore = create<ExamState>((set, get) => ({
   goHome: () =>
     set({
       view: 'home',
+      backTarget: null,
+      examOrigin: null,
       selectedCategory: null,
       selectedYear: null,
       selectedSeason: null,
@@ -142,14 +159,19 @@ export const useExamStore = create<ExamState>((set, get) => ({
       reviewRecordId: null,
     }),
 
-  selectCategory: (cat, tab = 'listening') => set({ view: 'yearList', selectedCategory: cat, catalogTab: tab }),
+  selectCategory: (cat, tab = 'listening') =>
+    set({ view: 'yearList', selectedCategory: cat, catalogTab: tab, backTarget: 'home' }),
 
   selectExam: async (cat, year, season, setNum) => {
     // 考研英语无听力，初始 section 为 cloze
     const isKaoyan = cat === 'kaoyan1' || cat === 'kaoyan2'
+    // 记住从哪里进入：从题库目录进入就退回目录，从首页快捷入口进入就退回首页
+    const origin: BackTarget = get().view === 'yearList' ? 'yearList' : 'home'
     // 先设置为加载中状态
     set({
       view: 'exam',
+      backTarget: origin,
+      examOrigin: origin,
       selectedCategory: cat,
       selectedYear: year,
       selectedSeason: season,
@@ -200,6 +222,7 @@ export const useExamStore = create<ExamState>((set, get) => ({
   selectWrittenPractice: (cat, group, section) => {
     tickStudyActivity()
     const exam = buildWrittenPractice(cat, group)
+    const origin: BackTarget = get().view === 'yearList' ? 'yearList' : 'home'
     const hasSection = (s: WrittenSectionKey) =>
       s === 'cloze' ? !!exam.bankedCloze
       : s === 'matching' ? !!exam.matching
@@ -210,6 +233,8 @@ export const useExamStore = create<ExamState>((set, get) => ({
     const start: WrittenSectionKey = section && hasSection(section) ? section : fallback
     set({
       view: 'exam',
+      backTarget: origin,
+      examOrigin: origin,
       selectedCategory: cat,
       selectedYear: null,
       selectedSeason: null,
@@ -232,6 +257,8 @@ export const useExamStore = create<ExamState>((set, get) => ({
   startExam: (exam) =>
     set({
       view: 'exam',
+      backTarget: get().view === 'yearList' ? 'yearList' : 'home',
+      examOrigin: get().view === 'yearList' ? 'yearList' : 'home',
       currentExam: exam,
       practiceKind: exam.practiceKind || 'real',
       examLoadError: null,
@@ -353,9 +380,13 @@ export const useExamStore = create<ExamState>((set, get) => ({
     set({ answers: updatedAnswers, submitted: true, view: 'result' })
   },
 
-  exitExam: () =>
+  exitExam: () => {
+    const s = get()
+    const target: BackTarget = s.examOrigin || s.backTarget || 'home'
     set({
-      view: 'home',
+      view: target,
+      backTarget: target === 'home' ? null : 'home',
+      examOrigin: null,
       currentExam: null,
       examLoadError: null,
       answers: {},
@@ -365,19 +396,53 @@ export const useExamStore = create<ExamState>((set, get) => ({
       activeSection: 'listening',
       completedSections: new Set(),
       reviewRecordId: null,
-    }),
+    })
+  },
+
+  goBack: () => get().exitExam(),
+
+  restartExam: () => {
+    const s = get()
+    const exam = s.currentExam
+    if (!exam) return
+    set({
+      view: 'exam',
+      answers: {},
+      writingAnswer: '',
+      translationAnswer: '',
+      startTime: Date.now(),
+      submitted: false,
+      activeSection: exam.category.startsWith('kaoyan') ? 'cloze' : 'listening',
+      completedSections: new Set(),
+      reviewRecordId: null,
+      examLoadError: null,
+    })
+  },
+
+  restoreView: (view) => {
+    const s = get()
+    // 浏览器回退到已关闭的试卷页时，回到它的上级页而不是空白页
+    const next: View =
+      (view === 'exam' || view === 'result') && !s.currentExam ? s.backTarget || 'home' : view
+    set({
+      view: next,
+      backTarget:
+        next === 'home' ? null : next === 'exam' || next === 'result' ? s.examOrigin || s.backTarget || 'home' : 'home',
+    })
+  },
 
   // ============ 新视图 ============
 
-  goToPdfLibrary: () => set({ view: 'pdfLibrary' }),
+  goToPdfLibrary: () => set({ view: 'pdfLibrary', backTarget: 'home' }),
 
-  goRank: () => set({ view: 'rank' }),
+  goRank: () => set({ view: 'rank', backTarget: 'home' }),
 
   setCatalogTab: (tab) => set({ catalogTab: tab }),
 
   goIntensiveLibrary: (exam) =>
     set({
       view: 'intensiveLibrary',
+      backTarget: 'home',
       intensiveExam: exam || get().intensiveExam,
       intensivePaperKey: null,
       intensivePaperId: null,
@@ -387,6 +452,7 @@ export const useExamStore = create<ExamState>((set, get) => ({
     tickStudyActivity()
     set({
       view: 'intensive',
+      backTarget: 'intensiveLibrary',
       intensiveExam: exam,
       intensivePaperKey: paperKey,
       intensivePaperId: paperId || null,
@@ -397,9 +463,13 @@ export const useExamStore = create<ExamState>((set, get) => ({
   setIntensiveMode: (mode) => set({ intensiveMode: mode }),
 
   openRecordReview: async (record) => {
+    // 从排行榜进入复盘时，返回应回到排行榜
+    const origin: BackTarget = get().view === 'rank' ? 'rank' : 'home'
     // 重新构建同一套试卷，再恢复作答快照
     set({
       view: 'exam',
+      backTarget: origin,
+      examOrigin: origin,
       selectedCategory: record.category,
       selectedYear: record.year,
       selectedSeason: record.season,

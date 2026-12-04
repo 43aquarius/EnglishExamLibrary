@@ -151,7 +151,7 @@ export function YearListView() {
             <div className="mt-4 flex flex-wrap items-center gap-2 text-[12px] text-fg-3">
               <span>建议先修</span>
               {meta.prerequisites.map((p) => (
-                <button key={p} type="button" onClick={() => useExamStore.getState().selectCategory(p)} className="chip transition-colors hover:text-foreground">
+                <button key={p} type="button" onClick={() => { const s = useExamStore.getState(); s.selectCategory(p, s.catalogTab) }} className="chip transition-colors hover:text-foreground">
                   {categoryMeta[p].shortTitle}
                 </button>
               ))}

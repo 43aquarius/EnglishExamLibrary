@@ -19,7 +19,9 @@ import { categoryMeta, buildExam } from './exam-data'
 // 路径形如 /static/cet6/cet6_2026_06_set1_long_dialogue.m4a。
 // 数据源里 2026 年部分篇章写的是相对路径 audio/cet6-passage-202606-s2.m4a，
 // 在 bilibilitoy CDN 上已 404，这里统一映射到 /static/ 的真实文件名。
-const AUDIO_BASE_NANGUA = 'https://nanguaenglish.top'
+// 音频源：默认走南瓜英语静态资源；如迁移到自建存储/对象存储，只需设置
+// NEXT_PUBLIC_AUDIO_BASE_URL 覆盖（文件名保持 /static/cet4|cet6/... 结构即可）
+const AUDIO_BASE_NANGUA = (process.env.NEXT_PUBLIC_AUDIO_BASE_URL || 'https://nanguaenglish.top').replace(/\/+$/, '')
 const CATEGORY_FILE_WORD: Record<string, string> = {
   news: 'news',
   conversation: 'long_dialogue',

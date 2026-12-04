@@ -191,10 +191,10 @@ export function ExamView() {
           <p className="text-[15px] font-[600]">这套试卷暂不可用</p>
           <p className="max-w-[36em] text-[13px] leading-[1.7] text-fg-3">{examLoadError}</p>
           <div className="mt-2 flex gap-2">
-            <Button onClick={() => { goHome(); useExamStore.getState().selectCategory(useExamStore.getState().selectedCategory || 'cet6', 'listening') }} className="h-9 rounded-full px-4">
+            <Button onClick={() => { const s = useExamStore.getState(); s.selectCategory(s.selectedCategory || 'cet6', s.catalogTab) }} className="h-9 rounded-full px-4">
               返回题库目录
             </Button>
-            <Button variant="outline" onClick={exitExam} className="h-9 rounded-full px-4">回首页</Button>
+            <Button variant="outline" onClick={goHome} className="h-9 rounded-full px-4">回首页</Button>
           </div>
         </div>
       )
@@ -224,10 +224,33 @@ export function ExamView() {
       <header className="shrink-0 border-b border-border/60 bg-background/95 backdrop-blur-md z-40">
         <div className="container mx-auto px-3 sm:px-6 lg:px-8">
           <div className="h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
-            <Button variant="ghost" size="sm" onClick={exitExam} className="gap-1 shrink-0">
-              <ArrowLeft className="w-4 h-4" />
-              <span className="hidden sm:inline">退出</span>
-            </Button>
+            {answeredCount > 0 ? (
+              <AlertDialog>
+                <AlertDialogTrigger asChild>
+                  <Button variant="ghost" size="sm" className="gap-1 shrink-0">
+                    <ArrowLeft className="w-4 h-4" />
+                    <span className="hidden sm:inline">退出</span>
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>退出本次练习？</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      已作答 {answeredCount} 题，退出后本次作答不会保存。
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>继续答题</AlertDialogCancel>
+                    <AlertDialogAction onClick={exitExam}>确认退出</AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+            ) : (
+              <Button variant="ghost" size="sm" onClick={exitExam} className="gap-1 shrink-0">
+                <ArrowLeft className="w-4 h-4" />
+                <span className="hidden sm:inline">退出</span>
+              </Button>
+            )}
 
             <div className="flex-1 min-w-0 text-center">
               <h1 className="text-xs sm:text-sm font-semibold truncate">{currentExam.title}</h1>

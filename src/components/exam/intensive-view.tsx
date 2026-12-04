@@ -351,7 +351,6 @@ function buildBlanks(sentence: TranscriptSentence, density: 'basic' | 'advanced'
 }
 
 export function IntensiveView() {
-  const goHome = useExamStore((s) => s.goHome)
   const goIntensiveLibrary = useExamStore((s) => s.goIntensiveLibrary)
   const intensiveExam = useExamStore((s) => s.intensiveExam)
   const intensivePaperKey = useExamStore((s) => s.intensivePaperKey)
@@ -480,7 +479,7 @@ export function IntensiveView() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <p className="text-sm text-muted-foreground">未选择精听素材</p>
-        <Button onClick={goHome}>返回首页</Button>
+        <Button onClick={() => goIntensiveLibrary()}>返回素材库</Button>
       </div>
     )
   }

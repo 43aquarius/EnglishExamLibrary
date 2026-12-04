@@ -30,7 +30,7 @@ import {
 } from 'lucide-react'
 
 export function ResultView() {
-  const { currentExam, answers, writingAnswer, translationAnswer, exitExam, goHome } = useExamStore()
+  const { currentExam, answers, writingAnswer, translationAnswer, goBack, restartExam } = useExamStore()
   const [celebrated, setCelebrated] = useState(false)
 
   // 触发庆祝动画
@@ -52,8 +52,8 @@ export function ResultView() {
     <div className="min-h-screen flex flex-col bg-background">
       <header className="sticky top-0 z-40 border-b border-border/60 bg-background/95 backdrop-blur-md">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center gap-3">
-          <Button variant="ghost" size="sm" onClick={goHome} className="gap-1">
-            <ArrowLeft className="w-4 h-4" /> 首页
+          <Button variant="ghost" size="sm" onClick={goBack} className="gap-1">
+            <ArrowLeft className="w-4 h-4" /> 返回
           </Button>
           <h1 className="text-sm sm:text-base font-semibold truncate flex-1 text-center font-mono-tabular">
             {currentExam.title} · REPORT
@@ -378,10 +378,10 @@ export function ResultView() {
 
             {/* 底部操作 */}
             <div className="flex flex-col sm:flex-row gap-3 pt-4">
-              <Button onClick={exitExam} className="flex-1 gap-2">
+              <Button onClick={restartExam} className="flex-1 gap-2">
                 <RotateCcw className="w-4 h-4" /> 再做一次
               </Button>
-              <Button variant="outline" onClick={goHome} className="flex-1 gap-2">
+              <Button variant="outline" onClick={goBack} className="flex-1 gap-2">
                 <Home className="w-4 h-4" /> 返回系列库
               </Button>
             </div>
